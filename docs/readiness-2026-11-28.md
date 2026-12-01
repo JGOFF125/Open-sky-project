@@ -1,3 +1,5 @@
+> Historical November 28 review. The Firebase credential blocker was subsequently resolved. See [the November 30 checkpoint](november-30-checkpoint.md) for the December 1 production/privacy verification and current remaining scope.
+
 # November 28 readiness review
 
 ## Current scope

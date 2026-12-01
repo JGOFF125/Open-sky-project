@@ -399,9 +399,18 @@ describe.skipIf(!local)("Firebase local emulator integration", () => {
       resourceType: "launch",
       resourceId: "mission-1",
     });
-    expect(
-      (await GET(request(first.idToken))).json(),
-    ).resolves.toMatchObject({});
+    const listed = await (await GET(request(first.idToken))).json();
+    expect(listed.entries).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: entry.id,
+          notes: "Edited",
+          eventRef: { resourceType: "launch", resourceId: "mission-1" },
+        }),
+      ]),
+    );
+    const otherEntries = await (await GET(request(second.idToken))).json();
+    expect(otherEntries.entries.map(({ id }) => id)).not.toContain(entry.id);
     expect(
       (await journalItem.DELETE(itemRequest(first.idToken, "DELETE"), context))
         .status,
