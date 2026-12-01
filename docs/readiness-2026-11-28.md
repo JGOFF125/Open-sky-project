@@ -36,16 +36,6 @@ Check Google Cloud API restrictions for the public Firebase web key in the actua
 8. Use a second account and confirm the first account's journal and saved items are inaccessible. Remove only the test data created in this walkthrough.
 9. Check keyboard navigation, visible focus, mobile layout, missing mission handling, and error/retry behavior.
 
-## Journal flow and privacy verification
-
-- Anonymous and invalid-token journal requests are rejected with HTTP 401.
-- A verified owner can create, list, read, edit, unlink, relink, and delete journal entries.
-- A second account receives only an empty collection and cannot read, edit, or delete the owner's entry.
-- Journal IDs and collection paths come from verified Firebase identity, never from request ownership fields.
-- Direct browser-style Firestore reads and writes are denied by the committed security rules.
-- Invalid dates, oversized text, malformed references, unexpected fields, broken JSON, unsupported content types, and oversized bodies are rejected.
-- The journal form provides accessible field errors, loading/saving states, retryable load failures, and no secret or raw provider details in the response.
-
 ## Course deliverables still requiring the team
 
 - Record the required 10–15 minute demonstration with all members presenting their actual contributions.
@@ -57,7 +47,7 @@ The full REST CRUD and frontend integration are implemented for the expert scope
 
 ## Verification on this revision
 
-- ESLint, 40 unit tests, production build, and route/security smoke checks passed.
+- ESLint, 39 unit tests, production build, and route/security smoke checks passed.
 - All 13 Firebase emulator integration tests passed, including two-account ownership, duplicate-safe bookmarks, journal CRUD, telescope seeding, and launch-cache failure cases.
 - The emulator integration timeout is now 30 seconds. Concurrent Firestore transactions exceeded the default five-second test timeout on the first run; the rerun completed all assertions without changing application behavior.
 - The current-file credential-pattern scan passed and the production dependency audit reported zero vulnerabilities.
