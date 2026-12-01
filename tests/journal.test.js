@@ -18,6 +18,30 @@ describe("journal entry validation", () => {
     });
   });
 
+  it("normalizes a telescope reference and accepts an explicit null reference", () => {
+    expect(
+      validateJournalEntry({
+        title: "  Telescope session  ",
+        observedAt: "2026-11-24",
+        notes: "  Test  ",
+        eventRef: { resourceType: "telescope", resourceId: "  microobservatory  " },
+      }),
+    ).toEqual({
+      title: "Telescope session",
+      observedAt: "2026-11-24T00:00:00.000Z",
+      notes: "Test",
+      eventRef: { resourceType: "telescope", resourceId: "microobservatory" },
+    });
+    expect(
+      validateJournalEntry({
+        title: "No link",
+        observedAt: "2026-11-24",
+        notes: "",
+        eventRef: null,
+      }),
+    ).not.toHaveProperty("eventRef");
+  });
+
   it("rejects invalid dates, oversized text, and malformed references", () => {
     expect(
       validateJournalEntry({
@@ -35,6 +59,48 @@ describe("journal entry validation", () => {
         observedAt: "2026-11-23",
         notes: "",
         eventRef: { resourceType: "unknown", resourceId: "item" },
+      }),
+    ).toBeNull();
+    expect(
+      validateJournalEntry({
+        title: "Watch",
+        observedAt: "2026-11-23",
+        notes: "",
+        eventRef: { resourceType: "launch", resourceId: "../unsafe" },
+      }),
+    ).toBeNull();
+    expect(
+      validateJournalEntry({
+        title: "Watch",
+        observedAt: "2026-11-23",
+        notes: "",
+        eventRef: [],
+      }),
+    ).toBeNull();
+    expect(
+      validateJournalEntry({
+        title: "T".repeat(121),
+        observedAt: "2026-11-23",
+        notes: "",
+      }),
+    ).toBeNull();
+    expect(
+      validateJournalEntry({
+        title: "Watch",
+        observedAt: "2026-11-23",
+        notes: "N".repeat(5001),
+      }),
+    ).toBeNull();
+    expect(
+      validateJournalEntry({
+        title: "Watch",
+        observedAt: "2026-11-23",
+        notes: "",
+        eventRef: {
+          resourceType: "launch",
+          resourceId: "mission-1",
+          suppliedUrl: "https://example.com",
+        },
       }),
     ).toBeNull();
   });
