@@ -52,9 +52,9 @@ Protected API routes and real database writes need server credentials supplied p
 - Private saved launches and telescope resources with editable notes
 - Private observing journal with create, edit, delete, and optional links to saved resources
 
-The latest assessment, production blockers, and demo walkthrough are in [docs/readiness-2026-11-28.md](docs/readiness-2026-11-28.md). Historical checkpoints are in [docs/checkpoint-status.md](docs/checkpoint-status.md). Dialyn's registration/login/logout and Matthew's journal creation/listing are integrated on `joaquin`. Seven checked telescope source records are in `data/telescopes.json`.
+The current acceptance results are in [docs/november-30-checkpoint.md](docs/november-30-checkpoint.md). The earlier assessment and demo walkthrough are in [docs/readiness-2026-11-28.md](docs/readiness-2026-11-28.md). Historical checkpoints are in [docs/checkpoint-status.md](docs/checkpoint-status.md). Dialyn's registration/login/logout and Matthew's journal creation/listing are integrated on `main`. Seven checked telescope source records are in `data/telescopes.json`.
 
-The November 24 launch code includes local-time display, confirmed-status countdowns, detailed-mode broadcast fields, and Firestore cache checks. Production live data still needs verified private Admin credentials.
+The November 24 launch code includes local-time display, confirmed-status countdowns, detailed-mode broadcast fields, and Firestore cache checks. Production live launches and authenticated account persistence were verified against the real Firebase project on December 1.
 
 ## Firebase and live data
 
@@ -92,7 +92,7 @@ The Telescope Explorer links to `/explore/deep-space`, with released Hubble and 
 
 ## Deployment
 
-The Vercel project is `web-dev-2026/opensky` and the repository connection has been set up. Use `main` for the shared deployment and individual branches for previews. Use the root directory, `npm run build`, and the default Next.js output. Add environment variables in Vercel; a demo build needs none. Production environment values and a live Firebase-backed launch request still need verification.
+The Vercel project is `web-dev-2026/opensky` and the repository connection has been set up. Use `main` for the shared deployment and individual branches for previews. Use the root directory, `npm run build`, and the default Next.js output. Add environment variables in Vercel; a demo build needs none. Production serves the live launch feed. Real account persistence and two-account ownership checks passed on December 1; see the checkpoint report.
 
 ## Team and scope
 
@@ -111,6 +111,6 @@ I'm tracking our agreed interfaces in [docs/interfaces.md](docs/interfaces.md) a
 - [Next.js Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers)
 - [Firebase token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
 
-I'm using original CSS illustrations in the current interface. They are decorative and do not depict actual mission photography or live orbital positions.
+The hero uses a locally served NASA Earth texture projected onto a rotating canvas globe, with ground-location markers from the telescope directory and launch feed. Texture attribution is in [public/images/README.md](public/images/README.md). The globe is a geographic illustration and does not show a live satellite image or orbital positions.
 
 Credential handling and the latest security assessment are in [SECURITY.md](SECURITY.md).
