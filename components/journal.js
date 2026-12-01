@@ -251,18 +251,54 @@ function JournalForm({ user, entry, resources, onSave, onCancel }) {
   const [reference, setReference] = useState(referenceValue(entry?.eventRef));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
   async function submit(event) {
     event.preventDefault();
-    setSaving(true);
     setError("");
-    const separator = reference.indexOf(":");
-    const eventRef = reference
-      ? {
-          resourceType: reference.slice(0, separator),
-          resourceId: reference.slice(separator + 1),
-        }
-      : null;
+
+    const nextErrors = {};
+    const normalizedTitle = title.trim();
+    if (!normalizedTitle) nextErrors.title = "Enter a title for this entry.";
+    if (normalizedTitle.length > 120)
+      nextErrors.title = "Use 120 characters or fewer for the title.";
+    if (!observedAt) {
+      nextErrors.observedAt = "Choose an observation date.";
+    } else {
+      const date = new Date(`${observedAt}T00:00:00.000Z`);
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(observedAt) ||
+        !Number.isFinite(date.getTime()) ||
+        date.toISOString().slice(0, 10) !== observedAt
+      )
+        nextErrors.observedAt = "Enter a valid observation date.";
+    }
+    if (notes.length > 5000)
+      nextErrors.notes = "Use 5,000 characters or fewer for the notes.";
+
+    let eventRef = null;
+    if (reference) {
+      const separator = reference.indexOf(":");
+      const resourceType = separator >= 0 ? reference.slice(0, separator) : "";
+      const resourceId = separator >= 0 ? reference.slice(separator + 1) : "";
+      if (
+        !["launch", "telescope"].includes(resourceType) ||
+        !/^[a-zA-Z0-9_-]+$/.test(resourceId) ||
+        resourceId.length > 160
+      ) {
+        nextErrors.reference = "Choose a valid saved resource reference.";
+      } else {
+        eventRef = { resourceType, resourceId };
+      }
+    }
+
+    if (Object.keys(nextErrors).length) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+
+    setFieldErrors({});
+    setSaving(true);
     try {
       const result = await accountRequest(
         user,
@@ -287,47 +323,94 @@ function JournalForm({ user, entry, resources, onSave, onCancel }) {
 
   const originalReference = referenceValue(entry?.eventRef);
   return (
-    <form className="journal-form feature-form" onSubmit={submit}>
+    <form
+      className="journal-form feature-form"
+      onSubmit={submit}
+      noValidate
+    >
       <div className="journal-form-heading">
         <NotebookPen size={19} aria-hidden="true" />
         <h2>{entry ? "Edit entry" : "New entry"}</h2>
       </div>
-      <label>
+      <label htmlFor="journal-title">
         Title
         <input
+          id="journal-title"
           value={title}
           required
           maxLength={120}
-          onChange={(event) => setTitle(event.target.value)}
+          onChange={(event) => {
+            setTitle(event.target.value);
+            setFieldErrors((current) => ({ ...current, title: undefined }));
+          }}
           disabled={saving}
+          aria-invalid={Boolean(fieldErrors.title)}
+          aria-describedby={fieldErrors.title ? "journal-title-error" : undefined}
         />
       </label>
-      <label>
+      {fieldErrors.title && (
+        <p id="journal-title-error" className="field-error" role="alert">
+          {fieldErrors.title}
+        </p>
+      )}
+      <label htmlFor="journal-observed-at">
         Observation date
         <input
+          id="journal-observed-at"
           type="date"
           value={observedAt}
           required
-          onChange={(event) => setObservedAt(event.target.value)}
+          onChange={(event) => {
+            setObservedAt(event.target.value);
+            setFieldErrors((current) => ({ ...current, observedAt: undefined }));
+          }}
           disabled={saving}
+          aria-invalid={Boolean(fieldErrors.observedAt)}
+          aria-describedby={
+            fieldErrors.observedAt ? "journal-observed-at-error" : undefined
+          }
         />
       </label>
-      <label>
+      {fieldErrors.observedAt && (
+        <p id="journal-observed-at-error" className="field-error" role="alert">
+          {fieldErrors.observedAt}
+        </p>
+      )}
+      <label htmlFor="journal-notes">
         Notes
         <textarea
+          id="journal-notes"
           value={notes}
           maxLength={5000}
           rows={6}
-          onChange={(event) => setNotes(event.target.value)}
+          onChange={(event) => {
+            setNotes(event.target.value);
+            setFieldErrors((current) => ({ ...current, notes: undefined }));
+          }}
           disabled={saving}
+          aria-invalid={Boolean(fieldErrors.notes)}
+          aria-describedby={fieldErrors.notes ? "journal-notes-error" : undefined}
         />
       </label>
-      <label>
+      {fieldErrors.notes && (
+        <p id="journal-notes-error" className="field-error" role="alert">
+          {fieldErrors.notes}
+        </p>
+      )}
+      <label htmlFor="journal-reference">
         Reference (optional)
         <select
+          id="journal-reference"
           value={reference}
-          onChange={(event) => setReference(event.target.value)}
+          onChange={(event) => {
+            setReference(event.target.value);
+            setFieldErrors((current) => ({ ...current, reference: undefined }));
+          }}
           disabled={saving}
+          aria-invalid={Boolean(fieldErrors.reference)}
+          aria-describedby={
+            fieldErrors.reference ? "journal-reference-error" : undefined
+          }
         >
           <option value="">No reference</option>
           {originalReference &&
@@ -345,6 +428,11 @@ function JournalForm({ user, entry, resources, onSave, onCancel }) {
           ))}
         </select>
       </label>
+      {fieldErrors.reference && (
+        <p id="journal-reference-error" className="field-error" role="alert">
+          {fieldErrors.reference}
+        </p>
+      )}
       <div className="feature-actions">
         <button className="button primary" disabled={saving}>
           <Plus size={16} aria-hidden="true" />{" "}
