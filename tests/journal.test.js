@@ -20,7 +20,11 @@ describe("journal entry validation", () => {
 
   it("rejects invalid dates, oversized text, and malformed references", () => {
     expect(
-      validateJournalEntry({ title: "Watch", observedAt: "2026-02-30", notes: "" }),
+      validateJournalEntry({
+        title: "Watch",
+        observedAt: "2026-02-30",
+        notes: "",
+      }),
     ).toBeNull();
     expect(
       validateJournalEntry({ title: " ", observedAt: "2026-11-23", notes: "" }),
