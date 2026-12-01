@@ -2250,3 +2250,15 @@ textarea:focus-visible, summary:focus-visible, .earth-motion:focus-visible, .fee
 }
 
 @media (min-width: 761px) { .hero { min-height: 760px; } }
+
+[aria-invalid="true"] {
+  border-color: var(--orange) !important;
+}
+.field-error,
+.feature-error {
+  color: var(--orange);
+}
+.field-error {
+  margin: -2px 0 2px;
+  font-size: 12px;
+}

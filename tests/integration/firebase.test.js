@@ -388,6 +388,20 @@ describe.skipIf(!local)("Firebase local emulator integration", () => {
       observedAt: entry.observedAt,
     });
     expect(updated.eventRef).toBeUndefined();
+    const relink = await journalItem.PATCH(
+      itemRequest(first.idToken, "PATCH", {
+        eventRef: { resourceType: "launch", resourceId: "mission-1" },
+      }),
+      context,
+    );
+    expect(relink.status).toBe(200);
+    expect((await relink.json()).entry.eventRef).toEqual({
+      resourceType: "launch",
+      resourceId: "mission-1",
+    });
+    expect(
+      (await GET(request(first.idToken))).json(),
+    ).resolves.toMatchObject({});
     expect(
       (await journalItem.DELETE(itemRequest(first.idToken, "DELETE"), context))
         .status,
