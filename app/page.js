@@ -1,164 +1,102 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Radio,
-  Telescope,
-  NotebookPen,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, NotebookPen, Radio, Telescope } from "lucide-react";
 import { getLaunchFeed } from "@/lib/launches/service";
 import { featuredLaunch } from "@/lib/launches/model";
 import { Countdown } from "@/components/countdown";
-import { LaunchCard } from "@/components/launch-card";
-import { getTelescopeCatalog } from "@/lib/telescopes/catalog";
 import { EarthScene } from "@/components/earth-scene";
 import { FeedNotice } from "@/components/feed-notice";
+import { LaunchCard } from "@/components/launch-card";
+import { LaunchTime } from "@/components/launch-time";
+import { getTelescopeCatalog } from "@/lib/telescopes/catalog";
+
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const [feed, { telescopes }] = await Promise.all([getLaunchFeed(), getTelescopeCatalog()]);
   const featured = featuredLaunch(feed.launches);
+  const demo = feed.mode === "demo";
+  const upcoming = feed.launches.filter(({ id }) => id !== featured?.id).slice(0, 3);
+
   return (
     <>
       <section className="hero shell">
         <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="signal-dot" /> For the endlessly curious
-          </span>
-          <h1>
-            The universe
-            <br />
-            is calling.
-            <br />
-            <em>Look up.</em>
-          </h1>
-          <p>
-            Follow the next launch. Find a new perspective.
-            <br className="desktop-break" /> Get a little closer to the
-            extraordinary.
-          </p>
+          <h1>The universe is calling.<br /><em>Look up.</em></h1>
+          <p>Track upcoming launches, find a telescope to look through, and keep a journal of what you discover.</p>
           <div className="hero-actions">
             <Link className="button primary" href="/launches">
-              Explore launches <ArrowUpRight size={18} />
+              Explore launches <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <Link className="quiet-link" href="/explore">
-              Find your window <ArrowRight size={17} />
+            <Link className="button secondary" href="/explore">
+              Find telescopes <ArrowRight size={17} aria-hidden="true" />
             </Link>
-          </div>
-          <div className="hero-footnote">
-            <span className="tiny-orbit" /> One planet. Endless possibilities.
           </div>
         </div>
-        <EarthScene telescopes={telescopes} launches={feed.launches} demo={feed.mode === "demo"} />
+        <EarthScene telescopes={telescopes} launches={feed.launches} demo={demo} />
       </section>
-      <section className="shell featured-section">
-        <FeedNotice feed={feed} />
+
+      <section className="shell featured-section" aria-label="Upcoming launch schedule">
         {featured ? (
           <div className="featured-panel">
             <div className="featured-intro">
               <span className="eyebrow">
-                <Radio size={14} />
-                {feed.mode === "demo"
-                  ? "Featured preview mission"
-                  : "Next on the horizon"}
+                <Radio size={15} aria-hidden="true" /> {demo ? "Featured preview mission" : "Featured launch"}
               </span>
               <h2>{featured.name.split(" | ")[1] ?? featured.name}</h2>
-              <p>
-                {featured.rocket} <span>·</span> {featured.provider}
+              <p>{featured.rocket} · {featured.provider}</p>
+              <p className="location">
+                <MapPin size={15} aria-hidden="true" /> {featured.location}
               </p>
-              <span className="location">
-                <MapPin size={13} />
-                {featured.location}
-              </span>
             </div>
             <div className="featured-clock">
-              <span className="eyebrow">
-                {feed.mode === "demo"
-                  ? "Illustrative countdown"
-                  : "Scheduled launch"}
-              </span>
+              <p className="scheduled-date"><LaunchTime launch={featured} /></p>
               <Countdown launch={featured} />
             </div>
-            <Link
-              href={`/launches/${featured.id}`}
-              className="round-link"
-              aria-label={`Explore ${featured.name}`}
-            >
-              <ArrowUpRight size={26} />
+            <Link href={"/launches/" + featured.id} className="button secondary featured-link">
+              Mission details <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         ) : (
           <div className="empty-state">
-            <h2>The next chapter is on its way.</h2>
-            <p>Check back for upcoming missions.</p>
+            <h2>{feed.unavailable ? "Schedule temporarily unavailable" : "No upcoming launches listed"}</h2>
+            <p>Find telescope images and observing opportunities in the meantime.</p>
+            <Link className="button secondary" href="/explore">Browse telescopes</Link>
           </div>
         )}
+        <FeedNotice feed={feed} />
       </section>
-      <section className="shell section-block">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">The next chapter</span>
-            <h2>Beyond the launchpad.</h2>
+
+      {upcoming.length > 0 && (
+        <section className="shell section-block">
+          <div className="section-heading">
+            <h2>More upcoming launches</h2>
+            <Link className="quiet-link" href="/launches">
+              All missions <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-          <Link className="quiet-link" href="/launches">
-            All missions <ArrowRight size={17} />
-          </Link>
-        </div>
-        <div className="launch-grid">
-          {feed.launches.slice(0, 3).map((launch, index) => (
-            <LaunchCard
-              key={launch.id}
-              launch={launch}
-              index={index}
-              demo={feed.mode === "demo"}
-            />
-          ))}
-        </div>
-      </section>
+          <div className="launch-grid">
+            {upcoming.map((launch, index) => (
+              <LaunchCard key={launch.id} launch={launch} index={index} demo={demo} headingLevel={3} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="shell section-block discovery-section">
         <div className="discovery-title">
-          <span className="eyebrow">Your own way to explore</span>
-          <h2>
-            Space is closer
-            <br />
-            than you think.
-          </h2>
-          <p>
-            You don’t need a spacesuit.
-            <br />
-            Just a place to start.
-          </p>
+          <h2>Explore the night sky</h2>
         </div>
         <Link className="discovery-card" href="/explore">
-          <Telescope size={30} strokeWidth={1} />
-          <h3>A window to the night sky.</h3>
-          <p>
-            Discover observing opportunities and public telescope resources
-            around the world.
-          </p>
-          <span className="quiet-link">
-            Telescope explorer <ArrowUpRight size={17} />
-          </span>
+          <Telescope size={30} strokeWidth={1.5} aria-hidden="true" />
+          <h3>Telescope explorer</h3>
+          <p>Find scheduled broadcasts, recent observations, and telescope image archives.</p>
+          <ArrowUpRight className="discovery-arrow" size={20} aria-hidden="true" />
         </Link>
         <Link className="discovery-card" href="/journal">
-          <NotebookPen size={30} strokeWidth={1} />
-          <h3>Make the moment yours.</h3>
-          <p>Turn a little curiosity into a personal record of discovery.</p>
-          <span className="quiet-link">
-            Observing journal <ArrowUpRight size={17} />
-          </span>
-        </Link>
-      </section>
-      <section className="closing shell">
-        <span className="eyebrow">Stay curious</span>
-        <h2>
-          There’s a whole universe
-          <br />
-          waiting outside your everyday.
-        </h2>
-        <Link className="button secondary" href="/launches">
-          Find your next mission <ArrowUpRight size={18} />
+          <NotebookPen size={30} strokeWidth={1.5} aria-hidden="true" />
+          <h3>Observing journal</h3>
+          <p>Keep private notes and link observations to your saved missions and telescope resources.</p>
+          <ArrowUpRight className="discovery-arrow" size={20} aria-hidden="true" />
         </Link>
       </section>
     </>

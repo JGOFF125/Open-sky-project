@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { LaunchCard } from "./launch-card";
 
 export function LaunchExplorer({ launches, demo }) {
@@ -13,27 +13,27 @@ export function LaunchExplorer({ launches, demo }) {
   const statuses = [...new Set(launches.map((launch) => launch.status))].sort();
   const filtered = launches.filter(
     (launch) =>
-      `${launch.name} ${launch.rocket} ${launch.location}`
+      `${launch.name} ${launch.rocket} ${launch.location} ${launch.provider}`
         .toLowerCase()
-        .includes(search.toLowerCase()) &&
+        .includes(search.trim().toLowerCase()) &&
       (!provider || provider === launch.provider) &&
       (!status || status === launch.status),
   );
   return (
     <>
-      <div className="filter-bar">
+      <div className="filter-bar launch-filters">
         <label className="search-box">
-          <Search size={18} />
+          <Search size={18} aria-hidden="true" />
           <span className="sr-only">Search missions</span>
           <input
+            type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search missions, rockets, locations..."
+            placeholder="Mission, rocket, place or provider"
           />
         </label>
-        <SlidersHorizontal className="filter-icon" size={18} />
         <label>
-          <span className="sr-only">Launch provider</span>
+          <span>Launch provider</span>
           <select
             value={provider}
             onChange={(event) => setProvider(event.target.value)}
@@ -45,7 +45,7 @@ export function LaunchExplorer({ launches, demo }) {
           </select>
         </label>
         <label>
-          <span className="sr-only">Launch status</span>
+          <span>Launch status</span>
           <select
             value={status}
             onChange={(event) => setStatus(event.target.value)}

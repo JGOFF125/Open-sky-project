@@ -35,9 +35,9 @@ export function SiteHeader() {
       </Link>
       <nav aria-label="Main navigation">
         {[
-          ["/", "Discover"],
+          ["/", "Home"],
           ["/launches", "Launches"],
-          ["/explore", "Observatories"],
+          ["/explore", "Telescopes"],
           ["/journal", "Journal"],
         ].map(([href, label]) => (
           <Link
@@ -62,8 +62,8 @@ export function SiteHeader() {
       <div className="header-account">
         {loading ? null : user ? (
           <>
-            <Link href="/saved" className="header-personal">
-              My sky <ArrowUpRight size={15} />
+            <Link href="/saved" className="header-personal" aria-current={pathname === "/saved" ? "page" : undefined}>
+              Saved <ArrowUpRight size={15} />
             </Link>
             <button
               type="button"

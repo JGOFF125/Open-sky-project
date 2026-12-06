@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata = {
   title: {
-    default: "OpenSky — A little closer to the extraordinary",
+    default: "OpenSky — Launch Tracker & Telescope Explorer",
     template: "%s | OpenSky",
   },
   description:
@@ -25,8 +25,8 @@ export default function RootLayout({ children }) {
             <Link className="footer-brand" href="/">
               opensky.
             </Link>
-            <p>A little curiosity. An infinite universe.</p>
             <div>
+              <Link href="/explore/deep-space">Deep space</Link>
               <Link href="/journal">Journal</Link>
               <a
                 href="https://thespacedevs.com/llapi"

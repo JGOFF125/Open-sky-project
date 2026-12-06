@@ -2,10 +2,9 @@
 export default function ErrorPage({ reset }) {
   return (
     <section className="shell preview-page">
-      <span className="eyebrow">Signal interrupted</span>
-      <h1>Let’s reconnect.</h1>
+      <h1>This page couldn’t load</h1>
       <p className="lead">
-        Something interrupted this page. Try loading it again.
+        Try again to reload this page.
       </p>
       <button className="button primary" onClick={reset}>
         Try again

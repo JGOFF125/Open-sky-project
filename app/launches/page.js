@@ -7,15 +7,8 @@ export default async function Launches() {
   const feed = await getLaunchFeed();
   return (
     <section className="shell page-section">
-      <span className="eyebrow">Launch explorer / 01</span>
-      <h1>
-        Next stop.
-        <br />
-        <em>Beyond.</em>
-      </h1>
-      <p className="lead">
-        The missions taking us a little further. Find one to follow.
-      </p>
+      <h1>Upcoming <em>launches</em></h1>
+      <p className="lead">Find rocket launches by mission, provider, or location.</p>
       <FeedNotice feed={feed} />
       {!feed.unavailable && (
         <LaunchExplorer launches={feed.launches} demo={feed.mode === "demo"} />

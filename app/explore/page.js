@@ -17,7 +17,7 @@ export default async function Explore() {
   return (
     <section className="shell page-section">
       <h1>
-        Telescope <em>explorer.</em>
+        Telescope <em>explorer</em>
       </h1>
       <p className="lead">
         Watch scheduled telescope broadcasts, see recent telescope images, and

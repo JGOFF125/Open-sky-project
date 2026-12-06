@@ -82,7 +82,7 @@ export default function DeepSpacePage() {
         <ArrowLeft size={16} aria-hidden="true" /> Telescope explorer
       </Link>
       <h1>
-        Deep <em>space.</em>
+        Deep <em>space</em>
       </h1>
       <p className="lead">
         Explore real Hubble and Webb images, watch a ground telescope, or

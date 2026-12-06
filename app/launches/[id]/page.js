@@ -29,18 +29,14 @@ export default async function Mission({ params }) {
       <FeedNotice feed={feed} />
       <div className="mission-heading">
         <div>
-          <span className="eyebrow">{launch.provider} / Mission overview</span>
+          <span className="eyebrow">{launch.provider}</span>
           <h1>{launch.name.split(" | ")[1] ?? launch.name}</h1>
           <span className="pill">{launch.status}</span>
-        </div>
-        <div className="mission-emblem" aria-hidden="true">
-          <span>OS</span>
-          <small>{launch.rocket}</small>
         </div>
       </div>
       <div className="mission-columns">
         <div>
-          <h2>Every mission starts with a question.</h2>
+          <h2>Mission overview</h2>
           <p className="lead">{launch.description}</p>
           <dl className="mission-facts">
             {[
@@ -63,7 +59,7 @@ export default async function Mission({ params }) {
         </div>
         <aside className="mission-aside">
           <span className="eyebrow">
-            {feed.mode === "demo" ? "Sample schedule" : "The countdown"}
+            {feed.mode === "demo" ? "Sample schedule" : "Launch countdown"}
           </span>
           <Countdown launch={launch} compact />
           <p>

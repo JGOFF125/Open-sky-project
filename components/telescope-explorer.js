@@ -9,7 +9,7 @@ import { resourceHref } from "@/lib/resources";
 
 const accessLabels = {
   broadcast: "Scheduled telescope broadcasts",
-  "telescope-images": "Near-live telescope images",
+  "telescope-images": "Recent telescope images",
   "telescope-replay": "Telescope replays",
   "image-request": "Image requests",
   "course-access": "Course access",
@@ -166,9 +166,9 @@ function TelescopeCard({ source }) {
       <p className="source-location">
         <MapPin size={15} aria-hidden="true" /> {source.locationName}
       </p>
-      <p className="source-location-note">{source.locationNotes}</p>
       <details>
         <summary>Access requirements and limitations</summary>
+        <p className="source-location-note">{source.locationNotes}</p>
         <ul>
           {[...source.requirements, ...source.limitations].map((item) => (
             <li key={item}>{item}</li>
