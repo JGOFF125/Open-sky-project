@@ -22,7 +22,7 @@ export default async function Home() {
       <section className="hero shell">
         <div className="hero-copy">
           <h1>The universe is calling.<br /><em>Look up.</em></h1>
-          <p>Track upcoming launches, find a telescope to look through, and keep a journal of what you discover.</p>
+          <p>Track rocket launches, find public telescope broadcasts and images, and log your observations.</p>
           <div className="hero-actions">
             <Link className="button primary" href="/launches">
               Explore launches <ArrowUpRight size={18} aria-hidden="true" />
