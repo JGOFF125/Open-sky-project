@@ -38,7 +38,7 @@ export function EarthScene({ telescopes, launches, demo }) {
   const locations = useMemo(() => groupLocations(telescopes, launches), [telescopes, launches]);
   const mount = useRef(null);
   const markers = useRef(new Map());
-  const angle = useRef(0);
+  const angle = useRef(toTurn(-16 * toRadians));
   const motion = useRef({ paused: false, hover: false });
   const redraw = useRef(() => {});
   const closeButton = useRef(null);
@@ -109,7 +109,7 @@ export function EarthScene({ telescopes, launches, demo }) {
         requestDraw();
         return;
       }
-      if (moving) angle.current = toTurn(angle.current + Math.min(elapsed, 48) * 0.00011);
+      if (moving) angle.current = toTurn(angle.current + Math.min(elapsed, 48) * 0.000065);
       lastFrame = moving ? now : null;
 
       if (dirty || renderedAngle !== angle.current) {
@@ -141,8 +141,8 @@ export function EarthScene({ telescopes, launches, demo }) {
     async function initialize() {
       const image = new Image();
       const saveData = navigator.connection?.saveData;
-      const src = host.clientWidth < 480 || saveData ? compactTexture : detailedTexture;
-      image.src = src.src;
+      const texture = host.clientWidth < 480 || saveData ? compactTexture : detailedTexture;
+      image.src = texture.src;
       try {
         await image.decode();
       } catch {

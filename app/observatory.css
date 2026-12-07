@@ -261,6 +261,7 @@ a.button.primary:hover {
 @media (max-width: 900px) {
   .featured-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .hero h1 { font-size: clamp(46px, 7vw, 67px); }
+  .globe-viewport::before { transform: scale(1.07, .95); }
 }
 
 @media (max-width: 760px) {
@@ -275,6 +276,8 @@ a.button.primary:hover {
   .hero h1 { font-size: clamp(43px, 10vw, 72px); }
   .hero-actions { margin-top: 18px; }
   .globe-scene { width: min(100%, 458px); }
+  .feed-notice > span:not(.notice-dot) { flex: 1 1 200px; min-width: 0; }
+  .feed-notice .notice-dot { align-self: flex-start; margin-top: .55em; }
 
   .home-schedule .launch-card + .launch-card {
     border-left: 0;

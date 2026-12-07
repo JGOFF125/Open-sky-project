@@ -47,7 +47,9 @@ const fragmentShader = [
   "  float sun = max(0.0, dot(vec3(p, z), normalize(vec3(-0.57, 0.42, 0.72))));",
   "  float rim = pow(1.0 - z, 2.8) * (0.16 + 0.65 * sun);",
   "  vec3 scatter = vec3(0.105, 0.29, 0.46) * rim;",
-  "  vec3 color = day * (0.33 + 0.72 * sun) + scatter;",
+  "  float ocean = smoothstep(0.012, 0.09, day.b - max(day.r, day.g));",
+  "  vec3 seaHaze = vec3(0.015, 0.045, 0.10) * ocean * (0.4 + 0.6 * sun);",
+  "  vec3 color = day * (0.43 + 0.68 * sun) + scatter + seaHaze;",
   "  gl_FragColor = vec4(color, smoothstep(0.0, edge, 1.0 - r));",
   "}",
 ].join("\n");
