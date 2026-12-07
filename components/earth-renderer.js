@@ -31,6 +31,7 @@ const fragmentShader = [
   "uniform vec2 tilt;",
   "uniform float scale;",
   "uniform float edge;",
+  "uniform float repeatLongitude;",
   "varying vec2 point;",
   "const float pi = 3.141592653589793;",
   "void main() {",
@@ -42,10 +43,11 @@ const fragmentShader = [
   "  float zLocal = -p.y * tilt.y + z * tilt.x;",
   "  float u = 0.5 + atan(-zLocal, p.x) / (2.0 * pi) - longitude;",
   "  float v = 0.5 - asin(yLocal) / pi;",
-  "  vec3 day = texture2D(surface, vec2(fract(u), v)).rgb;",
-  "  float sun = max(0.0, dot(vec3(p, z), normalize(vec3(-0.54, 0.38, 0.74))));",
-  "  float rim = pow(1.0 - z, 3.0) * (0.18 + 0.55 * sun);",
-  "  vec3 color = day * (0.40 + 0.64 * sun) + rim * vec3(0.12, 0.40, 0.58);",
+  "  vec3 day = texture2D(surface, vec2(mix(fract(u), u, repeatLongitude), v)).rgb;",
+  "  float sun = max(0.0, dot(vec3(p, z), normalize(vec3(-0.57, 0.42, 0.72))));",
+  "  float rim = pow(1.0 - z, 2.8) * (0.16 + 0.65 * sun);",
+  "  vec3 scatter = vec3(0.105, 0.29, 0.46) * rim;",
+  "  vec3 color = day * (0.33 + 0.72 * sun) + scatter;",
   "  gl_FragColor = vec4(color, smoothstep(0.0, edge, 1.0 - r));",
   "}",
 ].join("\n");
@@ -105,23 +107,27 @@ function createWebGLRenderer(image) {
     texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    const repeatLongitude = [image.width, image.height].every((size) => (size & (size - 1)) === 0);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeatLongitude ? gl.REPEAT : gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, repeatLongitude ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    if (repeatLongitude) gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     if (gl.getError() !== gl.NO_ERROR) throw new Error("Globe texture upload failed");
 
     gl.uniform1i(gl.getUniformLocation(program, "surface"), 0);
     gl.uniform1f(gl.getUniformLocation(program, "scale"), earthScale);
+    gl.uniform1f(gl.getUniformLocation(program, "repeatLongitude"), Number(repeatLongitude));
     gl.uniform2f(gl.getUniformLocation(program, "tilt"), tiltCos, tiltSin);
     const longitude = gl.getUniformLocation(program, "longitude");
     const edge = gl.getUniformLocation(program, "edge");
 
     return {
       canvas,
-      frameInterval: 0,
+      frameInterval: 1000 / 60 - 1,
       resize(width) {
-        const size = Math.max(1, Math.min(1280, Math.round(width * Math.min(window.devicePixelRatio || 1, 2))));
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, width < 480 ? 1.75 : 2);
+        const size = Math.max(1, Math.min(1280, Math.round(width * pixelRatio)));
         canvas.width = canvas.height = size;
         gl.viewport(0, 0, size, size);
         gl.uniform1f(edge, 4 * earthScale / size);
@@ -147,11 +153,13 @@ function createCanvasRenderer(image) {
   if (!context) return null;
 
   const sourceCanvas = document.createElement("canvas");
-  const { width, height } = image;
+  const width = Math.min(1536, image.width);
+  const height = Math.round(width * image.height / image.width);
   sourceCanvas.width = width;
   sourceCanvas.height = height;
   const sourceContext = sourceCanvas.getContext("2d", { willReadFrequently: true });
-  sourceContext.drawImage(image, 0, 0);
+  if (!sourceContext) return null;
+  sourceContext.drawImage(image, 0, 0, width, height);
   const source = sourceContext.getImageData(0, 0, width, height).data;
   const output = context.createImageData(size, size);
   const samples = [];

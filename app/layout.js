@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/components/auth-provider";
 import Link from "next/link";
 import "./globals.css";
+import "./observatory.css";
 
 export const metadata = {
   title: {

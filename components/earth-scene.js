@@ -4,9 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 import { resourceHref } from "@/lib/resources";
+import compactTexture from "@/public/images/earth-blue-marble-1536.jpg";
+import detailedTexture from "@/public/images/earth-blue-marble-4096.jpg";
 import { createEarthRenderer, earthPoint, earthScale, projectPoint, toRadians } from "./earth-renderer";
 
 const FULL_TURN = 2 * Math.PI;
+const fallbackTexture = "/images/earth-blue-marble.jpg";
 const toTurn = (angle) => ((angle % FULL_TURN) + FULL_TURN) % FULL_TURN;
 
 function groupLocations(telescopes, launches) {
@@ -137,8 +140,16 @@ export function EarthScene({ telescopes, launches, demo }) {
 
     async function initialize() {
       const image = new Image();
-      image.src = "/images/earth-blue-marble.jpg";
-      await image.decode();
+      const saveData = navigator.connection?.saveData;
+      const src = host.clientWidth < 480 || saveData ? compactTexture : detailedTexture;
+      image.src = src.src;
+      try {
+        await image.decode();
+      } catch {
+        if (disposed) return;
+        image.src = fallbackTexture;
+        await image.decode();
+      }
       if (disposed) return;
 
       function install(preferWebGL) {
@@ -244,7 +255,7 @@ export function EarthScene({ telescopes, launches, demo }) {
       <details className="globe-locations"><summary>Browse all {locations.length} ground locations</summary>
         <div>{locations.map((location) => <button key={location.key} type="button" onClick={(event) => select(location, event.currentTarget)}>{location.name} <span>{location.type === "launch" ? "Launch" : "Telescope"}</span></button>)}</div>
       </details>
-      <p className="globe-credit"><a href="https://svs.gsfc.nasa.gov/2915" target="_blank" rel="noreferrer">NASA Blue Marble</a> · Geographic illustration</p>
+      <p className="globe-credit"><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Blue Marble: Next Generation</a> · Geographic illustration</p>
     </section>
   );
 }
