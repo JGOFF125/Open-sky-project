@@ -1,0 +1,619 @@
+/* Shared interior layout */
+.interior-page {
+  min-width: 0;
+  padding-block: clamp(24px, 4.5vw, 56px) clamp(48px, 7vw, 88px);
+}
+
+.interior-intro {
+  --intro-accent: var(--cyan);
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-top-color: var(--intro-accent);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 0 0, #1d3445, var(--panel) 66%);
+}
+
+.interior-intro[data-tone="amber"] {
+  --intro-accent: var(--amber);
+  background: radial-gradient(ellipse at 0 0, #332a27, var(--panel) 64%);
+}
+
+.interior-intro.has-art {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  overflow: hidden;
+}
+
+.interior-copy {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(22px, 4.5vw, 56px);
+}
+
+.interior-copy h1, .mission-overview h1, .auth-content h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(39px, 6vw, 73px);
+  font-weight: 530;
+  letter-spacing: -.065em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.interior-copy h1 em { color: var(--intro-accent); }
+
+.interior-copy > p, .auth-content > .lead {
+  max-width: 49ch;
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.interior-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.interior-art {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 248px;
+  margin: 0;
+  display: flex;
+  align-items: end;
+  background: #0b131d;
+}
+
+.interior-art img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.interior-art[data-subject="launch"] img { object-position: 52% 55%; }
+.interior-art[data-subject="nebula"] img { object-position: 48% 48%; }
+
+.interior-art::after, .auth-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #070c15e8, #070c154d 40%, transparent 68%);
+  pointer-events: none;
+}
+
+.interior-art figcaption, .auth-art-credit {
+  padding: 12px 16px;
+  color: #d1dbe6;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.interior-art figcaption a, .auth-art-credit {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.interior-page > .feed-notice {
+  margin: 10px 0 16px;
+}
+
+.interior-back {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.interior-section {
+  margin-top: clamp(24px, 4vw, 48px);
+  scroll-margin-top: 22px;
+}
+
+.interior-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 14px;
+}
+
+.interior-section-heading h2, .deep-space-page .deep-space-section > h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 520;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.interior-section-heading .result-count { margin: 0; }
+
+.interior-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  margin: 22px 0;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.interior-tabs > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 9px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.interior-tabs > a:hover, .interior-tabs > a[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--cyan);
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-credit { color: var(--muted); font-size: 12px; }
+
+/* Launch schedule and mission detail */
+.launch-highlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(215px, .82fr) auto;
+  align-items: center;
+  gap: clamp(13px, 2.5vw, 28px);
+  padding: clamp(16px, 2.8vw, 30px);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.launch-highlight > div, .mission-window { min-width: 0; }
+
+.launch-highlight .eyebrow, .mission-overview .eyebrow {
+  color: var(--amber);
+  letter-spacing: .10em;
+}
+
+.launch-highlight h2 {
+  margin: 8px 0;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 540;
+  letter-spacing: -.04em;
+  line-height: 1.13;
+  overflow-wrap: anywhere;
+}
+
+.launch-highlight-time time, .mission-window > p {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.launch-highlight .countdown strong, .mission-window .countdown strong { color: var(--amber); }
+.launch-highlight .countdown-message, .mission-window .countdown-message { margin: 0; }
+
+.schedule-section .filter-bar { margin: 0 0 12px; }
+
+.clear-filter {
+  min-height: 44px;
+  margin: -4px 0 6px;
+  padding-inline: 4px;
+  color: var(--cyan);
+}
+
+.schedule-list {
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.schedule-list li + li { border-top: 1px solid var(--line); }
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, .95fr) auto;
+  align-items: center;
+  gap: 14px 24px;
+  padding: clamp(14px, 2.6vw, 26px);
+  overflow-wrap: anywhere;
+}
+
+.schedule-row:hover, .schedule-row:focus-visible { background: #172736; }
+.schedule-row:focus-visible { outline-offset: -4px; }
+
+.schedule-mission h3 {
+  margin: 0 0 4px;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 550;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.schedule-mission p, .schedule-time time {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.schedule-row .location { margin: 0; align-items: flex-start; }
+
+.schedule-time {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+}
+
+.mission-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #4a5265;
+  border-radius: 4px;
+  color: #d3dce7;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.mission-status[data-confirmed="true"] { border-color: #538778; color: #a2e7d5; }
+.schedule-arrow { color: var(--amber); }
+
+.mission-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(265px, .58fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 34px);
+  padding: clamp(17px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-top-color: var(--amber);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 0 0, #2b2729, var(--panel) 66%);
+}
+
+.mission-overview h1 { margin: 9px 0 13px; font-size: clamp(34px, 5.7vw, 69px); }
+
+.mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.mission-window {
+  padding: clamp(12px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  background: var(--field);
+  border-radius: var(--radius);
+}
+
+.mission-window h2, .mission-watch h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mission-window h2 {
+  margin: 0 0 8px;
+  color: var(--amber);
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.mission-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, .75fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.mission-detail-panel {
+  min-width: 0;
+  padding: clamp(17px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.mission-detail-panel h2 {
+  margin: 0 0 9px;
+  font-size: clamp(20px, 2.6vw, 25px);
+  font-weight: 540;
+  letter-spacing: -.03em;
+}
+
+.mission-detail-panel p { overflow-wrap: anywhere; }
+.mission-detail-facts { margin-bottom: 0; }
+.mission-watch > h2 svg { color: var(--cyan); }
+.mission-watch .broadcast-unavailable { margin-bottom: 0; }
+
+.mission-save {
+  margin-top: 21px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.mission-save p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+/* Observatory directory and image archive */
+.telescope-page .telescope-controls {
+  display: grid;
+  grid-template-columns: minmax(165px, 1.1fr) minmax(145px, 1fr) auto;
+  align-items: end;
+  margin: 0 0 14px;
+}
+
+.telescope-page .telescope-controls label { flex-wrap: nowrap; }
+.telescope-page .map-toggle { padding: 0 8px; }
+
+.telescope-page .observing-map-section {
+  margin-top: 0;
+  scroll-margin-top: 18px;
+}
+
+.map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.map-heading h2, .map-heading .map-legend { margin: 0; }
+
+.observing-map .leaflet-tile-pane { filter: saturate(.7) brightness(.88); }
+.map-location-list a { overflow-wrap: anywhere; }
+
+.telescope-page .telescope-grid, .saved-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 0;
+}
+
+.telescope-page .telescope-card, .saved-card {
+  display: flex;
+  flex-direction: column;
+  border-top-color: #4e7c7b;
+}
+
+.telescope-page .telescope-card[data-access="broadcast"], .saved-card[data-resource="launch"] { border-top-color: var(--amber); }
+
+.telescope-card h3, .saved-card h3 {
+  margin: 9px 0 5px;
+  font-size: clamp(19px, 2.4vw, 24px);
+  font-weight: 550;
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+
+.source-description { margin: 12px 0; }
+.telescope-page .source-location { margin-top: auto; }
+.telescope-page .source-verification { width: fit-content; }
+
+.deep-space-page .deep-space-section {
+  padding-top: 24px;
+  margin-top: 30px;
+  scroll-margin-top: 14px;
+}
+
+.deep-space-page .deep-space-section > h2 { margin-bottom: 16px; }
+
+.deep-space-page .archive-layout {
+  grid-template-columns: minmax(0, 1.35fr) minmax(245px, .65fr);
+}
+
+.archive-controls h3 { margin-top: 0; }
+.archive-options button {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+}
+.archive-options small { display: block; }
+.archive-controls { padding: 16px; }
+
+/* Private tools and account screens */
+.personal-page .interior-intro { background: radial-gradient(ellipse at 100% 0, #183440, var(--panel) 76%); }
+.personal-page .interior-copy { padding-block: clamp(20px, 3.6vw, 42px); }
+.workspace-tabs { margin-block: 14px 24px; }
+
+.workspace-status, .workspace-gate, .state-panel {
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.workspace-gate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px 20px;
+}
+
+.workspace-icon {
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  align-self: center;
+  color: var(--cyan);
+  background: #172b37;
+  border: 1px solid #416072;
+  border-radius: var(--radius);
+}
+
+.workspace-gate h2, .journal-list-heading h2, .journal-form-heading h2 {
+  font-size: clamp(21px, 2.7vw, 27px);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+}
+
+.workspace-gate h2 { margin: 0 0 4px; }
+.workspace-gate p { margin: 0; color: var(--muted); font-size: 14px; }
+.workspace-gate .interior-actions { margin: 0; }
+
+.personal-page .journal-layout {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  margin-top: 0;
+  gap: 20px;
+}
+
+.personal-page .journal-form {
+  min-width: 0;
+  border-top: 1px solid var(--cyan);
+}
+
+.personal-page .journal-list-heading { margin-top: 0; }
+
+.personal-page .journal-entry {
+  margin: 0 0 10px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.personal-page .journal-entry::before { content: none; }
+.personal-page .journal-entry .journal-entry-date { color: var(--cyan); }
+.personal-page .journal-form textarea { resize: vertical; }
+.saved-card .feature-form { margin-top: auto; }
+.saved-card .feature-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; }
+.saved-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.saved-filters button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+.saved-page .empty-state .interior-actions { justify-content: center; }
+.saved-empty-icon { margin: 0 auto 12px; color: var(--cyan); }
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-block: clamp(24px, 5vw, 64px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: clip;
+  background: var(--panel);
+}
+
+.auth-content { min-width: 0; padding: clamp(18px, 4vw, 44px); }
+.auth-content h1 { margin-top: 12px; font-size: clamp(35px, 5vw, 56px); }
+.auth-return { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); font-size: 13px; }
+
+.auth-content .auth-form {
+  margin-top: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.auth-content .empty-state { margin-top: 20px; }
+.auth-content .auth-switch { text-align: left; }
+.auth-password { position: relative; }
+.auth-password input { padding-right: 52px; }
+
+.auth-password button {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  display: grid;
+  width: 42px;
+  min-height: 42px;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.auth-password button:hover { color: var(--cyan); }
+.auth-password button:focus-visible { outline-offset: -3px; }
+
+.auth-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 260px;
+  background: #142335;
+}
+
+.auth-art img { z-index: -2; object-fit: cover; object-position: 56% 43%; }
+.auth-art::after { background: linear-gradient(0deg, #070c15 0%, #070c15df 25%, #070c1550 63%, transparent); }
+.auth-art-content { padding: clamp(16px, 3vw, 34px); }
+.auth-art-content ul { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.auth-art-content li { display: flex; align-items: center; gap: 8px; color: #f2f5fa; }
+.auth-art-content li svg { flex: none; color: var(--cyan); }
+.auth-art-credit { display: block; width: fit-content; padding: 12px 0 0; }
+
+.state-page {
+  display: grid;
+  place-items: center;
+  min-height: min(65vh, 550px);
+  padding-block: 24px;
+}
+
+.state-panel {
+  width: min(100%, 650px);
+  text-align: center;
+}
+
+.state-panel h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+}
+
+.state-panel p { margin: 0; color: var(--muted); }
+.state-panel .interior-actions { justify-content: center; }
+.state-panel .loading-orbit { width: 36px; height: 36px; margin: 0 auto 12px; }
+
+@media (max-width: 850px) {
+  .workspace-gate { grid-template-columns: auto minmax(0, 1fr); }
+  .workspace-gate .interior-actions { grid-column: 1 / -1; }
+  .launch-highlight { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .launch-highlight > .button { justify-self: start; }
+  .schedule-row { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) auto; }
+  .schedule-row > .location { grid-row: 2; grid-column: 1 / 3; }
+}
+
+@media (max-width: 700px) {
+  .interior-intro.has-art, .mission-overview, .mission-detail-grid,
+  .deep-space-page .archive-layout, .auth-layout, .personal-page .journal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .interior-art { min-height: clamp(148px, 37vw, 225px); }
+  .interior-art img { object-position: 50% 58%; }
+  .interior-copy { padding: 21px 16px; }
+  .interior-copy .interior-actions { margin-top: 15px; }
+  .telescope-page .telescope-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .telescope-page .map-toggle { grid-column: 1 / -1; min-height: 36px; }
+  .telescope-page .telescope-grid, .saved-grid { grid-template-columns: minmax(0, 1fr); }
+  .auth-art { min-height: 215px; }
+  .footer nav { width: 100%; order: 3; }
+}
+
+@media (max-width: 470px) {
+  .launch-highlight { grid-template-columns: minmax(0, 1fr); }
+  .schedule-row { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .schedule-row > .location { grid-column: 1; grid-row: 2; }
+  .schedule-time { grid-column: 1; grid-row: 3; }
+  .schedule-arrow { grid-column: 2; grid-row: 1; }
+  .interior-tabs { gap: 0 6px; }
+}

@@ -98,17 +98,16 @@ export function ObservingMap({ locations, launchLabel }) {
 
   return (
     <section
+      id="observing-map"
       className="observing-map-section"
       aria-labelledby="observing-map-heading"
     >
-      <h2 id="observing-map-heading">Observing and launch map</h2>
-      <div className="map-legend">
-        <span>
-          <i className="observing-pin telescope" /> Observing sites
-        </span>
-        <span>
-          <i className="observing-pin launch" /> {launchLabel}
-        </span>
+      <div className="map-heading">
+        <h2 id="observing-map-heading">Observing and launch map</h2>
+        <div className="map-legend">
+          <span><i className="observing-pin telescope" aria-hidden="true" /> Observing sites</span>
+          <span><i className="observing-pin launch" aria-hidden="true" /> {launchLabel}</span>
+        </div>
       </div>
       <div
         className="observing-map"

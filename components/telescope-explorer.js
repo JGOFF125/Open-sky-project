@@ -82,7 +82,7 @@ export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
   );
   return (
     <div className="telescope-explorer">
-      <div className="filter-bar telescope-controls">
+      <div className="filter-bar telescope-controls" role="group" aria-label="Map and observatory filters">
         <label>
           Access type
           <select
@@ -121,30 +121,30 @@ export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
         </label>
       </div>
       <ObservingMap locations={locations} launchLabel={launchLabel} />
-      <p className="result-count" aria-live="polite">
-        {visible.length} observing{" "}
-        {visible.length === 1 ? "resource" : "resources"}
-      </p>
-      {visible.length === 0 && (
-        <div className="empty-state">
-          <p>No observing resources match these filters.</p>
-          <button
-            type="button"
-            className="button secondary"
-            onClick={() => {
+      <section className="interior-section" id="observatory-directory" aria-labelledby="directory-title">
+        <div className="interior-section-heading">
+          <h2 id="directory-title">Observing resources</h2>
+          <p className="result-count" aria-live="polite">
+            {visible.length} {visible.length === 1 ? "resource" : "resources"}
+          </p>
+        </div>
+        {visible.length === 0 ? (
+          <div className="empty-state">
+            <h3>No resources match these filters</h3>
+            <p>Try another location or access type.</p>
+            <button type="button" className="button secondary" onClick={() => {
               setAccess("");
               setRegion("");
-            }}
-          >
-            Clear filters
-          </button>
-        </div>
-      )}
-      <div className="telescope-grid">
-        {visible.map((source) => (
-          <TelescopeCard key={source.id} source={source} />
-        ))}
-      </div>
+            }}>
+              Clear filters
+            </button>
+          </div>
+        ) : (
+          <div className="telescope-grid">
+            {visible.map((source) => <TelescopeCard key={source.id} source={source} />)}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
@@ -155,14 +155,14 @@ function TelescopeCard({ source }) {
     "unam-morelia-lunar-eclipse",
   ].includes(source.id);
   return (
-    <article className="telescope-card" id={source.id}>
+    <article className="telescope-card" id={source.id} data-access={source.accessType}>
       <span className="eyebrow">
         <Telescope size={15} aria-hidden="true" />{" "}
         {accessLabels[source.accessType]} · Free
       </span>
-      <h2>{source.name}</h2>
+      <h3>{source.name}</h3>
       <p className="source-provider">{source.provider}</p>
-      <p>{source.description}</p>
+      <p className="source-description">{source.description}</p>
       <p className="source-location">
         <MapPin size={15} aria-hidden="true" /> {source.locationName}
       </p>

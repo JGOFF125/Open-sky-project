@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { PageIntro } from "@/components/page-intro";
+import { observatoryArtwork } from "@/lib/interior-artwork";
 import { FeedNotice } from "@/components/feed-notice";
 import { TelescopeExplorer } from "@/components/telescope-explorer";
 import { getLaunchFeed } from "@/lib/launches/service";
@@ -15,20 +17,19 @@ export default async function Explore() {
     getLaunchFeed(),
   ]);
   return (
-    <section className="shell page-section">
-      <h1>
-        Telescope <em>explorer</em>
-      </h1>
-      <p className="lead">
-        Watch scheduled telescope broadcasts, see recent telescope images, and
-        find public observing opportunities.
-      </p>
-      <Link
-        className="button primary deep-space-entry"
-        href="/explore/deep-space"
+    <section className="shell page-section interior-page telescope-page">
+      <PageIntro
+        title={<>Telescope <em>explorer</em></>}
+        description="Find observatories around the world, check what’s available, and open a telescope view or an image archive."
+        artwork={observatoryArtwork}
       >
-        Explore deep space <ArrowUpRight size={16} aria-hidden="true" />
-      </Link>
+        <a className="button secondary" href="#observing-map">
+          View observatory map <ArrowDown size={16} aria-hidden="true" />
+        </a>
+        <Link className="button primary" href="/explore/deep-space">
+          Explore deep space <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </PageIntro>
       <FeedNotice feed={feed} />
       <TelescopeExplorer
         telescopes={telescopes}

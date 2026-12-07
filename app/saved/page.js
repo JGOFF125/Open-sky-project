@@ -1,3 +1,4 @@
+import { PrivateWorkspace } from "@/components/private-workspace";
 import { SavedItems } from "@/components/saved-items";
 import { getLaunchFeed } from "@/lib/launches/service";
 import { getTelescopeCatalog } from "@/lib/telescopes/catalog";
@@ -15,15 +16,11 @@ export default async function Saved() {
     telescope: catalog.telescopes.map(({ id }) => id),
   };
   return (
-    <section className="shell page-section">
-      <h1>Saved items</h1>
-      <p className="lead">
-        Your saved launches, telescope resources, and personal notes.
-      </p>
+    <PrivateWorkspace current="/saved" title={<>Saved <em>items</em></>} description="Revisit launches and telescope resources, and keep notes for your next observation.">
       <SavedItems
         available={available}
         launchAvailability={!feed.unavailable}
       />
-    </section>
+    </PrivateWorkspace>
   );
 }

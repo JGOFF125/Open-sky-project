@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { Search } from "lucide-react";
-import { LaunchCard } from "./launch-card";
+import Link from "next/link";
+import { ArrowUpRight, MapPin, Search, X } from "lucide-react";
+import { LaunchTime } from "./launch-time";
 
 export function LaunchExplorer({ launches, demo }) {
   const [search, setSearch] = useState("");
@@ -19,12 +20,25 @@ export function LaunchExplorer({ launches, demo }) {
       (!provider || provider === launch.provider) &&
       (!status || status === launch.status),
   );
+  const hasFilters = Boolean(search || provider || status);
+  function clearFilters() {
+    setSearch("");
+    setProvider("");
+    setStatus("");
+  }
+
   return (
-    <>
+    <section id="launch-schedule" className="interior-section schedule-section" aria-labelledby="schedule-heading">
+      <div className="interior-section-heading">
+        <h2 id="schedule-heading">Launch schedule</h2>
+        <p className="result-count" aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? "mission" : "missions"}
+        </p>
+      </div>
       <div className="filter-bar launch-filters">
         <label className="search-box">
           <Search size={18} aria-hidden="true" />
-          <span className="sr-only">Search missions</span>
+          <span>Search missions</span>
           <input
             type="search"
             value={search}
@@ -57,37 +71,38 @@ export function LaunchExplorer({ launches, demo }) {
           </select>
         </label>
       </div>
-      <p className="result-count" aria-live="polite">
-        {filtered.length} {filtered.length === 1 ? "mission" : "missions"} in
-        this feed
-      </p>
+      {hasFilters && (
+        <button type="button" className="quiet-link clear-filter" onClick={clearFilters}>
+          <X size={15} aria-hidden="true" /> Clear filters
+        </button>
+      )}
       {filtered.length ? (
-        <div className="launch-grid">
-          {filtered.map((launch, index) => (
-            <LaunchCard
-              key={launch.id}
-              launch={launch}
-              index={index}
-              demo={demo}
-            />
+        <ul className="schedule-list">
+          {filtered.map((launch) => (
+            <li key={launch.id}>
+              <Link className="schedule-row" href={"/launches/" + launch.id}>
+                <div className="schedule-mission">
+                  <h3>{launch.name.split(" | ")[1] ?? launch.name}</h3>
+                  <p>{launch.rocket} · {launch.provider}</p>
+                </div>
+                <p className="location"><MapPin size={15} aria-hidden="true" /> {launch.location}</p>
+                <div className="schedule-time">
+                  <LaunchTime launch={launch} />
+                  <span className="mission-status" data-confirmed={!demo && launch.statusId === 1}>
+                    {demo ? "Sample mission" : launch.status}
+                  </span>
+                </div>
+                <ArrowUpRight className="schedule-arrow" size={19} aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <div className="empty-state">
-          <h2>No missions found</h2>
-          <p>Try a different search or clear your filters.</p>
-          <button
-            className="button secondary"
-            onClick={() => {
-              setSearch("");
-              setProvider("");
-              setStatus("");
-            }}
-          >
-            Clear filters
-          </button>
+          <h3>{hasFilters ? "No missions match your filters" : "No upcoming missions listed"}</h3>
+          <p>{hasFilters ? "Try a different search or clear your filters." : "The schedule will update when launch providers publish new dates."}</p>
         </div>
       )}
-    </>
+    </section>
   );
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { PageIntro } from "@/components/page-intro";
+import { deepSpaceArtwork } from "@/lib/interior-artwork";
 import {
   DeepSkyAtlas,
   DeepSpaceArchive,
@@ -77,31 +79,29 @@ function ProviderLink({ href, children }) {
 
 export default function DeepSpacePage() {
   return (
-    <section className="shell page-section deep-space-page">
-      <Link className="quiet-link" href="/explore">
+    <section className="shell page-section interior-page deep-space-page">
+      <Link className="quiet-link interior-back" href="/explore">
         <ArrowLeft size={16} aria-hidden="true" /> Telescope explorer
       </Link>
-      <h1>
-        Deep <em>space</em>
-      </h1>
-      <p className="lead">
-        Explore real Hubble and Webb images, watch a ground telescope, or
-        request an observation of your own.
-      </p>
-      <nav className="deep-space-nav" aria-label="Deep space sections">
-        <a className="button secondary" href="#archive">
+      <PageIntro
+        title={<>Deep <em>space</em></>}
+        description="Explore real Hubble and Webb images, watch a ground telescope, or request an observation of your own."
+        artwork={deepSpaceArtwork}
+      />
+      <nav className="deep-space-nav interior-tabs" aria-label="Deep space sections">
+        <a href="#archive">
           Image archive
         </a>
-        <a className="button secondary" href="#atlas">
+        <a href="#atlas">
           Sky atlas
         </a>
-        <a className="button secondary" href="#watch">
+        <a href="#watch">
           Telescope broadcasts
         </a>
-        <a className="button secondary" href="#space-missions">
+        <a href="#space-missions">
           Follow space telescopes
         </a>
-        <a className="button secondary" href="#request">
+        <a href="#request">
           Request an image
         </a>
       </nav>
@@ -117,6 +117,7 @@ export default function DeepSpacePage() {
         <h2 id="watch-title">Watch telescope observations</h2>
         <div className="deep-space-grid">
           <article className="feature-card">
+            <p className="eyebrow">Live when observing</p>
             <h3>SkiesLIVE Observatory</h3>
             <p>
               Missouri telescope views on clear nights. The player shows the
@@ -133,6 +134,7 @@ export default function DeepSpacePage() {
             </ProviderLink>
           </article>
           <article className="feature-card">
+            <p className="eyebrow">Replay</p>
             <h3>Galaxy night in Chile</h3>
             <p>
               Watch astronomers point the MAS500 telescope and capture the

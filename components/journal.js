@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { NotebookPen, Plus } from "lucide-react";
 import { AccountArea } from "./account-area";
@@ -25,16 +25,9 @@ const referenceValue = (reference) =>
 
 export function Journal() {
   return (
-    <section className="shell page-section journal-page">
-      <h1>Observing journal</h1>
-      <p className="lead">
-        Keep a private record of what you observed and what you want to
-        remember.
-      </p>
-      <AccountArea path="/journal">
-        {(user) => <JournalCollection key={user.uid} user={user} />}
-      </AccountArea>
-    </section>
+    <AccountArea path="/journal">
+      {(user) => <JournalCollection key={user.uid} user={user} />}
+    </AccountArea>
   );
 }
 
@@ -134,7 +127,7 @@ function JournalCollection({ user }) {
         </button>
       </div>
     ) : (
-      <p role="status">Loading your journal…</p>
+      <p className="workspace-status" role="status">Loading your journal…</p>
     );
   }
 
@@ -179,13 +172,14 @@ function JournalCollection({ user }) {
         {message && <p role="status">{message}</p>}
         {!entries.length && (
           <div className="empty-state">
-            <p>Save your first observation to start your journal.</p>
+            <h3>No observations yet</h3>
+            <p>Add an entry to record your first observation.</p>
           </div>
         )}
         <div className="journal-entry-list">
           {entries.map((entry) => (
             <article className="journal-entry" key={entry.id}>
-              <time dateTime={entry.observedAt}>
+              <time className="journal-entry-date" dateTime={entry.observedAt}>
                 {formatObservedDate(entry.observedAt)}
               </time>
               <h3>{entry.title}</h3>
@@ -243,6 +237,8 @@ function JournalCollection({ user }) {
 }
 
 function JournalForm({ user, entry, resources, onSave, onCancel }) {
+  const titleInput = useRef(null);
+  useEffect(() => { if (entry) titleInput.current?.focus(); }, [entry]);
   const [title, setTitle] = useState(entry?.title ?? "");
   const [observedAt, setObservedAt] = useState(
     () => entry?.observedAt.slice(0, 10) ?? todayInputValue(),
@@ -336,6 +332,8 @@ function JournalForm({ user, entry, resources, onSave, onCancel }) {
         Title
         <input
           id="journal-title"
+          ref={titleInput}
+          placeholder="e.g. Moon through binoculars"
           value={title}
           required
           maxLength={120}
@@ -380,6 +378,7 @@ function JournalForm({ user, entry, resources, onSave, onCancel }) {
         Notes
         <textarea
           id="journal-notes"
+          placeholder="What did you see? Add any details you want to keep."
           value={notes}
           maxLength={5000}
           rows={6}

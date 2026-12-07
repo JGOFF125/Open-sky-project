@@ -3,6 +3,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import Link from "next/link";
 import "./globals.css";
 import "./observatory.css";
+import "./interior.css";
 
 export const metadata = {
   title: {
@@ -26,17 +27,16 @@ export default function RootLayout({ children }) {
             <Link className="footer-brand" href="/">
               opensky.
             </Link>
-            <div>
+            <nav aria-label="Footer navigation">
+              <Link href="/launches">Launches</Link>
+              <Link href="/explore">Telescopes</Link>
               <Link href="/explore/deep-space">Deep space</Link>
               <Link href="/journal">Journal</Link>
-              <a
-                href="https://thespacedevs.com/llapi"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Launch data by The Space Devs ↗
-              </a>
-            </div>
+              <Link href="/saved">Saved items</Link>
+            </nav>
+            <a className="footer-credit" href="https://thespacedevs.com/llapi" target="_blank" rel="noreferrer">
+              Launch data by The Space Devs ↗
+            </a>
           </footer>
         </AuthProvider>
       </body>

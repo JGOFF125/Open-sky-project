@@ -7,7 +7,7 @@ import {
   signInWithEmailAndPassword,
   updateProfile,
 } from "firebase/auth";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { safeNextPath } from "@/lib/auth-path";
 
@@ -36,6 +36,7 @@ export function AuthForm({ mode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -130,17 +131,23 @@ export function AuthForm({ mode }) {
           required
         />
       </label>
-      <label>
-        Password
-        <input
-          type="password"
-          autoComplete={isRegister ? "new-password" : "current-password"}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          minLength={6}
-          required
-        />
-      </label>
+      <div className="auth-password">
+        <label htmlFor="auth-password">
+          Password
+          <input
+            id="auth-password"
+            type={showPassword ? "text" : "password"}
+            autoComplete={isRegister ? "new-password" : "current-password"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
+            required
+          />
+        </label>
+        <button type="button" aria-controls="auth-password" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)}>
+          {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+        </button>
+      </div>
       {isRegister && (
         <label>
           Confirm password
@@ -166,7 +173,7 @@ export function AuthForm({ mode }) {
           : isRegister
             ? "Create account"
             : "Sign in"}
-        <ArrowRight size={16} />
+        <ArrowRight size={16} aria-hidden="true" />
       </button>
 
       <p className="auth-switch">

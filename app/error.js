@@ -1,14 +1,14 @@
 "use client";
+
+import Link from "next/link";
+import { TriangleAlert } from "lucide-react";
+import { PageState } from "@/components/page-state";
+
 export default function ErrorPage({ reset }) {
   return (
-    <section className="shell preview-page">
-      <h1>This page couldn’t load</h1>
-      <p className="lead">
-        Try again to reload this page.
-      </p>
-      <button className="button primary" onClick={reset}>
-        Try again
-      </button>
-    </section>
+    <PageState icon={TriangleAlert} title="This page couldn’t load" description="Try loading it again, or return to the homepage.">
+      <button type="button" className="button primary" onClick={reset}>Try again</button>
+      <Link className="button secondary" href="/">Back to home</Link>
+    </PageState>
   );
 }

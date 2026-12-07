@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import {
   deepSpaceImages,
   skyAtlasUrl,
@@ -22,6 +22,7 @@ export function DeepSpaceArchive() {
       <div className="archive-layout">
         <ArchiveImage key={entry.id} entry={entry} />
         <div className="archive-controls">
+          <h3>Choose an observation</h3>
           <div
             className="archive-options"
             role="group"
@@ -34,8 +35,8 @@ export function DeepSpaceArchive() {
                 aria-pressed={selection === index}
                 onClick={() => setSelection(index)}
               >
-                <span>{image.name}</span>
-                <small>{image.telescope}</small>
+                <ImageIcon size={18} aria-hidden="true" />
+                <span>{image.name}<small>{image.telescope}</small></span>
               </button>
             ))}
           </div>

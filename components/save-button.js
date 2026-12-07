@@ -57,7 +57,7 @@ function SaveAction({ user, resourceType, resourceId, title }) {
     <div className="feature-actions">
       {status === "saved" ? (
         <Link className="button secondary" href="/saved">
-          <Check size={16} aria-hidden="true" /> Saved · View My sky
+          <Check size={16} aria-hidden="true" /> Saved · View collection
         </Link>
       ) : (
         <button

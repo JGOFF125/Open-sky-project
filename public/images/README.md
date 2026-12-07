@@ -16,3 +16,7 @@ The texture is served locally so globe rendering does not depend on a third-part
 
 - *Cascading Milky Way*, cropped. [ESO/S. Brunier](https://eso.org/public/images/potw1224a/) under [CC BY 4.0](https://eso.org/public/copyright/).
 - *Pillars of Creation*, cropped. [NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)](https://esawebb.org/images/weic2216a/).
+
+## Launch schedule photography
+
+`artemis-i-launch.jpg` shows the 2022 Artemis I liftoff and is reproduced from the [Wikimedia Commons preview](https://commons.wikimedia.org/wiki/File:Artemis_I_Launch_(NHQ202211160015).jpg). Credit: NASA/Joel Kowsky. The photo illustrates the schedule and is separate from the live mission feed.
