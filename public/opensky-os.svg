@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>OpenSky OS monogram</title>
+  <defs>
+    <linearGradient id="flight" x1="7" y1="77" x2="90" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e77554"/>
+      <stop offset="1" stop-color="#ffc16b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="92" height="92" rx="21" fill="#151515"/>
+  <path d="M14 60C7 66 4 73 8 77c7 7 30 4 53-7 17-8 28-19 28-31"
+    fill="none" stroke="url(#flight)" stroke-linecap="round" stroke-width="4"/>
+  <g fill="#f5f3ee" transform="matrix(1 0 -.19 1 9 0)">
+    <path fill-rule="evenodd"
+      d="M31 24c-12.3 0-19.6 8.9-19.6 21s7.3 21 19.6 21 19.6-8.9 19.6-21S43.3 24 31 24Zm0 7.7c7.3 0 11.4 5.6 11.4 13.3S38.3 58.3 31 58.3 19.6 52.7 19.6 45 23.7 31.7 31 31.7Z"/>
+    <path d="M79 24H65.4c-8.2 0-13.7 4.8-13.7 12.1 0 6.9 4.9 11.4 12.8 12.5l4.4.7c3.4.5 5 2 5 4.5 0 2.9-2.3 4.4-5.7 4.4H53.7L50.5 66h17.6c8.6 0 14.2-4.8 14.2-12.6 0-6.8-4.7-11.2-12.8-12.4l-4.6-.7c-3.2-.5-4.8-1.8-4.8-4.2 0-2.8 2.3-4.3 5.6-4.3H76L79 24Z"/>
+  </g>
+  <circle cx="86.5" cy="25.2" r="4.5" fill="#ffc16b"/>
+</svg>

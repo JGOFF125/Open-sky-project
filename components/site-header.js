@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, LogOut } from "lucide-react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { useAuth } from "@/components/auth-provider";
 
 export function SiteHeader() {
@@ -29,7 +29,7 @@ export function SiteHeader() {
     <header className="site-header shell">
       <Link className="brand" href="/" aria-label="OpenSky home">
         <BrandMark />
-        <span>OpenSky</span>
+        <BrandWordmark />
       </Link>
       <nav aria-label="Main navigation">
         {[

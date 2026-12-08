@@ -57,12 +57,19 @@ main {
   border-color: #e4dfd32a;
 }
 
-.site-header .brand, .footer-brand {
+.brand-wordmark {
+  display: inline-flex;
+  gap: .13em;
+  color: var(--ink);
   font-family: var(--font-display, var(--font-sans));
-  letter-spacing: .14em;
+  font-weight: 700;
+  letter-spacing: .08em;
   line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
 }
+
+.brand-wordmark > span { color: var(--amber); }
 
 .brand-mark {
   flex: none;
@@ -82,6 +89,11 @@ main {
 .footer-brand .brand-mark {
   width: 34px;
   height: 34px;
+}
+
+.auth-return .brand-mark {
+  width: 29px;
+  height: 29px;
 }
 
 .hero h1, .interior-copy h1, .mission-overview h1,

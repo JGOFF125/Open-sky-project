@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Bookmark, NotebookPen, Orbit } from "lucide-react";
+import { ArrowUpRight, Bookmark, NotebookPen } from "lucide-react";
 import { AuthForm } from "@/components/auth-form";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { deepSpaceArtwork } from "@/lib/interior-artwork";
 
 export function AuthScreen({ mode }) {
@@ -10,8 +11,9 @@ export function AuthScreen({ mode }) {
   return (
     <section className="shell auth-layout">
       <div className="auth-content">
-        <Link className="auth-return" href="/">
-          <Orbit size={21} aria-hidden="true" /> OpenSky
+        <Link className="auth-return" href="/" aria-label="OpenSky home">
+          <BrandMark />
+          <BrandWordmark />
         </Link>
         <h1>{isRegister ? "Create your account" : "Sign in"}</h1>
         <p className="lead">{isRegister ? "Start your observing journal and save the launches and telescopes you want to follow." : "Return to your saved resources and observing journal."}</p>
