@@ -28,9 +28,9 @@ I'm reserving `/journal`, `GET/POST /api/journal`, and `GET/PATCH/DELETE /api/jo
 
 ## Adil
 
-I'm reserving `/explore`, `GET /api/telescopes`, and the map for telescope discovery. Source fields are `id`, `name`, `description`, `providerUrl`, `accessType`, `cost`, `registrationRequired`, `limitations`, `verifiedAt`, `latitude`, and `longitude`. Access types are `broadcast`, `telescope-images`, `telescope-replay`, `image-request`, `course-access`, `webcam`, and `observation-info`.
+I'm reserving `/explore`, `GET /api/telescopes`, and the map for telescope discovery. Source fields are `id`, `name`, `description`, `providerUrl`, `accessType`, `cost`, `registrationRequired`, `limitations`, `verifiedAt`, `latitude`, and `longitude`. Access types are `broadcast`, `telescope-images`, `telescope-replay`, `image-request`, `course-access`, `webcam`, `observation-info`, and `site-info`.
 
-Ground coordinates can be null; space telescope resources must not receive fabricated Earth markers. The map takes markers shaped as `{ id, type, name, latitude, longitude, href }`. Joaquin supplies launch coordinates through the launch feed. Provider links use verified HTTPS URLs, and new-tab links include `rel="noreferrer"`. Seed records must come from checked official sources. The directory and map use the same telescope catalog.
+Ground coordinates can be null; space telescope resources must not receive fabricated Earth markers. The map and globe use `groupGroundLocations` in `lib/ground-locations.js` to group observatories, launch-feed locations, and curated spaceports. Observatory links point to directory entries, scheduled launches link to mission pages, and curated launch sites link to their providers. Provider links use verified HTTPS URLs, and new-tab links include `rel="noreferrer"`. Seed records must come from checked official sources. The directory and map use the same telescope catalog.
 
 The public `GET /api/telescopes/solar` endpoint returns `{ capturedAt, imageUrl, source }` for Cerro Tololo’s most recent telescope exposure, with the actual capture time in UTC. The source is either `cerro-tololo` or `gong-network` (the Helioviewer fallback). It returns 503 if both sources are unavailable.
 
@@ -40,4 +40,4 @@ Use JSON with 200 for reads/updates, 201 for creation, 204 with an empty body fo
 
 ## Shared presentation
 
-I'm using dark navy surfaces, cyan accents, quiet borders, and consistent cards/forms. Reuse the `.shell`, `.button`, `.eyebrow`, `.lead`, `.pill`, `.empty-state`, and existing spacing conventions. Every feature needs keyboard access, mobile layout, loading, empty, and failure states. Any new comments I add stay short and in first person; teacher comments stay unchanged.
+OpenSky uses charcoal surfaces, ivory text, amber accents, and shared cards and forms. Reuse the `.shell`, `.button`, `.eyebrow`, `.lead`, `.pill`, `.empty-state`, and existing spacing conventions. Every feature needs keyboard access, mobile layout, loading, empty, and failure states. Any new comments I add stay short and in first person; teacher comments stay unchanged.

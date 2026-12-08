@@ -1,11 +1,9 @@
 # Future UI polish
 
-Recorded November 28, 2026. Deferred at Joaquin's request; keep the current globe for now.
+The November 28 globe review called for sharper imagery and smoother rotation. The December redesign added a renderer that uses WebGL when available, responsive NASA textures, manual rotation and pause controls, and reduced-motion support. The map and globe now share observatory and launch-site locations.
 
-## Earth animation and image quality
+## Follow-up checks
 
-- Make the rotation and rendering smoother, especially on mobile and slower devices
-- Improve the texture sharpness and globe resolution without slowing page loading
-- Profile the canvas projection and frame timing before choosing a renderer change
-- Keep real geographic alignment, telescope and launch markers, location details, pause/manual rotation, and reduced-motion support
-- Verify visual quality and motion on desktop and mobile before the next globe deployment
+- Profile globe rendering on slower physical phones and test touch controls in additional browsers.
+- Continue checking provider availability, broadcasts, and archive links before demonstrations.
+- Extend the signed-in browser walkthrough across desktop and physical mobile devices.

@@ -1,10 +1,13 @@
 # OpenSky
 
-I'm building a launch tracker and telescope explorer for our Web Development 2 final project.
+OpenSky is a launch tracker and telescope explorer built for the Web Development 2 final project. Search upcoming rocket launches, explore public astronomy resources, and keep a private observing journal.
+
+- [Live OpenSky website](https://opensky-ruddy.vercel.app/)
+- [GitHub repository](https://github.com/JGOFF125/Open-sky-project)
 
 ## Run locally
 
-Use Node.js 24.12 or newer.
+Use Node.js 24.12 or newer to match the tested project setup.
 
 ```bash
 npm ci
@@ -42,19 +45,20 @@ Protected API routes and real database writes need server credentials supplied p
 
 ## Website features
 
-- Responsive home page and shared design system
+- Responsive home page with a rotating Earth and selectable observatory and launch-site markers
 - Launch explorer with search and provider/status filters
 - Mission pages, precision-aware countdowns, broadcast links, and missing-data states
 - Launch list/detail JSON endpoints and health endpoint
 - Server-only Firebase Admin setup and a shared ID-token verification helper
 - Firestore-backed launch-cache implementation with a transaction lock, four-attempt rolling-hour budget, and stale response handling
-- Public telescope directory with seven checked sources and an interactive Leaflet map of observatories and launch sites
+- Telescope directory with 14 curated resources and a Leaflet map with observatories and launch sites
+- Observatory with an interactive sky atlas, Hubble and Webb images, telescope broadcasts and replays, and observing requests
 - Private saved launches and telescope resources with editable notes
 - Private observing journal with create, edit, delete, and optional links to saved resources
 
-The current acceptance results are in [docs/november-30-checkpoint.md](docs/november-30-checkpoint.md). The earlier assessment and demo walkthrough are in [docs/readiness-2026-11-28.md](docs/readiness-2026-11-28.md). Historical checkpoints are in [docs/checkpoint-status.md](docs/checkpoint-status.md). Dialyn's registration/login/logout and Matthew's journal creation/listing are integrated on `main`. Seven checked telescope source records are in `data/telescopes.json`.
+OpenSky’s full-stack implementation uses Next.js Route Handlers for the journal and saved resources. Both support create, list, read-one, edit, and delete through the app’s API. [Shared interfaces](docs/interfaces.md) documents the endpoints and ownership checks.
 
-The November 24 launch code includes local-time display, confirmed-status countdowns, detailed-mode broadcast fields, and Firestore cache checks. Production live launches and authenticated account persistence were verified against the real Firebase project on December 1.
+[December 1 production verification](docs/november-30-checkpoint.md) records authenticated persistence and two-account isolation on the live deployment. [GitHub Actions](https://github.com/JGOFF125/Open-sky-project/actions) records checks on the current code. Earlier quality and delivery notes are historical checkpoints.
 
 ## Firebase and live data
 
@@ -64,7 +68,7 @@ The server expects `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE
 
 Set `OPENSKY_DATA_MODE=live` only after server credentials, IAM access, and a real launch-cache read/write have been verified. Live mode fails closed when server configuration is missing; it does not silently substitute sample missions. Server ownership checks are still required because the Admin SDK bypasses rules. The checked-in Firebase configuration manages Firestore only; the website stays on Vercel.
 
-The detailed upstream feed includes broadcast fields where available. The cache refreshes on demand, with at most four upstream attempts per rolling hour per shared database cache. There is no background scheduler. Lock expiry handles interrupted refreshes. The current feed holds up to 24 upcoming launches; search and details use that bounded dataset. A launch outside it returns 404. Cache transactions and failure cases pass local Firebase emulator tests. Credentials, IAM access, and a real live-cache write still need verification against the actual project.
+The detailed upstream feed includes broadcast fields where available. The cache refreshes on demand, with at most four upstream attempts per rolling hour per shared database cache. There is no background scheduler. Lock expiry handles interrupted refreshes. The current feed holds up to 24 upcoming launches; search and details use that bounded dataset. A launch outside it returns 404. The cache and failure cases are covered by the Firebase emulator tests. Production serves the latest successfully cached live schedule and shows a last-updated timestamp when a refresh is delayed.
 
 ## Local integration checks
 
@@ -76,27 +80,27 @@ I'm using disposable local Auth and Standard Firestore emulators under `demo-ope
 
 ## Telescope directory
 
-The public explorer and `GET /api/telescopes` work with the seven bundled source records. After configuring private Admin credentials, seed those records into Firestore from the repository root.
+The public explorer and `GET /api/telescopes` work with the 14 records in `data/telescopes.json`. The map also shows curated spaceports from `data/launch-sites.json`. OpenSky uses approximate ground coordinates and sends visitors to the providers’ own pages.
+
+The catalog uses validated Firestore records where available and loads missing or invalid records from the bundled catalog. The API reports `firestore`, `mixed`, or `bundled`. A project maintainer with configured private Admin credentials can seed the catalog by ID.
 
 ```bash
 node --env-file=.env.local scripts/seed-telescopes.mjs open-sky-e15ed
 ```
 
-The seed replaces the seven matching records by ID. The explorer reads the Firestore collection when all seven are valid and falls back to the checked file if the database is unavailable or incomplete. The API reports the active source. The map uses approximate ground coordinates where labelled and links remote viewing to the respective providers.
+The directory includes observing resources in Chile and Mexico. Cerro Tololo’s GONG solar viewer uses the public latest-image feed via `GET /api/telescopes/solar`. It shows the capture time in UTC and refreshes once a minute while open in a visible tab. The image can be older after dark. If the Chile feed is unavailable, the viewer shows a separately labelled GONG network image from Helioviewer. The UNAM Morelia viewer plays the March 2025 lunar eclipse replay and links directly to the official YouTube video.
 
-The explorer includes two new sources in Chile and Mexico. Cerro Tololo’s GONG solar viewer uses the public latest-image feed via `GET /api/telescopes/solar`. It shows the capture time in UTC and refreshes once a minute while open in a visible tab. The image can be older after dark. If the Chile feed is unavailable, the viewer shows a separately labelled GONG network image from Helioviewer. The UNAM Morelia viewer plays the March 2025 lunar eclipse replay and links directly to the official YouTube video.
+## Observatory
 
-## Deep space viewer
-
-The Telescope Explorer links to `/explore/deep-space`, with released Hubble and Webb observations credited to their original sources, an interactive Aladin Lite sky atlas, the SkiesLIVE ground-telescope player, and a recorded AstroUDP galaxy observing session. The page also links to NASA’s current Hubble and Webb targets, Russia’s Spektr-RG X-ray survey catalog, observing reports from China’s Einstein Probe, India’s AstroSat images and archives, and providers that accept public observing requests. The atlas requires WebGL2. The archive has an image zoom option for other browsers. The sky atlas and videos load when a viewer opens them.
+[OpenSky Observatory](https://opensky-ruddy.vercel.app/observatory) includes the Hubble and Webb image archive, an Aladin Lite sky atlas with visible-light and near-infrared surveys, live-when-observing and replay links, and external providers accepting observation requests. Country cards link to resources including Russia’s Spektr-RG survey and RATAN-600, China’s Einstein Probe and FAST, and India’s AstroSat and Hanle Observatory. The atlas requires WebGL2. The image archive provides a zoomable alternative, and the atlas and video embeds load on demand. Older `/explore/deep-space` links redirect to `/observatory`.
 
 ## Deployment
 
-The Vercel project is `web-dev-2026/opensky` and the repository connection has been set up. Use `main` for the shared deployment and individual branches for previews. Use the root directory, `npm run build`, and the default Next.js output. Add environment variables in Vercel; a demo build needs none. Production serves the live launch feed. Real account persistence and two-account ownership checks passed on December 1; see the checkpoint report.
+The Vercel project is `web-dev-2026/opensky` and the repository connection has been set up. Use `main` for the shared deployment and individual branches for previews. Use the root directory, `npm run build`, and the default Next.js output. Add environment variables in Vercel; a demo build needs none. Production uses the live launch feed and server-side Firebase credentials. Branch previews use their own Vercel configuration. A browser sign-in can succeed on a preview before the server-side Firebase credentials needed by Journal and Saved items are configured there.
 
 ## Team and scope
 
-| Member                | Ownership                                                  |
+| Member                | Original assignment                                        |
 | --------------------- | ---------------------------------------------------------- |
 | Joaquin Jessua Urbano | Foundation, launch tracker, cache, integration, deployment |
 | Dialyn Villostas      | Authentication and saved-item CRUD                         |
@@ -111,6 +115,6 @@ I'm tracking our agreed interfaces in [docs/interfaces.md](docs/interfaces.md) a
 - [Next.js Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers)
 - [Firebase token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
 
-The hero uses a locally served NASA Earth texture projected onto a rotating canvas globe, with ground-location markers from the telescope directory and launch feed. Texture attribution is in [public/images/README.md](public/images/README.md). The globe is a geographic illustration and does not show a live satellite image or orbital positions.
+The hero uses locally served NASA Earth textures on a rotating canvas globe, with markers from the telescope catalog, curated spaceports, and launch feed. Texture attribution is in [public/images/README.md](public/images/README.md). The globe is a geographic illustration and does not show a live satellite image or orbital positions.
 
 Credential handling and the latest security assessment are in [SECURITY.md](SECURITY.md).
