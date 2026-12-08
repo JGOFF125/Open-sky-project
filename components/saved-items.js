@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, Bookmark, Rocket, Telescope } from "lucide-react";
 import { AccountArea } from "./account-area";
 import { accountRequest } from "@/lib/account-request";
 import { resourceHref, resourceTypeLabel } from "@/lib/resources";
@@ -23,6 +24,7 @@ export function SavedItems({ available, launchAvailability }) {
 
 function SavedCollection({ user, available, launchAvailability }) {
   const [items, setItems] = useState(null);
+  const [filter, setFilter] = useState("");
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
@@ -54,42 +56,60 @@ function SavedCollection({ user, available, launchAvailability }) {
         </button>
       </div>
     );
-  if (!items) return <p role="status">Loading your saved items…</p>;
+  if (!items) return <p className="workspace-status" role="status">Loading your saved items…</p>;
   if (!items.length)
     return (
       <div className="empty-state">
+        <Bookmark size={24} className="saved-empty-icon" aria-hidden="true" />
         <h2>Nothing saved yet</h2>
         <p>Save a launch or telescope resource to find it here.</p>
-        <Link className="button primary" href="/launches">
-          Browse launches
-        </Link>
+        <div className="interior-actions">
+          <Link className="button primary" href="/launches">Browse launches</Link>
+          <Link className="button secondary" href="/explore">Browse telescopes</Link>
+        </div>
       </div>
     );
 
+  const visible = filter ? items.filter(({ resourceType }) => resourceType === filter) : items;
   return (
-    <ul className="feature-grid">
-      {items.map((item) => (
-        <SavedCard
-          key={item.id}
-          item={item}
-          user={user}
-          available={available[item.resourceType].includes(item.resourceId)}
-          launchAvailability={launchAvailability}
-          onUpdate={(updated) =>
-            setItems((current) =>
-              current.map((entry) =>
-                entry.id === updated.id ? updated : entry,
-              ),
-            )
-          }
-          onRemove={() =>
-            setItems((current) =>
-              current.filter((entry) => entry.id !== item.id),
-            )
-          }
-        />
-      ))}
-    </ul>
+    <section className="saved-collection" aria-labelledby="collection-title">
+      <div className="interior-section-heading">
+        <h2 id="collection-title">Your collection</h2>
+        <p className="result-count" aria-live="polite">{visible.length} {visible.length === 1 ? "item" : "items"}</p>
+      </div>
+      <div className="saved-filters" role="group" aria-label="Filter saved items">
+        {[["", "All"], ["launch", "Launches"], ["telescope", "Telescopes"]].map(([value, label]) => (
+          <button key={value} type="button" className="button secondary" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
+        ))}
+      </div>
+      {visible.length ? (
+        <ul className="feature-grid saved-grid">
+          {visible.map((item) => (
+            <SavedCard
+              key={item.id}
+              item={item}
+              user={user}
+              available={available[item.resourceType].includes(item.resourceId)}
+              launchAvailability={launchAvailability}
+              onUpdate={(updated) =>
+                setItems((current) =>
+                  current.map((entry) =>
+                    entry.id === updated.id ? updated : entry,
+                  ),
+                )
+              }
+              onRemove={() =>
+                setItems((current) =>
+                  current.filter((entry) => entry.id !== item.id),
+                )
+              }
+            />
+          ))}
+        </ul>
+      ) : (
+        <div className="empty-state"><h3>No saved {filter === "launch" ? "launches" : "telescopes"}</h3></div>
+      )}
+    </section>
   );
 }
 
@@ -129,13 +149,14 @@ function SavedCard({
     }
   }
 
+  const Icon = item.resourceType === "launch" ? Rocket : Telescope;
   return (
-    <li className="feature-card">
-      <span className="eyebrow">{resourceTypeLabel(item.resourceType)}</span>
-      <h2>{item.title}</h2>
+    <li className="feature-card saved-card" data-resource={item.resourceType}>
+      <span className="eyebrow"><Icon size={16} aria-hidden="true" /> {resourceTypeLabel(item.resourceType)}</span>
+      <h3>{item.title}</h3>
       {available ? (
         <Link className="feature-link" href={resourceHref(item)}>
-          Open {item.resourceType}
+          Open {item.resourceType} <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
       ) : (
         <p>

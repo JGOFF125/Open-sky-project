@@ -5,8 +5,13 @@ import { countdownState } from "@/lib/launches/model";
 export function Countdown({ launch, compact = false }) {
   const [now, setNow] = useState(null);
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
+    const update = () => setNow(Date.now());
+    const initial = setTimeout(update, 0);
+    const timer = setInterval(update, 1000);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(timer);
+    };
   }, []);
   const state = countdownState(launch, now ?? 0);
   if (state.seconds === null)

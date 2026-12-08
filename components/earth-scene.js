@@ -3,36 +3,24 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
-import { resourceHref } from "@/lib/resources";
+import { groupGroundLocations } from "@/lib/ground-locations";
+import compactTexture from "@/public/images/earth-blue-marble-1536.jpg";
+import detailedTexture from "@/public/images/earth-blue-marble-4096.jpg";
+import { createEarthRenderer, earthPoint, earthScale, projectPoint, toRadians } from "./earth-renderer";
 
-function groupLocations(telescopes, launches) {
-  const groups = new Map();
-  for (const [type, records] of [["telescope", telescopes], ["launch", launches]]) {
-    for (const record of records) {
-      const { latitude, longitude } = record;
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
-          Math.abs(latitude) > 90 || Math.abs(longitude) > 180) continue;
-      const key = `${type}:${latitude.toFixed(3)},${longitude.toFixed(3)}`;
-      if (!groups.has(key)) groups.set(key, {
-        key, type, latitude, longitude,
-        name: type === "launch" ? record.pad || record.location : record.locationName,
-        resources: [],
-      });
-      groups.get(key).resources.push({
-        name: record.name,
-        href: resourceHref({ resourceType: type, resourceId: record.id }),
-      });
-    }
-  }
-  return [...groups.values()];
-}
+const FULL_TURN = 2 * Math.PI;
+const fallbackTexture = "/images/earth-blue-marble.jpg";
+const toTurn = (angle) => ((angle % FULL_TURN) + FULL_TURN) % FULL_TURN;
 
-export function EarthScene({ telescopes = [], launches = [], demo = false }) {
-  const locations = useMemo(() => groupLocations(telescopes, launches), [telescopes, launches]);
+export function EarthScene({ telescopes, launches }) {
+  const locations = useMemo(() => groupGroundLocations(telescopes, launches), [telescopes, launches]);
   const mount = useRef(null);
   const markers = useRef(new Map());
-  const angle = useRef(0);
+  const angle = useRef(toTurn(-16 * toRadians));
   const motion = useRef({ paused: false, hover: false });
+  const redraw = useRef(() => {});
+  const closeButton = useRef(null);
+  const opener = useRef(null);
   const [paused, setPaused] = useState(false);
   const [status, setStatus] = useState("loading");
   const [selected, setSelected] = useState(null);
@@ -40,152 +28,212 @@ export function EarthScene({ telescopes = [], launches = [], demo = false }) {
   function pause(value) {
     motion.current.paused = value;
     setPaused(value);
+    redraw.current();
   }
-  function select(location) {
-    pause(true);
-    angle.current = -Math.PI / 2 - location.longitude * Math.PI / 180;
+
+  function select(location, element) {
+    opener.current = element;
+    angle.current = toTurn(-Math.PI / 2 - location.longitude * toRadians);
     setSelected(location);
+    pause(true);
+  }
+
+  function close() {
+    setSelected(null);
+    opener.current?.focus();
+  }
+
+  function turn(direction) {
+    angle.current = toTurn(angle.current + direction * Math.PI / 6);
+    setSelected(null);
+    pause(true);
   }
 
   useEffect(() => {
-    let disposed = false;
-    let cleanup = () => {};
+    if (selected) closeButton.current?.focus({ preventScroll: true });
+  }, [selected]);
+
+  useEffect(() => {
     const host = mount.current;
-    async function initialize() {
-      const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 480;
-      canvas.setAttribute("aria-hidden", "true");
-      const context = canvas.getContext("2d");
-      if (!context) { setStatus("fallback"); return; }
-      const image = new Image();
-      image.src = "/images/earth-blue-marble.jpg";
-      try { await image.decode(); } catch { setStatus("fallback"); return; }
-      if (disposed) return;
-      const sourceCanvas = document.createElement("canvas");
-      sourceCanvas.width = image.width;
-      sourceCanvas.height = image.height;
-      const sourceContext = sourceCanvas.getContext("2d", { willReadFrequently: true });
-      sourceContext.drawImage(image, 0, 0);
-      const source = sourceContext.getImageData(0, 0, image.width, image.height).data;
-      const output = context.createImageData(480, 480);
-      const radius = 240 / 1.24;
-      const samples = [];
-      const tiltCos = Math.cos(.12);
-      const tiltSin = Math.sin(.12);
-      // I map the texture back onto the visible half of the sphere
-      for (let y = 0; y < 480; y++) {
-        for (let x = 0; x < 480; x++) {
-          const nx = (x - 239.5) / radius;
-          const ny = (239.5 - y) / radius;
-          const distance = nx * nx + ny * ny;
-          if (distance > 1) continue;
-          const nz = Math.sqrt(1 - distance);
-          const localY = ny * tiltCos + nz * tiltSin;
-          const localZ = -ny * tiltSin + nz * tiltCos;
-          const u = (.5 + Math.atan2(-localZ, nx) / (2 * Math.PI)) * image.width;
-          const row = Math.min(image.height - 1, Math.max(0, Math.floor((.5 - Math.asin(localY) / Math.PI) * image.height)));
-          const light = .28 + .78 * Math.max(0, (-.45 * nx + .45 * ny + nz) / 1.185);
-          samples.push({ output: (y * 480 + x) * 4, row: row * image.width, u, light });
-          output.data[(y * 480 + x) * 4 + 3] = Math.min(255, (1 - distance) * radius * 255);
-        }
-      }
-      host.prepend(canvas);
-      setStatus("ready");
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let visible = true;
-      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-      observer.observe(host);
-      const points = locations.map((location) => {
-        const lat = location.latitude * Math.PI / 180;
-        const lon = location.longitude * Math.PI / 180;
-        return { x: Math.cos(lat) * Math.cos(lon), y: Math.sin(lat), z: -Math.cos(lat) * Math.sin(lon) };
-      });
-      let frame;
-      let last = 0;
-      let renderedAngle = null;
-      function draw(now) {
-        frame = requestAnimationFrame(draw);
-        if (now - last < 33) return;
-        const delta = Math.min((now - last) / 1000, .1);
-        last = now;
-        if (!visible || document.hidden) return;
-        if (!motion.current.paused && !motion.current.hover && !reduced.matches) angle.current += delta * .11;
-        if (renderedAngle !== angle.current) {
-        const offset = angle.current / (2 * Math.PI) * image.width;
-        for (const pixel of samples) {
-          const column = ((Math.floor(pixel.u - offset) % image.width) + image.width) % image.width;
-          const index = (pixel.row + column) * 4;
-          output.data[pixel.output] = source[index] * pixel.light;
-          output.data[pixel.output + 1] = source[index + 1] * pixel.light;
-          output.data[pixel.output + 2] = source[index + 2] * pixel.light;
-        }
-        context.putImageData(output, 0, 0);
-        renderedAngle = angle.current;
-        }
-        const cos = Math.cos(angle.current);
-        const sin = Math.sin(angle.current);
-        points.forEach((point, index) => {
-          const button = markers.current.get(locations[index].key);
-          if (!button) return;
-          const x = point.x * cos + point.z * sin;
-          const rotatedZ = -point.x * sin + point.z * cos;
-          const y = point.y * tiltCos - rotatedZ * tiltSin;
-          const z = point.y * tiltSin + rotatedZ * tiltCos;
-          button.hidden = z <= .08;
-          if (z > .08) {
-            button.style.left = `${50 + x / 1.24 * 50}%`;
-            button.style.top = `${50 - y / 1.24 * 50}%`;
-          }
-        });
-      }
-      frame = requestAnimationFrame(draw);
-      cleanup = () => {
-        cancelAnimationFrame(frame);
-        observer.disconnect();
-        canvas.remove();
-      };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const points = locations.map(({ key, latitude, longitude }) => ({
+      key, point: earthPoint(latitude, longitude),
+    }));
+    let disposed = false;
+    let renderer;
+    let frame = 0;
+    let lastFrame = null;
+    let renderedAngle;
+    let dirty = true;
+    let visible = true;
+    let cleanup = () => {};
+
+    function animate() {
+      return visible && !document.hidden && !motion.current.paused && !motion.current.hover;
     }
-    initialize().catch(() => { if (!disposed) setStatus("fallback"); });
-    return () => { disposed = true; cleanup(); };
+
+    function requestDraw() {
+      if (renderer && !frame && visible && !document.hidden) {
+        frame = requestAnimationFrame(draw);
+      }
+    }
+    redraw.current = requestDraw;
+
+    function draw(now) {
+      frame = 0;
+      const moving = animate();
+      const elapsed = lastFrame === null ? 0 : now - lastFrame;
+      if (moving && lastFrame !== null && elapsed < renderer.frameInterval && !dirty) {
+        requestDraw();
+        return;
+      }
+      if (moving) angle.current = toTurn(angle.current + Math.min(elapsed, 48) * 0.000065);
+      lastFrame = moving ? now : null;
+
+      if (dirty || renderedAngle !== angle.current) {
+        renderer.draw(angle.current);
+        const cosine = Math.cos(angle.current);
+        const sine = Math.sin(angle.current);
+        for (const { key, point } of points) {
+          const button = markers.current.get(key);
+          if (!button) continue;
+          const [x, y, z] = projectPoint(point, cosine, sine);
+          button.hidden = z <= 0.08;
+          if (!button.hidden) {
+            button.style.left = (50 + x * 50 / earthScale) + "%";
+            button.style.top = (50 - y * 50 / earthScale) + "%";
+          }
+        }
+        renderedAngle = angle.current;
+        dirty = false;
+      }
+      if (moving) requestDraw();
+    }
+
+    function applyMotionPreference() {
+      motion.current.paused = reduced.matches;
+      setPaused(reduced.matches);
+      requestDraw();
+    }
+
+    async function initialize() {
+      const image = new Image();
+      const saveData = navigator.connection?.saveData;
+      const texture = host.clientWidth < 480 || saveData ? compactTexture : detailedTexture;
+      image.src = texture.src;
+      try {
+        await image.decode();
+      } catch {
+        if (disposed) return;
+        image.src = fallbackTexture;
+        await image.decode();
+      }
+      if (disposed) return;
+
+      function install(preferWebGL) {
+        if (renderer) {
+          renderer.canvas.remove();
+          renderer.dispose();
+        }
+        renderer = createEarthRenderer(image, preferWebGL);
+        if (!renderer) {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+          setStatus("fallback");
+          return;
+        }
+        renderer.canvas.setAttribute("aria-hidden", "true");
+        renderer.canvas.addEventListener("webglcontextlost", () => install(false), { once: true });
+        host.prepend(renderer.canvas);
+        resize();
+        setStatus("ready");
+      }
+
+      function resize() {
+        if (!renderer) return;
+        renderer.resize(host.clientWidth);
+        dirty = true;
+        requestDraw();
+      }
+
+      const sizeObserver = new ResizeObserver(resize);
+      const visibilityObserver = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        lastFrame = null;
+        requestDraw();
+      });
+      function onVisibilityChange() {
+        lastFrame = null;
+        requestDraw();
+      }
+      cleanup = () => {
+        if (frame) cancelAnimationFrame(frame);
+        sizeObserver.disconnect();
+        visibilityObserver.disconnect();
+        reduced.removeEventListener("change", applyMotionPreference);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        renderer?.canvas.remove();
+        renderer?.dispose();
+      };
+
+      applyMotionPreference();
+      install(true);
+      sizeObserver.observe(host);
+      visibilityObserver.observe(host);
+      reduced.addEventListener("change", applyMotionPreference);
+      document.addEventListener("visibilitychange", onVisibilityChange);
+    }
+
+    initialize().catch(() => {
+      if (!disposed) {
+        cleanup();
+        renderer = null;
+        setStatus("fallback");
+      }
+    });
+    return () => {
+      disposed = true;
+      redraw.current = () => {};
+      cleanup();
+    };
   }, [locations]);
 
   return (
     <section className="earth-scene globe-scene" aria-label="Earth and observing locations">
-      <div className="globe-heading"><span className="signal-dot" /> ONE PLANET. A WORLD TO EXPLORE.</div>
       <div className={`globe-viewport globe-${status}`} ref={mount}
-        onPointerEnter={() => { motion.current.hover = true; }}
-        onPointerLeave={() => { motion.current.hover = false; }}>
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") motion.current.hover = true; }}
+        onPointerLeave={() => { motion.current.hover = false; redraw.current(); }}>
         <div className="globe-halo" aria-hidden="true" />
         {status !== "ready" && <p className="globe-status" role="status">
           {status === "loading" ? "Loading Earth…" : "Globe rendering unavailable. Explore the locations below."}
         </p>}
-        {status === "ready" && locations.map((location) => (
+        {locations.map((location) => (
           <button key={location.key} type="button" className={`globe-pin pin-${location.type}`}
             ref={(element) => { if (element) markers.current.set(location.key, element); else markers.current.delete(location.key); }}
-            onClick={() => select(location)} onFocus={() => pause(true)}
+            onClick={(event) => select(location, event.currentTarget)} onFocus={() => pause(true)}
             aria-label={`${location.type === "launch" ? "Launch site" : "Telescope"}: ${location.name}`}
             title={location.name} hidden />
         ))}
       </div>
       <div className="globe-toolbar">
-        <button type="button" onClick={() => { pause(true); angle.current -= Math.PI / 6; }} aria-label="Rotate Earth west" disabled={status !== "ready"}><ChevronLeft size={16} /></button>
-        <button type="button" onClick={() => pause(!paused)} aria-pressed={paused} disabled={status !== "ready"}>
+        <button type="button" onClick={() => turn(-1)} aria-label="Rotate Earth west" disabled={status !== "ready"}><ChevronLeft size={16} /></button>
+        <button type="button" onClick={() => pause(!paused)} disabled={status !== "ready"}>
           {paused ? <Play size={13} /> : <Pause size={13} />}{paused ? "Play rotation" : "Pause rotation"}
         </button>
-        <button type="button" onClick={() => { pause(true); angle.current += Math.PI / 6; }} aria-label="Rotate Earth east" disabled={status !== "ready"}><ChevronRight size={16} /></button>
+        <button type="button" onClick={() => turn(1)} aria-label="Rotate Earth east" disabled={status !== "ready"}><ChevronRight size={16} /></button>
       </div>
-      <div className="globe-legend"><span><i className="legend-telescope" /> Telescopes</span><span><i className="legend-launch" /> {demo ? "Sample launch sites" : "Upcoming launch sites"}</span></div>
+      <div className="globe-legend"><span><i className="legend-telescope" /> Telescopes</span><span><i className="legend-launch" /> Launch sites</span></div>
       {selected && <aside className="globe-detail" aria-label="Selected location">
-        <button className="globe-close" type="button" aria-label="Close location details" onClick={() => setSelected(null)}><X size={16} /></button>
+        <button className="globe-close" type="button" aria-label="Close location details" ref={closeButton} onClick={close}><X size={16} /></button>
         <span className="eyebrow">{selected.type === "launch" ? "Launch site" : "Observing location"}</span>
-        <h3>{selected.name}</h3>
+        <h2>{selected.name}</h2>
         <p>{selected.latitude.toFixed(2)}°, {selected.longitude.toFixed(2)}° · Approximate ground location</p>
-        {selected.resources.map((resource) => <Link key={resource.href} href={resource.href}>{resource.name} ↗</Link>)}
+        {selected.resources.map((resource) => <Link key={resource.href} href={resource.href}>{resource.name}{resource.context && ` · ${resource.context}`} ↗</Link>)}
       </aside>}
       <details className="globe-locations"><summary>Browse all {locations.length} ground locations</summary>
-        <div>{locations.map((location) => <button key={location.key} type="button" onClick={() => select(location)}>{location.name} <span>{location.type === "launch" ? "Launch" : "Telescope"}</span></button>)}</div>
+        <div>{locations.map((location) => <button key={location.key} type="button" onClick={(event) => select(location, event.currentTarget)}>{location.name} <span>{location.type === "launch" ? "Launch" : "Telescope"}</span></button>)}</div>
       </details>
-      <p className="globe-credit">Earth imagery: NASA · Geographic illustration, not a live satellite feed</p>
+      <p className="globe-credit"><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Blue Marble: Next Generation</a> · Geographic illustration</p>
     </section>
   );
 }

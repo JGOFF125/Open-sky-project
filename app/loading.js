@@ -1,9 +1,10 @@
 export default function Loading() {
   return (
-    <section className="shell preview-page" role="status">
-      <span className="eyebrow">Connecting to your next discovery</span>
-      <div className="loading-orbit" />
-      <p className="lead">Finding our place in the universe…</p>
+    <section className="shell state-page" role="status">
+      <div className="state-panel">
+        <div className="loading-orbit" aria-hidden="true" />
+        <p>Loading OpenSky…</p>
+      </div>
     </section>
   );
 }

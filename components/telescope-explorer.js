@@ -5,46 +5,21 @@ import { ArrowUpRight, MapPin, Telescope } from "lucide-react";
 import { SaveButton } from "@/components/save-button";
 import { ObservingMap } from "@/components/observing-map";
 import { TelescopeView } from "@/components/telescope-view";
-import { resourceHref } from "@/lib/resources";
+import { groupGroundLocations } from "@/lib/ground-locations";
 
 const accessLabels = {
   broadcast: "Scheduled telescope broadcasts",
-  "telescope-images": "Near-live telescope images",
+  "telescope-images": "Recent telescope images",
   "telescope-replay": "Telescope replays",
   "image-request": "Image requests",
   "course-access": "Course access",
   webcam: "Observatory cameras",
   "observation-info": "Observing schedules",
+  "site-info": "Observatory information",
 };
 
 function locationRegion(source) {
   return source.locationName.split(",").at(-1).trim();
-}
-
-function mapLocations(telescopes, launches) {
-  const groups = new Map();
-  for (const [type, resources] of [
-    ["telescope", telescopes],
-    ["launch", launches],
-  ]) {
-    for (const resource of resources) {
-      const { id, name, latitude, longitude } = resource;
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
-      const key = `${latitude.toFixed(4)},${longitude.toFixed(4)}`;
-      if (!groups.has(key))
-        groups.set(key, { key, latitude, longitude, resources: [] });
-      groups.get(key).resources.push({
-        type,
-        name,
-        location:
-          type === "launch"
-            ? (resource.pad ?? resource.location)
-            : resource.locationName,
-        href: resourceHref({ resourceType: type, resourceId: id }),
-      });
-    }
-  }
-  return [...groups.values()];
 }
 
 export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
@@ -77,12 +52,12 @@ export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
     [access, region, telescopes],
   );
   const locations = useMemo(
-    () => mapLocations(visible, showLaunches ? launches : []),
+    () => groupGroundLocations(visible, showLaunches ? launches : [], showLaunches),
     [launches, showLaunches, visible],
   );
   return (
     <div className="telescope-explorer">
-      <div className="filter-bar telescope-controls">
+      <div className="filter-bar telescope-controls" role="group" aria-label="Map and observatory filters">
         <label>
           Access type
           <select
@@ -117,34 +92,34 @@ export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
             checked={showLaunches}
             onChange={(event) => setShowLaunches(event.target.checked)}
           />
-          {launchLabel}
+          Show launch locations
         </label>
       </div>
       <ObservingMap locations={locations} launchLabel={launchLabel} />
-      <p className="result-count" aria-live="polite">
-        {visible.length} observing{" "}
-        {visible.length === 1 ? "resource" : "resources"}
-      </p>
-      {visible.length === 0 && (
-        <div className="empty-state">
-          <p>No observing resources match these filters.</p>
-          <button
-            type="button"
-            className="button secondary"
-            onClick={() => {
+      <section className="interior-section" id="observatory-directory" aria-labelledby="directory-title">
+        <div className="interior-section-heading">
+          <h2 id="directory-title">Observing resources</h2>
+          <p className="result-count" aria-live="polite">
+            {visible.length} {visible.length === 1 ? "resource" : "resources"}
+          </p>
+        </div>
+        {visible.length === 0 ? (
+          <div className="empty-state">
+            <h3>No resources match these filters</h3>
+            <p>Try another location or access type.</p>
+            <button type="button" className="button secondary" onClick={() => {
               setAccess("");
               setRegion("");
-            }}
-          >
-            Clear filters
-          </button>
-        </div>
-      )}
-      <div className="telescope-grid">
-        {visible.map((source) => (
-          <TelescopeCard key={source.id} source={source} />
-        ))}
-      </div>
+            }}>
+              Clear filters
+            </button>
+          </div>
+        ) : (
+          <div className="telescope-grid">
+            {visible.map((source) => <TelescopeCard key={source.id} source={source} />)}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
@@ -155,20 +130,20 @@ function TelescopeCard({ source }) {
     "unam-morelia-lunar-eclipse",
   ].includes(source.id);
   return (
-    <article className="telescope-card" id={source.id}>
+    <article className="telescope-card" id={source.id} data-access={source.accessType}>
       <span className="eyebrow">
         <Telescope size={15} aria-hidden="true" />{" "}
         {accessLabels[source.accessType]} · Free
       </span>
-      <h2>{source.name}</h2>
+      <h3>{source.name}</h3>
       <p className="source-provider">{source.provider}</p>
-      <p>{source.description}</p>
+      <p className="source-description">{source.description}</p>
       <p className="source-location">
         <MapPin size={15} aria-hidden="true" /> {source.locationName}
       </p>
-      <p className="source-location-note">{source.locationNotes}</p>
       <details>
         <summary>Access requirements and limitations</summary>
+        <p className="source-location-note">{source.locationNotes}</p>
         <ul>
           {[...source.requirements, ...source.limitations].map((item) => (
             <li key={item}>{item}</li>

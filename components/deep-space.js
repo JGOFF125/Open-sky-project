@@ -2,10 +2,11 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import {
   deepSpaceImages,
   skyAtlasUrl,
+  skySurveys,
   skyTargets,
 } from "@/lib/telescopes/deep-space";
 
@@ -22,6 +23,7 @@ export function DeepSpaceArchive() {
       <div className="archive-layout">
         <ArchiveImage key={entry.id} entry={entry} />
         <div className="archive-controls">
+          <h3>Choose an observation</h3>
           <div
             className="archive-options"
             role="group"
@@ -34,8 +36,8 @@ export function DeepSpaceArchive() {
                 aria-pressed={selection === index}
                 onClick={() => setSelection(index)}
               >
-                <span>{image.name}</span>
-                <small>{image.telescope}</small>
+                <ImageIcon size={18} aria-hidden="true" />
+                <span>{image.name}<small>{image.telescope}</small></span>
               </button>
             ))}
           </div>
@@ -104,7 +106,9 @@ function ArchiveImage({ entry }) {
 }
 
 export function DeepSkyAtlas() {
-  const [selection, setSelection] = useState(0);
+  const [target, setTarget] = useState(0);
+  const [survey, setSurvey] = useState(0);
+  const atlasUrl = skyAtlasUrl(target, survey);
   return (
     <section
       id="atlas"
@@ -113,25 +117,41 @@ export function DeepSkyAtlas() {
     >
       <h2 id="atlas-title">Interactive sky atlas</h2>
       <p>
-        Pan across the sky and zoom into real survey images. Choose a starting
-        target below.
+        Pan and zoom through archived sky surveys. Choose a target and compare
+        how it appears in visible or near-infrared light.
       </p>
-      <label className="deep-space-select">
-        Starting target
-        <select
-          value={selection}
-          onChange={(event) => setSelection(Number(event.target.value))}
-        >
-          {skyTargets.map(({ name }, index) => (
-            <option key={name} value={index}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="atlas-controls">
+        <label className="deep-space-select">
+          Starting target
+          <select
+            value={target}
+            onChange={(event) => setTarget(Number(event.target.value))}
+          >
+            {skyTargets.map(({ name }, index) => (
+              <option key={name} value={index}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="deep-space-select">
+          Sky survey
+          <select
+            value={survey}
+            onChange={(event) => setSurvey(Number(event.target.value))}
+          >
+            {skySurveys.map(({ id, name }, index) => (
+              <option key={id} value={index}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
       <EmbeddedView
         title="Aladin Lite sky atlas"
-        src={skyAtlasUrl(selection)}
+        src={atlasUrl}
         openLabel="Load sky atlas"
         closeLabel="Close sky atlas"
         className="sky-atlas-frame"
@@ -139,11 +159,12 @@ export function DeepSkyAtlas() {
       />
       <a
         className="feature-link"
-        href={skyAtlasUrl(selection)}
+        href={atlasUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
         Open in Aladin Lite <ArrowUpRight size={14} aria-hidden="true" />
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </section>
   );

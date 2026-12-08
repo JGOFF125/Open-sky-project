@@ -11,6 +11,7 @@ export function ObservingMap({ locations, launchLabel }) {
     const resources = locations.flatMap((location) => location.resources);
     return {
       telescope: resources.filter(({ type }) => type === "telescope"),
+      "launch-site": resources.filter(({ type }) => type === "launch-site"),
       launch: resources.filter(({ type }) => type === "launch"),
     };
   }, [locations]);
@@ -52,29 +53,26 @@ export function ObservingMap({ locations, launchLabel }) {
     if (!controller.current) return;
     const { map, L, pins } = controller.current;
     pins.clearLayers();
-    for (const { latitude, longitude, resources } of locations) {
-      const category = resources.every(({ type }) => type === "launch")
-        ? "launch"
-        : "telescope";
-      const label = resources[0].location ?? resources[0].name;
+    for (const { latitude, longitude, resources, type, name: label } of locations) {
       const content = document.createElement("div");
       const heading = document.createElement("strong");
       heading.textContent = label;
       content.append(heading);
       const links = document.createElement("ul");
-      for (const { href, name } of resources) {
+      for (const { href, name, context } of resources) {
         const entry = document.createElement("li");
         const link = document.createElement("a");
         link.setAttribute("href", href);
         link.textContent = name;
         entry.append(link);
+        if (context) entry.append(` · ${context}`);
         links.append(entry);
       }
       content.append(links);
       L.marker([latitude, longitude], {
         title: label,
         icon: L.divIcon({
-          className: `observing-pin ${category}`,
+          className: `observing-pin ${type}`,
           iconSize: [16, 16],
           iconAnchor: [8, 8],
         }),
@@ -98,17 +96,16 @@ export function ObservingMap({ locations, launchLabel }) {
 
   return (
     <section
+      id="observing-map"
       className="observing-map-section"
       aria-labelledby="observing-map-heading"
     >
-      <h2 id="observing-map-heading">Observing and launch map</h2>
-      <div className="map-legend">
-        <span>
-          <i className="observing-pin telescope" /> Observing sites
-        </span>
-        <span>
-          <i className="observing-pin launch" /> {launchLabel}
-        </span>
+      <div className="map-heading">
+        <h2 id="observing-map-heading">Observing and launch map</h2>
+        <div className="map-legend">
+          <span><i className="observing-pin telescope" aria-hidden="true" /> Observing sites</span>
+          <span><i className="observing-pin launch" aria-hidden="true" /> Launch locations</span>
+        </div>
       </div>
       <div
         className="observing-map"
@@ -126,18 +123,20 @@ export function ObservingMap({ locations, launchLabel }) {
           !locations.length &&
           "No Earth locations match the current filters."}
       </p>
+      <p className="map-context">Spaceport pins stay on the map between missions. Approximate locations are for reference.</p>
       <details className="map-location-list">
         <summary>Browse mapped locations ({locations.length})</summary>
         {Object.entries(byType)
           .filter(([, items]) => items.length)
           .map(([type, items]) => (
             <div key={type}>
-              <h3>{type === "launch" ? launchLabel : "Observing sites"}</h3>
+              <h3>{type === "launch" ? launchLabel : type === "launch-site" ? "Mapped spaceports" : "Observing sites"}</h3>
               <ul>
-                {items.map(({ name, href, location }) => (
+                {items.map(({ name, href, location, context }) => (
                   <li key={href}>
                     <a href={href}>{name}</a>
                     {location && <> · {location}</>}
+                    {context && <> · {context}</>}
                   </li>
                 ))}
               </ul>

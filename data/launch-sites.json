@@ -1,0 +1,38 @@
+[
+  {
+    "id": "andoya-spaceport",
+    "name": "Andøya Spaceport",
+    "location": "Nordmela, Norway",
+    "latitude": 69.1,
+    "longitude": 15.7,
+    "category": "Orbital spaceport",
+    "providerUrl": "https://andoyaspace.no/news-articles/first-test-flight-from-andoya-spaceport-conducted/"
+  },
+  {
+    "id": "esrange-space-center",
+    "name": "Esrange Space Center",
+    "location": "Near Kiruna, Sweden",
+    "latitude": 67.88,
+    "longitude": 21.07,
+    "category": "Sounding rocket site",
+    "providerUrl": "https://sscspace.com/esrange/rocket-ballon-activities/"
+  },
+  {
+    "id": "koonibba-test-range",
+    "name": "Koonibba Test Range",
+    "location": "Eyre Peninsula, South Australia, Australia",
+    "latitude": -31.91,
+    "longitude": 133.43,
+    "category": "Suborbital launch site",
+    "providerUrl": "https://www.southernlaunch.space/koonibba-test-range"
+  },
+  {
+    "id": "guiana-space-centre",
+    "name": "Guiana Space Centre",
+    "location": "Near Kourou, French Guiana",
+    "latitude": 5.2,
+    "longitude": -52.75,
+    "category": "Orbital spaceport",
+    "providerUrl": "https://www.esa.int/ESA_Multimedia/Images/2024/06/Where_on_Earth_Kourou"
+  }
+]

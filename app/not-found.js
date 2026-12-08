@@ -1,19 +1,12 @@
 import Link from "next/link";
+import { Compass } from "lucide-react";
+import { PageState } from "@/components/page-state";
+
 export default function NotFound() {
   return (
-    <section className="shell preview-page">
-      <span className="eyebrow">Outside our orbit / 404</span>
-      <h1>
-        This mission isn’t
-        <br />
-        in our current sky.
-      </h1>
-      <p className="lead">
-        It may have left the upcoming feed, or the address may be incorrect.
-      </p>
-      <Link className="button primary" href="/launches">
-        Explore current missions
-      </Link>
-    </section>
+    <PageState icon={Compass} title="Page not found" description="Check the address or return to OpenSky.">
+      <Link className="button primary" href="/">Back to home</Link>
+      <Link className="button secondary" href="/explore">Browse telescopes</Link>
+    </PageState>
   );
 }

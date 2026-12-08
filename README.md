@@ -4,14 +4,14 @@ I'm building a launch tracker and telescope explorer for our Web Development 2 f
 
 ## Run locally
 
-Use Node.js 22 or newer.
+Use Node.js 24.12 or newer.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The default preview works without a Firebase project. Every sample mission is labelled as illustrative, and its dates are not a verified launch schedule.
+Open http://localhost:3000. The default preview works without a Firebase project. Sample missions are labelled as illustrative. Their dates roll forward daily in UTC so the preview countdown stays available.
 
 ```bash
 npm run lint

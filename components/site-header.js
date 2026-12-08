@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, LogOut, Orbit } from "lucide-react";
+import { ArrowUpRight, LogOut } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { useAuth } from "@/components/auth-provider";
 
 export function SiteHeader() {
@@ -27,17 +28,15 @@ export function SiteHeader() {
   return (
     <header className="site-header shell">
       <Link className="brand" href="/" aria-label="OpenSky home">
-        <Orbit size={30} strokeWidth={1.5} />
-        <span>
-          open<span className="brand-light">sky</span>
-          <span className="brand-dot">.</span>
-        </span>
+        <BrandMark />
+        <span>OpenSky</span>
       </Link>
       <nav aria-label="Main navigation">
         {[
-          ["/", "Discover"],
+          ["/", "Home"],
           ["/launches", "Launches"],
-          ["/explore", "Observatories"],
+          ["/explore", "Telescopes"],
+          ["/observatory", "Observatory"],
           ["/journal", "Journal"],
         ].map(([href, label]) => (
           <Link
@@ -62,8 +61,8 @@ export function SiteHeader() {
       <div className="header-account">
         {loading ? null : user ? (
           <>
-            <Link href="/saved" className="header-personal">
-              My sky <ArrowUpRight size={15} />
+            <Link href="/saved" className="header-personal" aria-current={pathname === "/saved" ? "page" : undefined}>
+              Saved <ArrowUpRight size={15} />
             </Link>
             <button
               type="button"

@@ -14,6 +14,14 @@ const policy = [
 
 const nextConfig = {
   poweredByHeader: false,
+  images: {
+    minimumCacheTTL: 86400,
+    maximumRedirects: 0,
+    remotePatterns: [
+      new URL("https://cdn.eso.org/images/screen/potw1224a.jpg"),
+      new URL("https://cdn.esawebb.org/archives/images/screen/weic2216a.jpg"),
+    ],
+  },
   async headers() {
     return [
       {

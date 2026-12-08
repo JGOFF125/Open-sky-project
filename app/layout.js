@@ -1,11 +1,25 @@
 import { SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/components/auth-provider";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./observatory.css";
+import "./interior.css";
+import "./night-sky.css";
+
+const displayFont = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "400 700",
+  display: "swap",
+  variable: "--font-display",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata = {
+  icons: { icon: { url: "/opensky-mark.svg", type: "image/svg+xml" } },
   title: {
-    default: "OpenSky — A little closer to the extraordinary",
+    default: "OpenSky — Launch Tracker & Telescope Explorer",
     template: "%s | OpenSky",
   },
   description:
@@ -14,7 +28,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body className={displayFont.variable}>
         <AuthProvider>
           <a className="skip-link" href="#main">
             Skip to content
@@ -22,18 +36,23 @@ export default function RootLayout({ children }) {
           <SiteHeader />
           <main id="main">{children}</main>
           <footer className="shell footer">
-            <Link className="footer-brand" href="/">
-              opensky.
+            <Link className="footer-brand" href="/" aria-label="OpenSky home">
+              <BrandMark />
+              <span>OpenSky</span>
             </Link>
-            <p>A little curiosity. An infinite universe.</p>
-            <div>
+            <nav aria-label="Footer navigation">
+              <Link href="/launches">Launches</Link>
+              <Link href="/explore">Telescopes</Link>
+              <Link href="/observatory">Observatory</Link>
               <Link href="/journal">Journal</Link>
-              <a
-                href="https://thespacedevs.com/llapi"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <Link href="/saved">Saved items</Link>
+            </nav>
+            <div className="footer-credit">
+              <a href="https://thespacedevs.com/llapi" target="_blank" rel="noreferrer">
                 Launch data by The Space Devs ↗
+              </a>
+              <a className="footer-contact" href="https://github.com/JGOFF125" target="_blank" rel="noreferrer">
+                Contact us ↗
               </a>
             </div>
           </footer>

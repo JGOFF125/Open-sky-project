@@ -1,0 +1,236 @@
+/* A single, static star field sits behind the site and its route-specific light. */
+html { background: var(--bg); }
+
+body {
+  --sky-light: #4c423052;
+  --sky-edge: #2d292349;
+  --sky-position: 78% 184px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 740px 460px at var(--sky-position), var(--sky-light), transparent 74%),
+    radial-gradient(ellipse 560px 480px at 4% 110px, var(--sky-edge), transparent 82%),
+    var(--bg);
+}
+
+body:has(.launches-page, .mission-page) {
+  --sky-light: #784b2857;
+  --sky-edge: #382b2352;
+}
+
+body:has(.deep-space-page) {
+  --sky-light: #3b3b375f;
+  --sky-edge: #4c3a2550;
+}
+
+body:has(.personal-page, .auth-layout) {
+  --sky-light: #40372c44;
+  --sky-edge: #2c282256;
+  --sky-position: 53% 150px;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 9px 23px, #fce8d03b 0 0.65px, transparent 1.15px),
+    radial-gradient(circle at 36px 82px, #e1e1df50 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 97px 58px, #fff4df47 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 17px 151px, #efebe236 0 0.6px, transparent 1.15px),
+    radial-gradient(circle at 177px 44px, #ffe0ae58 0 1px, transparent 1.8px),
+    radial-gradient(circle at 136px 197px, #f5f0e940 0 0.7px, transparent 1.3px);
+  background-size: 113px 127px, 181px 139px, 233px 197px, 173px 229px, 353px 317px, 275px 239px;
+}
+
+main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+.site-header, .footer {
+  border-color: #e4dfd32a;
+}
+
+.site-header .brand, .footer-brand {
+  font-family: var(--font-display, var(--font-sans));
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  flex: none;
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.footer-brand .brand-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.hero h1, .interior-copy h1, .mission-overview h1,
+.auth-content h1, .state-panel h1, .interior-section-heading h2,
+.observing-field h2, .section-heading h2,
+.deep-space-page .deep-space-section > h2 {
+  font-family: var(--font-display, var(--font-sans));
+}
+
+.hero h1 {
+  font-weight: 590;
+  letter-spacing: -.075em;
+}
+
+.hero h1 em { color: var(--amber); }
+.hero-copy > .eyebrow { color: var(--accent); }
+
+.globe-viewport::before {
+  inset: 8.5%;
+  border-color: #edc99851;
+}
+
+@media (min-width: 901px) {
+  .globe-viewport::before { transform: rotate(-16deg) scale(1.07, .95); }
+}
+
+.globe-halo {
+  border-color: #edc99856;
+  box-shadow: -7px -6px 38px #b1aba142, 9px 7px 56px #92704c38;
+}
+
+.globe-pin::before { background-color: var(--accent); }
+.globe-pin.pin-launch::before { background-color: var(--amber); }
+.globe-legend i { background-color: var(--accent); }
+.globe-legend .legend-launch { background-color: var(--amber); }
+
+.featured-panel, .launch-highlight {
+  background: linear-gradient(110deg, #24201b, var(--panel) 60%);
+}
+
+.interior-intro {
+  background:
+    radial-gradient(ellipse 470px 270px at 94% 0%, #57472f35, transparent 80%),
+    linear-gradient(112deg, #222220, #141414 74%);
+  border-top-color: #9280687a;
+}
+
+.interior-intro[data-tone="amber"] {
+  background:
+    radial-gradient(ellipse 476px 300px at 0 0, #8b592e42, transparent 77%),
+    linear-gradient(110deg, #272117, #151412 73%);
+  border-top-color: #d4a8758a;
+}
+
+.personal-page .interior-intro {
+  background:
+    radial-gradient(ellipse 570px 440px at 100% 8%, #5a493048, transparent 79%),
+    linear-gradient(115deg, #21201d, #151515);
+}
+
+.interior-art, .auth-art { overflow: hidden; }
+.interior-art img, .auth-art img, .field-card-image { transform: scale(1.005); }
+.interior-art figcaption { position: relative; }
+
+.field-card--journal {
+  background:
+    radial-gradient(ellipse at 100% 0%, #66502e44, transparent 76%),
+    var(--panel);
+}
+
+.archive-options button[aria-pressed="true"],
+.saved-filters button[aria-pressed="true"] {
+  background-color: #e3dccf12;
+}
+
+.interior-tabs > a[aria-current="page"] {
+  border-color: var(--amber);
+}
+
+.schedule-row:hover, .schedule-row:focus-visible {
+  background-color: var(--raised);
+}
+
+.observing-map, .observing-map.leaflet-container { background: #272522; }
+
+.observing-map .leaflet-bar,
+.observing-map .leaflet-control-attribution {
+  border-color: var(--line);
+  background: var(--field);
+  color: var(--muted);
+}
+
+.observing-map .leaflet-bar a {
+  border-color: var(--line);
+  background: var(--field);
+  color: var(--ink);
+}
+
+.observing-map .leaflet-bar a:hover { background: var(--raised); color: var(--amber); }
+.observing-map .leaflet-bar a.leaflet-disabled { color: var(--muted); }
+.observing-map .leaflet-control-attribution a { color: var(--accent); }
+
+.observing-pin.telescope { background-color: var(--accent); }
+.observing-pin.launch { background-color: var(--amber); border-radius: 4px; }
+
+.state-panel, .workspace-gate {
+  background: linear-gradient(135deg, #22211f, var(--panel) 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .interior-copy, .mission-overview > div:first-child, .auth-content > h1 {
+    animation: night-arrival 420ms cubic-bezier(.2,.72,.3,1) both;
+  }
+
+  @keyframes night-arrival {
+    from { opacity: .88; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .field-card-image, .interior-art img, .auth-art img {
+      transition: transform 460ms cubic-bezier(.2,.72,.3,1);
+    }
+
+    .field-card:hover .field-card-image, .field-card:focus-within .field-card-image,
+    .interior-art:hover img, .auth-art:hover img {
+      transform: scale(1.04);
+    }
+
+    .schedule-row .schedule-arrow, .field-card-heading svg:last-child {
+      transition: transform 180ms ease-out;
+    }
+
+    .schedule-row:hover .schedule-arrow, .schedule-row:focus-visible .schedule-arrow,
+    .field-card:hover .field-card-heading svg:last-child {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header .brand { gap: 7px; font-size: 17px; }
+  .site-header .brand-mark { width: 40px; height: 40px; }
+  body { --sky-position: 58% 180px; }
+  body:has(.personal-page, .auth-layout) { --sky-position: 68% 150px; }
+  .hero h1 { letter-spacing: -.065em; }
+}
+
+@media (forced-colors: active) {
+  body { background: Canvas; }
+  body::before { display: none; }
+}
