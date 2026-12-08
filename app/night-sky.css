@@ -1,0 +1,208 @@
+/* A single, static star field sits behind the site and its route-specific light. */
+html { background: var(--bg); }
+
+body {
+  --sky-light: #65354b52;
+  --sky-edge: #40274749;
+  --sky-position: 78% 184px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 740px 460px at var(--sky-position), var(--sky-light), transparent 74%),
+    radial-gradient(ellipse 560px 480px at 4% 110px, var(--sky-edge), transparent 82%),
+    var(--bg);
+}
+
+body:has(.launches-page, .mission-page) {
+  --sky-light: #713e2857;
+  --sky-edge: #43272d52;
+}
+
+body:has(.deep-space-page) {
+  --sky-light: #673e625f;
+  --sky-edge: #53293650;
+}
+
+body:has(.personal-page, .auth-layout) {
+  --sky-light: #68415144;
+  --sky-edge: #35273856;
+  --sky-position: 53% 150px;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 9px 23px, #fce2d13b 0 0.65px, transparent 1.15px),
+    radial-gradient(circle at 36px 82px, #f1c2e150 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 97px 58px, #fff0e047 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 17px 151px, #f2c2cf36 0 0.6px, transparent 1.15px),
+    radial-gradient(circle at 177px 44px, #ffdfba58 0 1px, transparent 1.8px),
+    radial-gradient(circle at 136px 197px, #f7ebe040 0 0.7px, transparent 1.3px);
+  background-size: 113px 127px, 181px 139px, 233px 197px, 173px 229px, 353px 317px, 275px 239px;
+}
+
+main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+.site-header, .footer {
+  border-color: #eebed72a;
+}
+
+.site-header .brand, .footer-brand {
+  font-family: var(--font-display, var(--font-sans));
+  letter-spacing: -.065em;
+}
+
+.hero h1, .interior-copy h1, .mission-overview h1,
+.auth-content h1, .state-panel h1, .interior-section-heading h2,
+.observing-field h2, .section-heading h2,
+.deep-space-page .deep-space-section > h2 {
+  font-family: var(--font-display, var(--font-sans));
+}
+
+.hero h1 {
+  font-weight: 590;
+  letter-spacing: -.075em;
+}
+
+.hero h1 em { color: var(--amber); }
+.hero-copy > .eyebrow { color: var(--accent); }
+
+.globe-viewport::before {
+  inset: 4%;
+  border-color: #f0c1ae51;
+}
+
+.globe-halo {
+  border-color: #f0c1ae56;
+  box-shadow: -7px -6px 38px #c48baf42, 9px 7px 56px #98607338;
+}
+
+.globe-pin::before { background-color: var(--accent); }
+.globe-pin.pin-launch::before { background-color: var(--amber); }
+.globe-legend i { background-color: var(--accent); }
+.globe-legend .legend-launch { background-color: var(--amber); }
+
+.featured-panel, .launch-highlight {
+  background: linear-gradient(110deg, #2a1e24, var(--panel) 60%);
+}
+
+.interior-intro {
+  background:
+    radial-gradient(ellipse 470px 270px at 94% 0%, #663c4c35, transparent 80%),
+    linear-gradient(112deg, #261b28, #151018 74%);
+  border-top-color: #a776887a;
+}
+
+.interior-intro[data-tone="amber"] {
+  background:
+    radial-gradient(ellipse 476px 300px at 0 0, #7a482d42, transparent 77%),
+    linear-gradient(110deg, #282022, #171118 73%);
+  border-top-color: #d4a7798a;
+}
+
+.personal-page .interior-intro {
+  background:
+    radial-gradient(ellipse 570px 440px at 100% 8%, #74455c48, transparent 79%),
+    linear-gradient(115deg, #211823, #17111b);
+}
+
+.interior-art, .auth-art { overflow: hidden; }
+.interior-art img, .auth-art img, .field-card-image { transform: scale(1.005); }
+.interior-art figcaption { position: relative; }
+
+.field-card--journal {
+  background:
+    radial-gradient(ellipse at 100% 0%, #64415544, transparent 76%),
+    var(--panel);
+}
+
+.archive-options button[aria-pressed="true"],
+.saved-filters button[aria-pressed="true"] {
+  background-color: #ead0d712;
+}
+
+.interior-tabs > a[aria-current="page"] {
+  border-color: var(--amber);
+}
+
+.schedule-row:hover, .schedule-row:focus-visible {
+  background-color: var(--raised);
+}
+
+.observing-map, .observing-map.leaflet-container { background: #29232c; }
+
+.observing-map .leaflet-bar,
+.observing-map .leaflet-control-attribution {
+  border-color: var(--line);
+  background: var(--field);
+  color: var(--muted);
+}
+
+.observing-map .leaflet-bar a {
+  border-color: var(--line);
+  background: var(--field);
+  color: var(--ink);
+}
+
+.observing-map .leaflet-bar a:hover { background: var(--raised); color: var(--amber); }
+.observing-map .leaflet-bar a.leaflet-disabled { color: var(--muted); }
+.observing-map .leaflet-control-attribution a { color: var(--accent); }
+
+.observing-pin.telescope { background-color: var(--accent); }
+.observing-pin.launch { background-color: var(--amber); border-radius: 4px; }
+
+.state-panel, .workspace-gate {
+  background: linear-gradient(135deg, #261b25, var(--panel) 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .interior-copy, .mission-overview > div:first-child, .auth-content > h1 {
+    animation: night-arrival 420ms cubic-bezier(.2,.72,.3,1) both;
+  }
+
+  @keyframes night-arrival {
+    from { opacity: .45; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .field-card-image, .interior-art img, .auth-art img {
+      transition: transform 460ms cubic-bezier(.2,.72,.3,1);
+    }
+
+    .field-card:hover .field-card-image, .field-card:focus-within .field-card-image,
+    .interior-art:hover img, .auth-art:hover img {
+      transform: scale(1.04);
+    }
+
+    .schedule-row .schedule-arrow, .field-card-heading svg:last-child {
+      transition: transform 180ms ease-out;
+    }
+
+    .schedule-row:hover .schedule-arrow, .schedule-row:focus-visible .schedule-arrow,
+    .field-card:hover .field-card-heading svg:last-child {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  body { --sky-position: 58% 180px; }
+  body:has(.personal-page, .auth-layout) { --sky-position: 68% 150px; }
+  .hero h1 { letter-spacing: -.065em; }
+}
+
+@media (forced-colors: active) {
+  body { background: Canvas; }
+  body::before { display: none; }
+}

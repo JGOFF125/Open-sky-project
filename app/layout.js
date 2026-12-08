@@ -1,9 +1,19 @@
 import { SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/components/auth-provider";
 import Link from "next/link";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./observatory.css";
 import "./interior.css";
+import "./night-sky.css";
+
+const displayFont = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "400 700",
+  display: "swap",
+  variable: "--font-display",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata = {
   title: {
@@ -16,7 +26,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body className={displayFont.variable}>
         <AuthProvider>
           <a className="skip-link" href="#main">
             Skip to content

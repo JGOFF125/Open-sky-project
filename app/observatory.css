@@ -1,16 +1,4 @@
-/* OpenSky's shared color and layout refinements. */
-:root {
-  --bg: #080e17;
-  --panel: #101a26;
-  --field: #0b131e;
-  --line: #2a3948;
-  --ink: #f2f5fa;
-  --muted: #aab8c6;
-  --amber: #f4c57d;
-  --cyan: #91ded6;
-  --radius: 7px;
-}
-
+/* OpenSky's homepage layout and shared navigation. */
 .site-header nav a {
   letter-spacing: 0.015em;
 }
@@ -22,16 +10,16 @@
 
 .button.primary {
   background: var(--amber);
-  color: #22190e;
+  color: #25170e;
 }
 
 .button.primary:hover:enabled,
 a.button.primary:hover {
-  background: #ffda9d;
+  background: #ffe2b8;
 }
 
 .button.secondary:hover {
-  border-color: #8094a8;
+  border-color: #ad879f;
 }
 
 .hero {
@@ -39,14 +27,11 @@ a.button.primary:hover {
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   gap: 14px;
   padding-block: clamp(24px, 4.5vw, 58px) 26px;
-  background:
-    radial-gradient(ellipse at 76% 45%, #16394c4d, transparent 59%),
-    radial-gradient(ellipse at 96% 12%, #48537922, transparent 45%);
 }
 
 .hero-copy > .eyebrow {
   width: fit-content;
-  color: var(--cyan);
+  color: var(--accent);
   letter-spacing: 0.12em;
   margin-bottom: 22px;
   line-height: 1.4;
@@ -56,7 +41,7 @@ a.button.primary:hover {
   content: "";
   width: 22px;
   height: 1px;
-  background: var(--cyan);
+  background: var(--accent);
   flex-shrink: 0;
 }
 
@@ -68,7 +53,7 @@ a.button.primary:hover {
   letter-spacing: -.065em;
 }
 
-.hero h1 em { color: var(--cyan); }
+.hero h1 em { color: var(--accent); }
 .hero-copy > p { max-width: 35ch; }
 .hero-actions { margin-top: 24px; }
 
@@ -81,18 +66,18 @@ a.button.primary:hover {
   position: absolute;
   z-index: -2;
   inset: 4%;
-  border: 1px solid #7da3b439;
+  border: 1px solid #ce9fae42;
   border-radius: 50%;
   transform: rotate(-22deg) scale(1.07, .95);
   pointer-events: none;
 }
 
 .globe-halo {
-  border-color: #9cd5e476;
-  box-shadow: -7px -5px 44px #76bad457, 6px 9px 54px #3a7ca52b;
+  border-color: #e1accd63;
+  box-shadow: -7px -5px 44px #b77e9f4f, 6px 9px 54px #9a5e7421;
 }
 
-.globe-credit { color: #a7b6c6; }
+.globe-credit { color: #bfb6bb; }
 .globe-locations > div { position: static; width: min(100%, 420px); margin-inline: auto; }
 
 .featured-intro {
@@ -101,7 +86,7 @@ a.button.primary:hover {
 
 .featured-panel {
   grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
-  background: linear-gradient(108deg, #172433 0%, var(--panel) 52%);
+  background: linear-gradient(108deg, #261c28 0%, var(--panel) 52%);
 }
 
 .featured-panel::before { background: var(--amber); }
@@ -130,7 +115,7 @@ a.button.primary:hover {
 }
 
 .home-schedule .launch-card:hover {
-  background: #172635;
+  background: #261b26;
   transform: none;
 }
 
@@ -167,17 +152,17 @@ a.button.primary:hover {
 .field-card--observatories {
   grid-row: span 2;
   min-height: clamp(270px, 33vw, 420px);
-  background: #172b3d;
+  background: #231923;
 }
 
 .field-card--archive {
   min-height: 190px;
-  background: #182537;
+  background: #281c2c;
 }
 
 .field-card--journal {
   min-height: 146px;
-  background: radial-gradient(ellipse at 100% 0%, #20374c, var(--panel) 76%);
+  background: radial-gradient(ellipse at 100% 0%, #332337, var(--panel) 76%);
 }
 
 .field-card-image {
@@ -196,7 +181,7 @@ a.button.primary:hover {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(0deg, #08101bf8 3%, #08101bd9 28%, #08101b3b 72%, transparent);
+  background: linear-gradient(0deg, #161016f8 3%, #161016d9 28%, #1610163b 72%, transparent);
   pointer-events: none;
 }
 
@@ -231,16 +216,16 @@ a.button.primary:hover {
   inset: 0;
 }
 
-.field-card:hover, .field-card:focus-within { border-color: #5d7c8c; }
-.field-card-heading a:hover { color: var(--cyan); }
+.field-card:hover, .field-card:focus-within { border-color: #81787d; }
+.field-card-heading a:hover { color: var(--accent); }
 .field-card-heading a:focus-visible { outline-offset: 3px; }
-.field-card-heading svg { color: var(--cyan); flex: none; }
+.field-card-heading svg { color: var(--accent); flex: none; }
 .field-card--archive .field-card-heading svg { color: var(--amber); }
 
 .field-card-body p {
   max-width: 38ch;
   margin: 0;
-  color: #d3dce5;
+  color: #e4dbe0;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -250,15 +235,15 @@ a.button.primary:hover {
   z-index: 1;
   width: fit-content;
   margin: -6px clamp(14px, 2.5vw, 24px) 15px;
-  color: #bac8d8;
+  color: #d1c8cd;
   font-size: 11px;
 }
 
 .field-card figcaption a { text-decoration: underline; text-underline-offset: .2em; }
 
-.page-section > h1 em { color: var(--cyan); }
-.mission-heading .pill, .small-status { background: #182536; border-color: #45556a; }
-.telescope-card:target, .archive-options button[aria-pressed="true"] { border-color: var(--cyan); }
+.page-section > h1 em { color: var(--accent); }
+.mission-heading .pill, .small-status { background: #2c262c; border-color: #62545c; }
+.telescope-card:target, .archive-options button[aria-pressed="true"] { border-color: var(--accent); }
 
 @media (max-width: 900px) {
   .featured-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -271,7 +256,6 @@ a.button.primary:hover {
     grid-template-columns: minmax(0, 1fr);
     padding-block: 29px 22px;
     gap: 8px;
-    background: radial-gradient(ellipse at 55% 70%, #16394c40, transparent 60%);
   }
 
   .hero-copy > .eyebrow { margin-bottom: 13px; }
