@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0c090e;
-  --panel: #18131b;
-  --field: #100c12;
+  --bg: #090909;
+  --panel: #161616;
+  --field: #101010;
   --radius: 8px;
-  --amber: #f5cf92;
-  --focus: #ffd09a;
-  --raised: #221824;
-  --line: #3b2e3a;
-  --ink: #fbf2ed;
-  --muted: #c9b9c5;
-  --accent: #efbdcc;
-  --orange: #f6a789;
+  --amber: #ffc16b;
+  --focus: #ffd38d;
+  --raised: #202020;
+  --line: #36332f;
+  --ink: #f5f3ee;
+  --muted: #c2c0bb;
+  --accent: #e0dcd3;
+  --orange: #f2a879;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   color-scheme: dark;
@@ -80,21 +80,11 @@ summary:focus-visible {
   z-index: 2;
 }
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 29px;
-  letter-spacing: -1.6px;
+  gap: 10px;
+  font-size: 23px;
   font-weight: 700;
-}
-.brand > svg {
-  color: var(--accent);
-}
-.brand-light {
-  font-weight: 400;
-}
-.brand-dot {
-  color: var(--accent);
 }
 .site-header nav {
   display: flex;
@@ -162,7 +152,7 @@ summary:focus-visible {
   display: inline-block;
   border-radius: 100%;
   flex-shrink: 0;
-  box-shadow: 0 0 12px #efbdcc55;
+  box-shadow: 0 0 12px #e0dcd355;
 }
 .hero h1 {
   font-size: clamp(60px, 6.8vw, 92px);
@@ -254,18 +244,18 @@ h1 em {
   transform: rotate(-23deg);
   background: radial-gradient(
     ellipse at 32% 22%,
-    #70626a 0,
-    #483a42 28%,
-    #2a242a 52%,
-    #120c12 74%
+    #666666 0,
+    #3e3e3e 28%,
+    #262626 52%,
+    #0e0e0e 74%
   );
   box-shadow:
-    inset 8px 4px 16px #eee5ea66,
-    inset 20px 8px 70px #9b929733,
-    inset -80px -35px 100px #0c060cee,
-    0 0 35px #90878c18,
-    0 0 120px #7e757a15;
-  border: 1px solid #c4bbc05e;
+    inset 8px 4px 16px #e8e8e866,
+    inset 20px 8px 70px #95959533,
+    inset -80px -35px 100px #080808ee,
+    0 0 35px #8a8a8a18,
+    0 0 120px #78787815;
+  border: 1px solid #bebebe5e;
 }
 .earth:after {
   content: "";
@@ -275,10 +265,10 @@ h1 em {
   background: linear-gradient(
     110deg,
     transparent 18%,
-    #0d070d22 45%,
-    #0d070de8 78%
+    #09090922 45%,
+    #090909e8 78%
   );
-  box-shadow: inset 0 0 30px #b4abb02b;
+  box-shadow: inset 0 0 30px #aeaeae2b;
 }
 .earth-grid {
   position: absolute;
@@ -297,8 +287,8 @@ h1 em {
     radial-gradient(ellipse at 55% 60%, #bfaa7133, transparent 50%),
     repeating-radial-gradient(
       ellipse at 30% 40%,
-      #bbb2b755 0 2px,
-      #695b6366 3px 7px,
+      #b5b5b555 0 2px,
+      #5f5f5f66 3px 7px,
       transparent 9px 12px
     );
   clip-path: polygon(
@@ -340,7 +330,7 @@ h1 em {
   background: repeating-conic-gradient(
     from 20deg at 50% 70%,
     transparent 0deg 20deg,
-    #fdf4f955 21deg 22deg,
+    #f7f7f755 21deg 22deg,
     transparent 25deg 40deg
   );
   filter: blur(8px);
@@ -351,7 +341,7 @@ h1 em {
   top: 160px;
   width: 610px;
   height: 250px;
-  border: 1px solid #c9c0c524;
+  border: 1px solid #c3c3c324;
   border-radius: 50%;
   transform: rotate(-35deg);
 }
@@ -362,7 +352,7 @@ h1 em {
   height: 450px;
   transform: rotate(15deg);
   border-style: dashed;
-  border-color: #c9c0c512;
+  border-color: #c3c3c312;
 }
 .satellite-point {
   position: absolute;
@@ -377,7 +367,7 @@ h1 em {
 .coordinate {
   position: absolute;
   font-family: monospace;
-  color: #cbc2c7;
+  color: #c5c5c5;
   font-size: 8px;
   letter-spacing: 1.5px;
   line-height: 2.1;
@@ -387,7 +377,7 @@ h1 em {
   right: 5px;
 }
 .coord-top span {
-  color: #8a8186;
+  color: #848484;
 }
 .coord-bottom {
   bottom: 30px;
@@ -407,7 +397,7 @@ h1 em {
   gap: 9px;
   font-size: 11px;
   line-height: 1.6;
-  color: #b2a9ae;
+  color: #acacac;
   margin: 0 0 19px;
   padding: 11px 0;
 }
@@ -421,7 +411,7 @@ h1 em {
   padding: 30px 35px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: linear-gradient(110deg, #18131b, #1b151b);
+  background: linear-gradient(110deg, #161616, #171717);
   position: relative;
   overflow: hidden;
 }
@@ -460,7 +450,7 @@ h1 em {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #a69da2;
+  color: #a0a0a0;
   font-size: 10px;
 }
 .featured-clock {
@@ -494,7 +484,7 @@ h1 em {
   font-size: 8px;
   text-transform: uppercase;
   letter-spacing: 1.3px;
-  color: #9c9398;
+  color: #969696;
 }
 .round-link {
   border: 1px solid #ffffff30;
@@ -539,13 +529,13 @@ h1 em {
   border: 1px solid var(--line);
   border-radius: 7px;
   overflow: hidden;
-  background: #1a141a;
+  background: #161616;
   transition:
     border-color 0.2s,
     transform 0.2s;
 }
 .launch-card:hover {
-  border-color: #b6adb288;
+  border-color: #b0b0b088;
   transform: translateY(-4px);
 }
 .mission-art {
@@ -554,25 +544,25 @@ h1 em {
   overflow: hidden;
   background: radial-gradient(
     ellipse at 40% 120%,
-    #887f84,
-    #42343c 38%,
-    #231d23 68%
+    #828282,
+    #383838 38%,
+    #1f1f1f 68%
   );
 }
 .art-1 {
   background: radial-gradient(
     ellipse at 60% 110%,
     #be8562,
-    #413344 38%,
-    #251f25 68%
+    #393939 38%,
+    #212121 68%
   );
 }
 .art-2 {
   background: radial-gradient(
     ellipse at 40% 120%,
-    #857c81,
-    #44363e 38%,
-    #241e24 68%
+    #7f7f7f,
+    #3a3a3a 38%,
+    #202020 68%
   );
 }
 .mission-planet {
@@ -586,8 +576,8 @@ h1 em {
   border-radius: 50%;
   background:
     repeating-linear-gradient(0deg, #ffffff09 0 1px, transparent 2px 28px),
-    radial-gradient(ellipse at 20% 25%, #c3babf36, #0f090fcc 74%);
-  box-shadow: inset 5px 0 17px #e9e0e52b;
+    radial-gradient(ellipse at 20% 25%, #bdbdbd36, #0b0b0bcc 74%);
+  box-shadow: inset 5px 0 17px #e3e3e32b;
 }
 .art-1 .mission-planet {
   width: 160px;
@@ -597,8 +587,8 @@ h1 em {
   background: radial-gradient(
     ellipse at 20% 25%,
     #d0b19977,
-    #352a38 40%,
-    #161016 79%
+    #2e2e2e 40%,
+    #121212 79%
   );
 }
 .mission-orbit {
@@ -607,7 +597,7 @@ h1 em {
   top: 30%;
   width: 400px;
   height: 130px;
-  border: 1px solid #ebe2e724;
+  border: 1px solid #e5e5e524;
   transform: rotate(-30deg);
   border-radius: 50%;
   z-index: 1;
@@ -620,7 +610,7 @@ h1 em {
   align-items: center;
   justify-content: space-between;
   gap: 5px;
-  color: #bab1b6;
+  color: #b4b4b4;
   font-size: 9px;
 }
 .small-status {
@@ -643,7 +633,7 @@ h1 em {
   border-top: 1px solid #ffffff0d;
   padding-top: 17px;
   margin-top: 22px;
-  color: #b3aaaf;
+  color: #adadad;
   font-size: 9px;
 }
 .card-bottom svg {
@@ -673,11 +663,11 @@ h1 em {
   border: 1px solid var(--line);
   border-radius: 7px;
   position: relative;
-  background: linear-gradient(145deg, #231d23, #191319);
+  background: linear-gradient(145deg, #1f1f1f, #151515);
   transition: border-color 0.2s;
 }
 .discovery-card:hover {
-  border-color: #b6adb288;
+  border-color: #b0b0b088;
 }
 .discovery-card > svg {
   color: var(--accent);
@@ -689,7 +679,7 @@ h1 em {
   border: 1px solid #ffffff25;
   padding: 5px 8px;
   border-radius: 20px;
-  color: #b6adb2;
+  color: #b0b0b0;
   font-size: 8px;
   letter-spacing: 0.4px;
   line-height: 1.3;
@@ -730,7 +720,7 @@ h1 em {
 }
 .footer p {
   font-size: 10px;
-  color: #9b9297;
+  color: #959595;
 }
 .footer > div {
   display: flex;
@@ -783,7 +773,7 @@ h1 em {
   padding: 11px 15px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  color: #d3cacf;
+  color: #cdcdcd;
   font-size: 11px;
 }
 .journal-message,
@@ -793,8 +783,8 @@ h1 em {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-left: 2px solid var(--accent);
-  background: #1e181e;
-  color: #dad1d6;
+  background: #1a1a1a;
+  color: #d4d4d4;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -814,7 +804,7 @@ h1 em {
   align-items: stretch;
   gap: 10px;
   padding: 25px;
-  background: #1e181e;
+  background: #1a1a1a;
   border: 1px solid var(--line);
   border-top: 2px solid var(--accent);
   border-radius: 5px;
@@ -835,7 +825,7 @@ h1 em {
 }
 .journal-form label {
   margin-top: 8px;
-  color: #d9d0d5;
+  color: #d3d3d3;
   font-size: 11px;
   font-weight: 600;
 }
@@ -844,16 +834,16 @@ h1 em {
   width: 100%;
   min-width: 0;
   padding: 12px 13px;
-  border: 1px solid #44363e;
+  border: 1px solid #3a3a3a;
   border-radius: 3px;
-  background: #191319;
+  background: #151515;
   color: var(--ink);
   font-size: 13px;
   line-height: 1.6;
 }
 .journal-form input::placeholder,
 .journal-form textarea::placeholder {
-  color: #90878c;
+  color: #8a8a8a;
 }
 .journal-form textarea {
   min-height: 150px;
@@ -956,7 +946,7 @@ h1 em {
   font-size: 11px;
 }
 .journal-reference:hover {
-  color: #ffdae5;
+  color: #ffe0a9;
 }
 .journal-empty {
   margin-top: 22px;
@@ -986,7 +976,7 @@ h1 em {
   display: flex;
   gap: 12px;
   align-items: center;
-  background: #1f191f;
+  background: #1b1b1b;
   border: 1px solid var(--line);
   padding: 12px;
   border-radius: 6px;
@@ -998,7 +988,7 @@ h1 em {
   gap: 12px;
   flex: 1;
   padding: 0 8px;
-  color: #9d9499;
+  color: #979797;
 }
 .search-box input {
   width: 100%;
@@ -1010,12 +1000,12 @@ h1 em {
   min-width: 100px;
 }
 .search-box input::placeholder {
-  color: #9d9499;
+  color: #979797;
 }
 .filter-bar select {
-  background: #241e24;
-  color: #d9d0d5;
-  border: 1px solid #44363e;
+  background: #202020;
+  color: #d3d3d3;
+  border: 1px solid #3a3a3a;
   border-radius: 3px;
   padding: 11px 30px 11px 12px;
   font-size: 11px;
@@ -1069,14 +1059,14 @@ h1 em {
 .mission-emblem {
   width: 125px;
   height: 125px;
-  border: 1px solid #8c838855;
+  border: 1px solid #86868655;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: radial-gradient(ellipse at 20% 20%, #4b3d45, #1d171d 75%);
+  background: radial-gradient(ellipse at 20% 20%, #414141, #191919 75%);
   flex-shrink: 0;
   transform: rotate(-12deg);
 }
@@ -1123,7 +1113,7 @@ h1 em {
   align-self: start;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #201a20;
+  background: #1c1c1c;
   padding: 28px;
 }
 .mission-aside > .eyebrow {
@@ -1149,7 +1139,7 @@ h1 em {
   padding: 15px;
   border: 1px solid #ffffff1a;
   border-radius: 4px;
-  color: #c7bec3;
+  color: #c1c1c1;
   text-align: center;
   font-size: 11px;
 }
@@ -1193,7 +1183,7 @@ h1 em {
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 11px 15px;
-  color: #d3cacf;
+  color: #cdcdcd;
 }
 .preview-disclosure {
   font-size: 12px;
@@ -1217,7 +1207,7 @@ h1 em {
   transform: translateY(-150%);
   padding: 12px 16px;
   background: var(--accent);
-  color: #171117;
+  color: #131313;
   border-radius: 4px;
 }
 .skip-link:focus {
@@ -1309,13 +1299,6 @@ h1 em {
     flex-wrap: wrap;
     align-content: center;
     gap: 12px;
-  }
-  .brand {
-    font-size: 24px;
-    gap: 7px;
-  }
-  .brand > svg {
-    width: 25px;
   }
   .header-personal {
     font-size: 10px;
@@ -1827,9 +1810,9 @@ h1 em {
 .feature-form select {
   width: 100%;
   padding: 9px;
-  border: 1px solid #44363e;
+  border: 1px solid #3a3a3a;
   border-radius: 3px;
-  background: #191319;
+  background: #151515;
   color: var(--ink);
 }
 .feature-form textarea {
@@ -1883,7 +1866,7 @@ h1 em {
   height: clamp(280px, 48vw, 500px);
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #2b252b;
+  background: #272727;
 }
 .observing-map .leaflet-popup-content-wrapper,
 .observing-map .leaflet-popup-tip {
@@ -1904,7 +1887,7 @@ h1 em {
   display: inline-block;
   width: 12px;
   height: 12px;
-  border: 2px solid #2b252b;
+  border: 2px solid #272727;
   border-radius: 50%;
   box-shadow: 0 0 0 1px #fff;
   background: var(--accent);
@@ -1944,7 +1927,7 @@ h1 em {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #0e080e;
+  background: #0a0a0a;
 }
 .telescope-view img {
   height: auto;
@@ -2021,7 +2004,7 @@ h1 em {
   height: auto;
   max-height: 530px;
   object-fit: contain;
-  background: #0e080e;
+  background: #0a0a0a;
 }
 .archive-image figcaption {
   display: grid;
@@ -2080,7 +2063,7 @@ h1 em {
   margin-top: 10px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #0e080e;
+  background: #0a0a0a;
 }
 .deep-space-player {
   aspect-ratio: 16 / 9;
@@ -2144,47 +2127,47 @@ h1 em {
 .earth-motion {
   position: absolute; left: 42px; bottom: 35px; pointer-events: auto;
   display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px;
-  border: 1px solid #c9c0c533; border-radius: 20px; color: #d2c9ce;
-  background: #191319cc; font: inherit; font-size: 12px; cursor: pointer;
+  border: 1px solid #c3c3c333; border-radius: 20px; color: #cccccc;
+  background: #151515cc; font: inherit; font-size: 12px; cursor: pointer;
 }
 .feed-retry { margin-left: auto; flex-shrink: 0; padding: 7px 10px; border: 1px solid currentColor; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .feed-retry:disabled { opacity: .6; cursor: wait; }
 .header-account { position: relative; }
-.header-error { position: absolute; top: 100%; right: 0; width: 220px; z-index: 20; padding: 12px; background: #251725; color: #ffb8b8; border-radius: 8px; }
+.header-error { position: absolute; top: 100%; right: 0; width: 220px; z-index: 20; padding: 12px; background: #1c1c1c; color: #ffb8b8; border-radius: 8px; }
 .journal-layout > .feed-notice { grid-column: 1 / -1; }
-textarea:focus-visible, summary:focus-visible, .earth-motion:focus-visible, .feed-retry:focus-visible { outline: 2px solid #d0c7cc; outline-offset: 4px; }
+textarea:focus-visible, summary:focus-visible, .earth-motion:focus-visible, .feed-retry:focus-visible { outline: 2px solid #cacaca; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .earth-motion { display: none; } }
 
 .globe-viewport { width: 100%; aspect-ratio: 1; position: relative; isolation: isolate; }
 .globe-viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.globe-halo { position: absolute; inset: 9.6%; z-index: -1; border-radius: 50%; box-shadow: 0 0 25px #b2a9ae55, 0 0 90px #847b8022; border: 1px solid #cec5ca66; }
-.globe-status { position: absolute; inset: 45% 12% auto; text-align: center; color: #c8bfc4; font-size: 12px; }
+.globe-halo { position: absolute; inset: 9.6%; z-index: -1; border-radius: 50%; box-shadow: 0 0 25px #acacac55, 0 0 90px #7e7e7e22; border: 1px solid #c8c8c866; }
+.globe-status { position: absolute; inset: 45% 12% auto; text-align: center; color: #c2c2c2; font-size: 12px; }
 .globe-fallback canvas, .globe-fallback .globe-halo { display: none; }
 .globe-fallback { background: url('/images/earth-blue-marble.jpg') center / contain no-repeat; aspect-ratio: 1; }
-.globe-fallback .globe-status { top: auto; bottom: 10%; background: #161016e6; padding: 10px; }
+.globe-fallback .globe-status { top: auto; bottom: 10%; background: #121212e6; padding: 10px; }
 .globe-pin { position: absolute; z-index: 2; width: 26px; height: 26px; padding: 0; border: 0; transform: translate(-50%, -50%); background: transparent; cursor: pointer; }
-.globe-pin::before { content: ''; display: block; width: 7px; height: 7px; margin: auto; border-radius: 50%; background: #f2bdcf; box-shadow: 0 0 0 4px #eb9bb92b, 0 0 13px #d986aa; border: 1px solid #fff1f6; }
-.globe-pin.pin-launch::before { background: #f5cf92; border-radius: 2px; transform: rotate(45deg); box-shadow: 0 0 0 4px #f5cf9222, 0 0 13px #f5cf92; }
+.globe-pin::before { content: ''; display: block; width: 7px; height: 7px; margin: auto; border-radius: 50%; background: #e0dcd3; box-shadow: 0 0 0 4px #e0dcd32b, 0 0 13px #a59d8c; border: 1px solid #fff8ea; }
+.globe-pin.pin-launch::before { background: #ffc16b; border-radius: 2px; transform: rotate(45deg); box-shadow: 0 0 0 4px #ffc16b22, 0 0 13px #ffc16b; }
 .globe-pin[hidden] { display: none; }
 .globe-pin:hover::before, .globe-pin:focus-visible::before { width: 11px; height: 11px; }
 .globe-toolbar { margin: -45px auto 0; position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; }
-.globe-toolbar button { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #c6bdc22e; border-radius: 30px; background: #1c161c; color: #ded5da; cursor: pointer; font: inherit; font-size: 11px; }
+.globe-toolbar button { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #c0c0c02e; border-radius: 30px; background: #181818; color: #d8d8d8; cursor: pointer; font: inherit; font-size: 11px; }
 .globe-toolbar button:disabled { opacity: .5; cursor: default; }
-.globe-legend { display: flex; justify-content: center; gap: 22px; margin: 16px 0 11px; font-size: 10px; color: #c1b8bd; }
+.globe-legend { display: flex; justify-content: center; gap: 22px; margin: 16px 0 11px; font-size: 10px; color: #bbbbbb; }
 .globe-legend span { display: flex; align-items: center; gap: 7px; }
-.globe-legend i { display: inline-block; width: 6px; height: 6px; background: #f2bdcf; border-radius: 50%; }
-.globe-legend .legend-launch { background: #f5cf92; border-radius: 1px; transform: rotate(45deg); }
-.globe-credit { font-size: 8px !important; text-align: center; color: #90878c; margin: 10px 0; }
-.globe-detail { position: absolute; top: 60px; left: 35px; right: 35px; z-index: 4; background: #1e181ef5; border: 1px solid #c3babf5c; border-radius: 12px; padding: 22px; box-shadow: 0 12px 60px #0008; max-height: 280px; overflow-y: auto; }
-.globe-close { float: right; background: transparent; border: 0; color: #d7ced3; cursor: pointer; padding: 3px; }
+.globe-legend i { display: inline-block; width: 6px; height: 6px; background: #e0dcd3; border-radius: 50%; }
+.globe-legend .legend-launch { background: #ffc16b; border-radius: 1px; transform: rotate(45deg); }
+.globe-credit { font-size: 8px !important; text-align: center; color: #8a8a8a; margin: 10px 0; }
+.globe-detail { position: absolute; top: 60px; left: 35px; right: 35px; z-index: 4; background: #1a1a1af5; border: 1px solid #bdbdbd5c; border-radius: 12px; padding: 22px; box-shadow: 0 12px 60px #0008; max-height: 280px; overflow-y: auto; }
+.globe-close { float: right; background: transparent; border: 0; color: #d1d1d1; cursor: pointer; padding: 3px; }
 .globe-detail h2 { margin: 12px 20px 6px 0; font-size: 18px; }
-.globe-detail p { font-size: 11px; color: #bbb2b7; margin: 6px 0 12px; }
+.globe-detail p { font-size: 11px; color: #b5b5b5; margin: 6px 0 12px; }
 .globe-detail a { display: block; padding: 9px 0; color: var(--accent); font-size: 12px; border-top: 1px solid #ffffff12; }
-.globe-locations { text-align: center; font-size: 10px; color: #c9c0c5; position: relative; z-index: 3; margin: 8px 45px; }
+.globe-locations { text-align: center; font-size: 10px; color: #c3c3c3; position: relative; z-index: 3; margin: 8px 45px; }
 .globe-locations summary { cursor: pointer; padding: 5px; }
-.globe-locations > div { position: absolute; left: 0; right: 0; max-height: 220px; overflow-y: auto; background: #1e181e; border: 1px solid #c3babf44; border-radius: 10px; padding: 12px; }
-.globe-locations button { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; width: 100%; border: 0; border-bottom: 1px solid #ffffff12; background: transparent; color: #e8dfe4; padding: 10px; cursor: pointer; font: inherit; }
-.globe-locations button span { color: #aaa1a6; font-size: 9px; }
+.globe-locations > div { position: absolute; left: 0; right: 0; max-height: 220px; overflow-y: auto; background: #1a1a1a; border: 1px solid #bdbdbd44; border-radius: 10px; padding: 12px; }
+.globe-locations button { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; width: 100%; border: 0; border-bottom: 1px solid #ffffff12; background: transparent; color: #e2e2e2; padding: 10px; cursor: pointer; font: inherit; }
+.globe-locations button span { color: #a4a4a4; font-size: 9px; }
 
 
 [aria-invalid="true"] {
@@ -2235,7 +2218,7 @@ textarea:focus-visible, summary:focus-visible, .earth-motion:focus-visible, .fee
   min-height: 0;
   gap: 32px;
   padding-block: clamp(24px, 5vw, 67px) 32px;
-  background: radial-gradient(ellipse at 73% 42%, #2d272d55, transparent 60%);
+  background: radial-gradient(ellipse at 73% 42%, #29292955, transparent 60%);
 }
 
 .hero-copy {
@@ -2292,8 +2275,8 @@ textarea:focus-visible, summary:focus-visible, .earth-motion:focus-visible, .fee
 
 .globe-halo {
   inset: 5.36%;
-  border-color: #deb0c070;
-  box-shadow: 0 0 24px #a06d8d40, 0 0 64px #9a5e742b;
+  border-color: #d2c4a970;
+  box-shadow: 0 0 24px #a9896340, 0 0 64px #8864452b;
 }
 
 .globe-toolbar {

@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/components/auth-provider";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./observatory.css";
@@ -16,6 +17,7 @@ const displayFont = localFont({
 });
 
 export const metadata = {
+  icons: { icon: { url: "/opensky-mark.svg", type: "image/svg+xml" } },
   title: {
     default: "OpenSky — Launch Tracker & Telescope Explorer",
     template: "%s | OpenSky",
@@ -34,8 +36,9 @@ export default function RootLayout({ children }) {
           <SiteHeader />
           <main id="main">{children}</main>
           <footer className="shell footer">
-            <Link className="footer-brand" href="/">
-              opensky.
+            <Link className="footer-brand" href="/" aria-label="OpenSky home">
+              <BrandMark />
+              <span>OpenSky</span>
             </Link>
             <nav aria-label="Footer navigation">
               <Link href="/launches">Launches</Link>

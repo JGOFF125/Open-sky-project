@@ -2,8 +2,8 @@
 html { background: var(--bg); }
 
 body {
-  --sky-light: #65354b52;
-  --sky-edge: #40274749;
+  --sky-light: #4c423052;
+  --sky-edge: #2d292349;
   --sky-position: 78% 184px;
   position: relative;
   isolation: isolate;
@@ -17,18 +17,18 @@ body {
 }
 
 body:has(.launches-page, .mission-page) {
-  --sky-light: #713e2857;
-  --sky-edge: #43272d52;
+  --sky-light: #784b2857;
+  --sky-edge: #382b2352;
 }
 
 body:has(.deep-space-page) {
-  --sky-light: #673e625f;
-  --sky-edge: #53293650;
+  --sky-light: #3b3b375f;
+  --sky-edge: #4c3a2550;
 }
 
 body:has(.personal-page, .auth-layout) {
-  --sky-light: #68415144;
-  --sky-edge: #35273856;
+  --sky-light: #40372c44;
+  --sky-edge: #2c282256;
   --sky-position: 53% 150px;
 }
 
@@ -39,12 +39,12 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 9px 23px, #fce2d13b 0 0.65px, transparent 1.15px),
-    radial-gradient(circle at 36px 82px, #f1c2e150 0 0.7px, transparent 1.3px),
-    radial-gradient(circle at 97px 58px, #fff0e047 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 17px 151px, #f2c2cf36 0 0.6px, transparent 1.15px),
-    radial-gradient(circle at 177px 44px, #ffdfba58 0 1px, transparent 1.8px),
-    radial-gradient(circle at 136px 197px, #f7ebe040 0 0.7px, transparent 1.3px);
+    radial-gradient(circle at 9px 23px, #fce8d03b 0 0.65px, transparent 1.15px),
+    radial-gradient(circle at 36px 82px, #e1e1df50 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 97px 58px, #fff4df47 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 17px 151px, #efebe236 0 0.6px, transparent 1.15px),
+    radial-gradient(circle at 177px 44px, #ffe0ae58 0 1px, transparent 1.8px),
+    radial-gradient(circle at 136px 197px, #f5f0e940 0 0.7px, transparent 1.3px);
   background-size: 113px 127px, 181px 139px, 233px 197px, 173px 229px, 353px 317px, 275px 239px;
 }
 
@@ -54,12 +54,34 @@ main {
 }
 
 .site-header, .footer {
-  border-color: #eebed72a;
+  border-color: #e4dfd32a;
 }
 
 .site-header .brand, .footer-brand {
   font-family: var(--font-display, var(--font-sans));
-  letter-spacing: -.065em;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  flex: none;
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.footer-brand .brand-mark {
+  width: 34px;
+  height: 34px;
 }
 
 .hero h1, .interior-copy h1, .mission-overview h1,
@@ -79,7 +101,7 @@ main {
 
 .globe-viewport::before {
   inset: 8.5%;
-  border-color: #f0c1ae51;
+  border-color: #edc99851;
 }
 
 @media (min-width: 901px) {
@@ -87,8 +109,8 @@ main {
 }
 
 .globe-halo {
-  border-color: #f0c1ae56;
-  box-shadow: -7px -6px 38px #c48baf42, 9px 7px 56px #98607338;
+  border-color: #edc99856;
+  box-shadow: -7px -6px 38px #b1aba142, 9px 7px 56px #92704c38;
 }
 
 .globe-pin::before { background-color: var(--accent); }
@@ -97,27 +119,27 @@ main {
 .globe-legend .legend-launch { background-color: var(--amber); }
 
 .featured-panel, .launch-highlight {
-  background: linear-gradient(110deg, #2a1e24, var(--panel) 60%);
+  background: linear-gradient(110deg, #24201b, var(--panel) 60%);
 }
 
 .interior-intro {
   background:
-    radial-gradient(ellipse 470px 270px at 94% 0%, #663c4c35, transparent 80%),
-    linear-gradient(112deg, #261b28, #151018 74%);
-  border-top-color: #a776887a;
+    radial-gradient(ellipse 470px 270px at 94% 0%, #57472f35, transparent 80%),
+    linear-gradient(112deg, #222220, #141414 74%);
+  border-top-color: #9280687a;
 }
 
 .interior-intro[data-tone="amber"] {
   background:
-    radial-gradient(ellipse 476px 300px at 0 0, #7a482d42, transparent 77%),
-    linear-gradient(110deg, #282022, #171118 73%);
-  border-top-color: #d4a7798a;
+    radial-gradient(ellipse 476px 300px at 0 0, #8b592e42, transparent 77%),
+    linear-gradient(110deg, #272117, #151412 73%);
+  border-top-color: #d4a8758a;
 }
 
 .personal-page .interior-intro {
   background:
-    radial-gradient(ellipse 570px 440px at 100% 8%, #74455c48, transparent 79%),
-    linear-gradient(115deg, #211823, #17111b);
+    radial-gradient(ellipse 570px 440px at 100% 8%, #5a493048, transparent 79%),
+    linear-gradient(115deg, #21201d, #151515);
 }
 
 .interior-art, .auth-art { overflow: hidden; }
@@ -126,13 +148,13 @@ main {
 
 .field-card--journal {
   background:
-    radial-gradient(ellipse at 100% 0%, #64415544, transparent 76%),
+    radial-gradient(ellipse at 100% 0%, #66502e44, transparent 76%),
     var(--panel);
 }
 
 .archive-options button[aria-pressed="true"],
 .saved-filters button[aria-pressed="true"] {
-  background-color: #ead0d712;
+  background-color: #e3dccf12;
 }
 
 .interior-tabs > a[aria-current="page"] {
@@ -143,7 +165,7 @@ main {
   background-color: var(--raised);
 }
 
-.observing-map, .observing-map.leaflet-container { background: #29232c; }
+.observing-map, .observing-map.leaflet-container { background: #272522; }
 
 .observing-map .leaflet-bar,
 .observing-map .leaflet-control-attribution {
@@ -166,7 +188,7 @@ main {
 .observing-pin.launch { background-color: var(--amber); border-radius: 4px; }
 
 .state-panel, .workspace-gate {
-  background: linear-gradient(135deg, #261b25, var(--panel) 70%);
+  background: linear-gradient(135deg, #22211f, var(--panel) 70%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -201,6 +223,8 @@ main {
 }
 
 @media (max-width: 700px) {
+  .site-header .brand { gap: 7px; font-size: 17px; }
+  .site-header .brand-mark { width: 40px; height: 40px; }
   body { --sky-position: 58% 180px; }
   body:has(.personal-page, .auth-layout) { --sky-position: 68% 150px; }
   .hero h1 { letter-spacing: -.065em; }
