@@ -47,9 +47,14 @@ export default function RootLayout({ children }) {
               <Link href="/journal">Journal</Link>
               <Link href="/saved">Saved items</Link>
             </nav>
-            <a className="footer-credit" href="https://thespacedevs.com/llapi" target="_blank" rel="noreferrer">
-              Launch data by The Space Devs ↗
-            </a>
+            <div className="footer-credit">
+              <a href="https://thespacedevs.com/llapi" target="_blank" rel="noreferrer">
+                Launch data by The Space Devs ↗
+              </a>
+              <a className="footer-contact" href="https://github.com/JGOFF125" target="_blank" rel="noreferrer">
+                Contact us ↗
+              </a>
+            </div>
           </footer>
         </AuthProvider>
       </body>

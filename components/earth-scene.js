@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
-import { resourceHref } from "@/lib/resources";
+import { groupGroundLocations } from "@/lib/ground-locations";
 import compactTexture from "@/public/images/earth-blue-marble-1536.jpg";
 import detailedTexture from "@/public/images/earth-blue-marble-4096.jpg";
 import { createEarthRenderer, earthPoint, earthScale, projectPoint, toRadians } from "./earth-renderer";
@@ -12,30 +12,8 @@ const FULL_TURN = 2 * Math.PI;
 const fallbackTexture = "/images/earth-blue-marble.jpg";
 const toTurn = (angle) => ((angle % FULL_TURN) + FULL_TURN) % FULL_TURN;
 
-function groupLocations(telescopes, launches) {
-  const groups = new Map();
-  for (const [type, records] of [["telescope", telescopes], ["launch", launches]]) {
-    for (const record of records) {
-      const { latitude, longitude } = record;
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
-          Math.abs(latitude) > 90 || Math.abs(longitude) > 180) continue;
-      const key = `${type}:${latitude.toFixed(3)},${longitude.toFixed(3)}`;
-      if (!groups.has(key)) groups.set(key, {
-        key, type, latitude, longitude,
-        name: type === "launch" ? /^(unknown pad|to be announced)$/i.test(record.pad) ? record.location : record.pad || record.location : record.locationName,
-        resources: [],
-      });
-      groups.get(key).resources.push({
-        name: record.name,
-        href: resourceHref({ resourceType: type, resourceId: record.id }),
-      });
-    }
-  }
-  return [...groups.values()];
-}
-
-export function EarthScene({ telescopes, launches, demo }) {
-  const locations = useMemo(() => groupLocations(telescopes, launches), [telescopes, launches]);
+export function EarthScene({ telescopes, launches }) {
+  const locations = useMemo(() => groupGroundLocations(telescopes, launches), [telescopes, launches]);
   const mount = useRef(null);
   const markers = useRef(new Map());
   const angle = useRef(toTurn(-16 * toRadians));
@@ -244,13 +222,13 @@ export function EarthScene({ telescopes, launches, demo }) {
         </button>
         <button type="button" onClick={() => turn(1)} aria-label="Rotate Earth east" disabled={status !== "ready"}><ChevronRight size={16} /></button>
       </div>
-      <div className="globe-legend"><span><i className="legend-telescope" /> Telescopes</span><span><i className="legend-launch" /> {demo ? "Sample launch sites" : "Upcoming launch sites"}</span></div>
+      <div className="globe-legend"><span><i className="legend-telescope" /> Telescopes</span><span><i className="legend-launch" /> Launch sites</span></div>
       {selected && <aside className="globe-detail" aria-label="Selected location">
         <button className="globe-close" type="button" aria-label="Close location details" ref={closeButton} onClick={close}><X size={16} /></button>
         <span className="eyebrow">{selected.type === "launch" ? "Launch site" : "Observing location"}</span>
         <h2>{selected.name}</h2>
         <p>{selected.latitude.toFixed(2)}°, {selected.longitude.toFixed(2)}° · Approximate ground location</p>
-        {selected.resources.map((resource) => <Link key={resource.href} href={resource.href}>{resource.name} ↗</Link>)}
+        {selected.resources.map((resource) => <Link key={resource.href} href={resource.href}>{resource.name}{resource.context && ` · ${resource.context}`} ↗</Link>)}
       </aside>}
       <details className="globe-locations"><summary>Browse all {locations.length} ground locations</summary>
         <div>{locations.map((location) => <button key={location.key} type="button" onClick={(event) => select(location, event.currentTarget)}>{location.name} <span>{location.type === "launch" ? "Launch" : "Telescope"}</span></button>)}</div>

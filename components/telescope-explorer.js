@@ -5,7 +5,7 @@ import { ArrowUpRight, MapPin, Telescope } from "lucide-react";
 import { SaveButton } from "@/components/save-button";
 import { ObservingMap } from "@/components/observing-map";
 import { TelescopeView } from "@/components/telescope-view";
-import { resourceHref } from "@/lib/resources";
+import { groupGroundLocations } from "@/lib/ground-locations";
 
 const accessLabels = {
   broadcast: "Scheduled telescope broadcasts",
@@ -15,36 +15,11 @@ const accessLabels = {
   "course-access": "Course access",
   webcam: "Observatory cameras",
   "observation-info": "Observing schedules",
+  "site-info": "Observatory information",
 };
 
 function locationRegion(source) {
   return source.locationName.split(",").at(-1).trim();
-}
-
-function mapLocations(telescopes, launches) {
-  const groups = new Map();
-  for (const [type, resources] of [
-    ["telescope", telescopes],
-    ["launch", launches],
-  ]) {
-    for (const resource of resources) {
-      const { id, name, latitude, longitude } = resource;
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
-      const key = `${latitude.toFixed(4)},${longitude.toFixed(4)}`;
-      if (!groups.has(key))
-        groups.set(key, { key, latitude, longitude, resources: [] });
-      groups.get(key).resources.push({
-        type,
-        name,
-        location:
-          type === "launch"
-            ? (resource.pad ?? resource.location)
-            : resource.locationName,
-        href: resourceHref({ resourceType: type, resourceId: id }),
-      });
-    }
-  }
-  return [...groups.values()];
 }
 
 export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
@@ -77,7 +52,7 @@ export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
     [access, region, telescopes],
   );
   const locations = useMemo(
-    () => mapLocations(visible, showLaunches ? launches : []),
+    () => groupGroundLocations(visible, showLaunches ? launches : [], showLaunches),
     [launches, showLaunches, visible],
   );
   return (
@@ -117,7 +92,7 @@ export function TelescopeExplorer({ telescopes, launches, launchLabel }) {
             checked={showLaunches}
             onChange={(event) => setShowLaunches(event.target.checked)}
           />
-          {launchLabel}
+          Show launch locations
         </label>
       </div>
       <ObservingMap locations={locations} launchLabel={launchLabel} />

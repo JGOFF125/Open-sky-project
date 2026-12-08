@@ -12,6 +12,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 vi.mock("server-only", () => ({}));
 import { adminDb } from "../../lib/firebase/admin";
+import sources from "../../data/telescopes.json";
 import { GET, POST } from "../../app/api/journal/route";
 import * as journalItem from "../../app/api/journal/[id]/route";
 import * as saved from "../../app/api/saved/route";
@@ -217,15 +218,15 @@ describe.skipIf(!local)("Firebase local emulator integration", () => {
       }
     }
   });
-  it("reads all seven seeded records from Firestore and falls back if a record is incomplete", async () => {
+  it("keeps valid Firestore records and fills missing or invalid records from the bundled catalog", async () => {
     expect((await (await getTelescopes()).json()).source).toBe("bundled");
     const { stdout } = await promisify(execFile)(process.execPath, [
       "scripts/seed-telescopes.mjs",
     ]);
-    expect(stdout).toContain("Seeded 7 telescope source records");
+    expect(stdout).toContain(`Seeded ${sources.length} telescope source records`);
     const catalog = await (await getTelescopes()).json();
     expect(catalog.source).toBe("firestore");
-    expect(catalog.telescopes).toHaveLength(7);
+    expect(catalog.telescopes).toHaveLength(sources.length);
     expect(
       catalog.telescopes.find(({ id }) => id === "space-telescope-live")
         .latitude,
@@ -234,7 +235,23 @@ describe.skipIf(!local)("Firebase local emulator integration", () => {
       .collection("telescopes")
       .doc("microobservatory")
       .update({ providerUrl: "data:invalid" });
-    expect((await (await getTelescopes()).json()).source).toBe("bundled");
+    await adminDb()
+      .collection("telescopes")
+      .doc("fast-radio-observatory")
+      .delete();
+    await adminDb()
+      .collection("telescopes")
+      .doc("sao-bta-observatory")
+      .update({ description: "Valid Firestore catalog record" });
+    const mixed = await (await getTelescopes()).json();
+    expect(mixed.source).toBe("mixed");
+    expect(mixed.telescopes).toHaveLength(sources.length);
+    expect(mixed.telescopes.find(({ id }) => id === "microobservatory"))
+      .toEqual(sources.find(({ id }) => id === "microobservatory"));
+    expect(mixed.telescopes.find(({ id }) => id === "fast-radio-observatory"))
+      .toEqual(sources.find(({ id }) => id === "fast-radio-observatory"));
+    expect(mixed.telescopes.find(({ id }) => id === "sao-bta-observatory").description)
+      .toBe("Valid Firestore catalog record");
     await promisify(execFile)(process.execPath, [
       "scripts/seed-telescopes.mjs",
     ]);

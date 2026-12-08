@@ -166,7 +166,17 @@
   font-size: 13px;
 }
 
-.footer-credit { color: var(--muted); font-size: 12px; }
+.footer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-contact { color: var(--ink); }
+.footer-contact:hover { color: var(--amber); }
 
 /* Launch schedule and mission detail */
 .launch-highlight {
@@ -383,6 +393,35 @@
 
 .observing-map .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(1.35) contrast(.85) sepia(.20); }
 .map-location-list a { overflow-wrap: anywhere; }
+
+.map-context {
+  margin-block: 6px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.atlas-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 10px;
+}
+
+.atlas-controls .deep-space-select {
+  flex: 0 1 230px;
+  align-items: stretch;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.atlas-controls select { min-height: 42px; }
+.deep-space-section .atlas-target-note {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
 
 .telescope-page .telescope-grid, .saved-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));

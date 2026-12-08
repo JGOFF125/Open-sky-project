@@ -37,7 +37,7 @@ export default async function Home() {
             </Link>
           </div>
         </div>
-        <EarthScene telescopes={telescopes} launches={feed.launches} demo={demo} />
+        <EarthScene telescopes={telescopes} launches={feed.launches} />
       </section>
 
       <section className="shell featured-section" aria-label="Upcoming launch schedule">

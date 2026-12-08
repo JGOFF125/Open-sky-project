@@ -35,7 +35,7 @@ export default async function Explore() {
         telescopes={telescopes}
         launches={feed.launches}
         launchLabel={
-          feed.mode === "demo" ? "Preview launch sites" : "Launch sites"
+          feed.mode === "demo" ? "Preview mission locations" : "Upcoming mission locations"
         }
       />
     </section>

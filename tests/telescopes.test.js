@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import sources from "../data/telescopes.json";
+import { groupGroundLocations } from "../lib/ground-locations";
+import { skyAtlasUrl, skySurveys, skyTargets } from "../lib/telescopes/deep-space";
 import {
   parseNetworkImage,
   parseSolarImage,
 } from "../lib/telescopes/solar-image";
 describe("Telescope source records", () => {
-  it("contains seven unique free resources with verification and access requirements", () => {
-    expect(sources).toHaveLength(7);
-    expect(new Set(sources.map(({ id }) => id)).size).toBe(7);
+  it("contains unique free resources with verification and access requirements", () => {
+    expect(new Set(sources.map(({ id }) => id)).size).toBe(sources.length);
+    expect(sources.map(({ locationName }) => locationName.split(", ").at(-1)))
+      .toEqual(expect.arrayContaining(["Australia", "China", "Russia", "France", "Germany"]));
     for (const source of sources) {
       expect(source.cost).toBe("free");
       expect(new URL(source.providerUrl).protocol).toBe("https:");
@@ -20,6 +23,7 @@ describe("Telescope source records", () => {
         "course-access",
         "webcam",
         "observation-info",
+        "site-info",
       ]).toContain(source.accessType);
       expect(source.requirements.length).toBeGreaterThan(0);
       expect(source.limitations.length).toBeGreaterThan(0);
@@ -35,6 +39,30 @@ describe("Telescope source records", () => {
       expect(Math.abs(source.longitude)).toBeLessThanOrEqual(180);
       expect(source.locationNotes.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("Ground map", () => {
+  it("includes permanent spaceports without a launch feed and excludes them when the layer is off", () => {
+    const groups = groupGroundLocations(sources, []);
+    const sites = groups.flatMap(({ resources }) => resources)
+      .filter(({ type }) => type === "launch-site");
+    expect(sites.map(({ location }) => location.split(", ").at(-1)))
+      .toEqual(expect.arrayContaining(["Norway", "Sweden", "Australia", "French Guiana"]));
+    expect(sites.every(({ href }) => new URL(href).protocol === "https:")).toBe(true);
+    expect(groupGroundLocations(sources, [], false).every(({ type }) => type === "telescope")).toBe(true);
+  });
+});
+
+describe("Sky atlas", () => {
+  it("opens the selected target in the chosen survey", () => {
+    const target = skyTargets.findIndex(({ name }) => name === "Omega Centauri");
+    const link = new URL(skyAtlasUrl(target, 1));
+    expect(link.hostname).toBe("aladin.cds.unistra.fr");
+    expect(link.searchParams.get("hips")).toBe(skySurveys[1].id);
+    expect(link.searchParams.get("dec")).toBe("-47.48");
+    expect(link.searchParams.get("fov")).toBe("1.2");
+    expect(new URL(skyAtlasUrl(0)).searchParams.get("hips")).toBe(skySurveys[0].id);
   });
 });
 

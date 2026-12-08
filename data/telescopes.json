@@ -181,5 +181,135 @@
     "verifiedAt": "2026-11-24",
     "verificationUrl": "https://science.nasa.gov/missions/webb/what-are-hubble-and-webb-observing-right-now-nasa-tool-has-the-answer/",
     "verificationNotes": "NASA describes the public observing explorer and its Hubble and Webb schedule information. No subscription or integration API is needed for our provider link."
+  },
+  {
+    "id": "siding-spring-observatory",
+    "name": "Siding Spring Observatory",
+    "provider": "Australian National University",
+    "description": "Explore Australia's dark-sky research site and the optical and infrared telescopes it hosts in the Warrumbungle Mountains.",
+    "providerUrl": "https://science.anu.edu.au/research/facilities/siding-spring-observatory",
+    "accessType": "site-info",
+    "locationName": "Coonabarabran, New South Wales, Australia",
+    "latitude": -31.275,
+    "longitude": 149.068,
+    "verificationNotes": "ANU provides a public facility overview and publishes the observatory's location.",
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "limitations": [
+      "Free access applies to the linked online information.",
+      "The provider page does not offer remote telescope control or a live observation feed."
+    ],
+    "locationPrecision": "site-approximate",
+    "locationNotes": "Approximate observatory site marker.",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08",
+    "verificationUrl": "https://science.anu.edu.au/research/facilities/siding-spring-observatory"
+  },
+  {
+    "id": "fast-radio-observatory",
+    "name": "FAST Radio Telescope",
+    "provider": "National Astronomical Observatories, Chinese Academy of Sciences",
+    "description": "Learn about the Five-hundred-meter Aperture Spherical Radio Telescope and its radio astronomy research in Guizhou.",
+    "providerUrl": "https://www.nao.cas.cn/fast/",
+    "accessType": "site-info",
+    "locationName": "Pingtang, Guizhou, China",
+    "latitude": 25.653,
+    "longitude": 106.857,
+    "verificationUrl": "https://fast.bao.ac.cn/static/uploadfiles/FastPaper/The%20ITRF%20coordinates%20of%20the%20spherical%20center%20of%20FAST.pdf",
+    "verificationNotes": "The observatory hosts the published position of FAST. Its National Astronomical Observatories facility page is in Chinese.",
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "limitations": [
+      "Free access applies to the linked online information.",
+      "The provider page does not offer remote telescope control or a live observation feed."
+    ],
+    "locationPrecision": "site-approximate",
+    "locationNotes": "Approximate observatory site marker.",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "sao-bta-observatory",
+    "name": "BTA Observatory",
+    "provider": "Special Astrophysical Observatory, Russian Academy of Sciences",
+    "description": "See observing schedules and learn about the six-metre BTA optical telescope in the northern Caucasus.",
+    "providerUrl": "https://www.sao.ru/Doc-en/Telescopes/",
+    "accessType": "observation-info",
+    "locationName": "Karachay-Cherkessia, Russia",
+    "latitude": 43.653,
+    "longitude": 41.442,
+    "verificationUrl": "https://www.sao.ru/Doc-en/Telescopes/bta/descrip.html",
+    "verificationNotes": "The observatory publishes its observing schedules and the approximate BTA site position.",
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "limitations": [
+      "Free access applies to the linked online information.",
+      "The provider page does not offer remote telescope control or a live observation feed."
+    ],
+    "locationPrecision": "site-approximate",
+    "locationNotes": "Approximate observatory site marker.",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "pic-du-midi-observatory",
+    "name": "Pic du Midi Observatory Cameras",
+    "provider": "Pic du Midi",
+    "description": "See the sky and the Pyrenees from panoramic webcams at the Pic du Midi summit.",
+    "providerUrl": "https://picdumidi.com/en/live",
+    "accessType": "webcam",
+    "locationName": "Pic du Midi de Bigorre, Hautes-Pyrénées, France",
+    "latitude": 42.936,
+    "longitude": 0.142,
+    "verificationUrl": "https://picdumidi.com/en/your-day",
+    "verificationNotes": "The provider publishes summit coordinates and links to public panoramic webcams.",
+    "limitations": [
+      "These scenic summit webcams do not show astronomical telescope observations.",
+      "Cloud, weather and maintenance can affect the view."
+    ],
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "locationPrecision": "site-approximate",
+    "locationNotes": "Approximate observatory site marker.",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "effelsberg-radio-observatory",
+    "name": "Effelsberg Radio Observatory",
+    "provider": "Max Planck Institute for Radio Astronomy",
+    "description": "Learn how the 100-metre Effelsberg dish observes the radio sky and find the observatory's public visitor resources.",
+    "providerUrl": "https://www.mpifr-bonn.mpg.de/effelsberg/visitors",
+    "accessType": "site-info",
+    "locationName": "Bad Münstereifel, North Rhine-Westphalia, Germany",
+    "latitude": 50.525,
+    "longitude": 6.884,
+    "verificationUrl": "https://eff100mwiki.mpifr-bonn.mpg.de/doku.php?id=information_for_astronomers:user_guide:antenna",
+    "verificationNotes": "The institute publishes visitor information and the telescope's site coordinates.",
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "limitations": [
+      "Free access applies to the linked online information.",
+      "The provider page does not offer remote telescope control or a live observation feed."
+    ],
+    "locationPrecision": "site-approximate",
+    "locationNotes": "Approximate observatory site marker.",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08"
   }
 ]
