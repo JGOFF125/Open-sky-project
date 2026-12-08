@@ -1,5 +1,10 @@
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const telescopeCatalog = JSON.parse(
+  readFileSync(new URL("../data/telescopes.json", import.meta.url), "utf8"),
+);
 
 async function check(mode, port) {
   const child = spawn(
@@ -85,9 +90,14 @@ async function check(mode, port) {
     assert.ok(explorer.includes("Cerro Tololo Solar Telescope"));
     assert.ok(explorer.includes("UNAM Morelia Lunar Eclipse"));
     assert.ok(explorer.includes("/explore/deep-space"));
+    assert.ok(explorer.includes("FAST Radio Telescope"));
+    assert.ok(explorer.includes("Andøya Spaceport"));
+    assert.ok(explorer.includes('href="https://github.com/JGOFF125"'));
     const deepSpace = await (await fetch(root + "/explore/deep-space")).text();
     assert.ok(deepSpace.includes("Hubble eXtreme Deep Field"));
     assert.ok(deepSpace.includes("Galaxy night in Chile"));
+    assert.ok(deepSpace.includes("Omega Centauri"));
+    assert.ok(deepSpace.includes("2MASS"));
     assert.ok(deepSpace.includes('id="space-missions"'));
     for (const source of [
       "https://spacetelescopelive.org/",
@@ -102,7 +112,7 @@ async function check(mode, port) {
     }
     const telescopes = await fetch(`${root}/api/telescopes`);
     assert.equal(telescopes.status, 200);
-    assert.equal((await telescopes.json()).telescopes.length, 7);
+    assert.equal((await telescopes.json()).telescopes.length, telescopeCatalog.length);
     for (const path of ["/api/saved", "/api/saved/test", "/api/journal/test"]) {
       const response = await fetch(root + path);
       assert.equal(response.status, 401);
