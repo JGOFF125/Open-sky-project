@@ -381,7 +381,7 @@
 
 .map-heading h2, .map-heading .map-legend { margin: 0; }
 
-.observing-map .leaflet-tile-pane { filter: grayscale(1) invert(.92) brightness(.82) contrast(.96) sepia(.12); }
+.observing-map .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(1.35) contrast(.85) sepia(.20); }
 .map-location-list a { overflow-wrap: anywhere; }
 
 .telescope-page .telescope-grid, .saved-grid {

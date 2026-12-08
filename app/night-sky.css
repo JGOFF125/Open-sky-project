@@ -78,8 +78,12 @@ main {
 .hero-copy > .eyebrow { color: var(--accent); }
 
 .globe-viewport::before {
-  inset: 4%;
+  inset: 8.5%;
   border-color: #f0c1ae51;
+}
+
+@media (min-width: 901px) {
+  .globe-viewport::before { transform: rotate(-16deg) scale(1.07, .95); }
 }
 
 .globe-halo {
@@ -171,7 +175,7 @@ main {
   }
 
   @keyframes night-arrival {
-    from { opacity: .45; transform: translateY(7px); }
+    from { opacity: .88; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
