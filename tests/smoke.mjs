@@ -75,7 +75,7 @@ async function check(mode, port) {
       "/launches",
       "/launches/demo-orbital",
       "/explore",
-      "/explore/deep-space",
+      "/observatory",
       "/journal",
       "/saved",
       "/login",
@@ -89,16 +89,24 @@ async function check(mode, port) {
     assert.ok(explorer.includes("Observing and launch map"));
     assert.ok(explorer.includes("Cerro Tololo Solar Telescope"));
     assert.ok(explorer.includes("UNAM Morelia Lunar Eclipse"));
-    assert.ok(explorer.includes("/explore/deep-space"));
+    assert.ok(explorer.includes('href="/observatory"'));
+    assert.ok(explorer.includes('id="hanle-observatory"'));
+    assert.ok(explorer.includes('id="ratan-600-observatory"'));
     assert.ok(explorer.includes("FAST Radio Telescope"));
     assert.ok(explorer.includes("Andøya Spaceport"));
     assert.ok(explorer.includes('href="https://github.com/JGOFF125"'));
-    const deepSpace = await (await fetch(root + "/explore/deep-space")).text();
-    assert.ok(deepSpace.includes("Hubble eXtreme Deep Field"));
-    assert.ok(deepSpace.includes("Galaxy night in Chile"));
-    assert.ok(deepSpace.includes("Omega Centauri"));
-    assert.ok(deepSpace.includes("2MASS"));
-    assert.ok(deepSpace.includes('id="space-missions"'));
+    const previousObservatory = await fetch(root + "/explore/deep-space", { redirect: "manual" });
+    assert.equal(previousObservatory.status, 308);
+    assert.equal(previousObservatory.headers.get("location"), "/observatory");
+    const observatory = await (await fetch(root + "/observatory")).text();
+    assert.ok(observatory.includes("Hubble eXtreme Deep Field"));
+    assert.ok(observatory.includes("Galaxy night in Chile"));
+    assert.ok(observatory.includes("Omega Centauri"));
+    assert.ok(observatory.includes("2MASS"));
+    assert.ok(observatory.includes('id="space-missions"'));
+    assert.ok(observatory.includes('href="/explore#hanle-observatory"'));
+    assert.ok(observatory.includes('href="/explore#ratan-600-observatory"'));
+    assert.ok(observatory.includes('href="/explore#sao-bta-observatory"'));
     for (const source of [
       "https://spacetelescopelive.org/",
       "https://iki.cosmos.ru/en/research/missions/spektr-rg",
@@ -108,7 +116,7 @@ async function check(mode, port) {
       "https://www.issdc.gov.in/astro.html",
       "https://www.issdc.gov.in/AS1_Data_Download.html",
     ]) {
-      assert.ok(deepSpace.includes('href="' + source + '"'), source);
+      assert.ok(observatory.includes('href="' + source + '"'), source);
     }
     const telescopes = await fetch(`${root}/api/telescopes`);
     assert.equal(telescopes.status, 200);

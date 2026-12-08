@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
             <nav aria-label="Footer navigation">
               <Link href="/launches">Launches</Link>
               <Link href="/explore">Telescopes</Link>
-              <Link href="/explore/deep-space">Deep space</Link>
+              <Link href="/observatory">Observatory</Link>
               <Link href="/journal">Journal</Link>
               <Link href="/saved">Saved items</Link>
             </nav>

@@ -311,5 +311,56 @@
     "locationNotes": "Approximate observatory site marker.",
     "isLiveVideo": false,
     "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "hanle-observatory",
+    "name": "Indian Astronomical Observatory, Hanle",
+    "provider": "Indian Institute of Astrophysics",
+    "description": "Explore the high-altitude observatory in Ladakh and learn about its Himalayan Chandra Telescope, which observes in optical and near-infrared light.",
+    "providerUrl": "https://www.iiap.res.in/centers/iao/facilities/hct/",
+    "limitations": [
+      "This resource describes the observatory and its instruments. It does not provide a live feed or remote telescope control.",
+      "The observatory’s public visit information is provided separately by IIA."
+    ],
+    "locationName": "Hanle, Ladakh, India",
+    "latitude": 32.779,
+    "longitude": 78.964,
+    "locationNotes": "Approximate marker for the Himalayan Chandra Telescope at Hanle.",
+    "verificationUrl": "https://www.iiap.res.in/outreach/hdsr/about/indian-astronomical-observatory/",
+    "verificationNotes": "IIA confirms the location and the Himalayan Chandra Telescope’s optical and near-infrared capabilities.",
+    "accessType": "site-info",
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "locationPrecision": "site-approximate",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "ratan-600-observatory",
+    "name": "RATAN-600 Radio Observatory",
+    "provider": "Special Astrophysical Observatory, Russian Academy of Sciences",
+    "description": "Learn how the circular RATAN-600 antenna near Zelenchukskaya studies radio emission from objects in and beyond our galaxy.",
+    "providerUrl": "https://www.sao.ru/Doc-en/Telescopes/ratan/descrip.html",
+    "limitations": [
+      "This resource explains the instrument. It does not provide live telescope video or remote control."
+    ],
+    "locationName": "Zelenchukskaya, Karachay-Cherkessia, Russia",
+    "latitude": 43.826,
+    "longitude": 41.587,
+    "locationNotes": "Approximate marker for the RATAN-600 instrument near Zelenchukskaya.",
+    "verificationUrl": "https://www.sao.ru/Doc-en/About/",
+    "verificationNotes": "SAO RAS identifies RATAN-600 as its radio telescope. The instrument page explains the design and observing capabilities.",
+    "accessType": "site-info",
+    "cost": "free",
+    "registrationRequired": false,
+    "requirements": [
+      "A web browser"
+    ],
+    "locationPrecision": "site-approximate",
+    "isLiveVideo": false,
+    "verifiedAt": "2026-12-08"
   }
 ]

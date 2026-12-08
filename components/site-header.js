@@ -36,6 +36,7 @@ export function SiteHeader() {
           ["/", "Home"],
           ["/launches", "Launches"],
           ["/explore", "Telescopes"],
+          ["/observatory", "Observatory"],
           ["/journal", "Journal"],
         ].map(([href, label]) => (
           <Link

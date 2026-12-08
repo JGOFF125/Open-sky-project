@@ -26,8 +26,8 @@ export default async function Explore() {
         <a className="button secondary" href="#observing-map">
           View observatory map <ArrowDown size={16} aria-hidden="true" />
         </a>
-        <Link className="button primary" href="/explore/deep-space">
-          Explore deep space <ArrowUpRight size={16} aria-hidden="true" />
+        <Link className="button primary" href="/observatory">
+          Open Observatory <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </PageIntro>
       <FeedNotice feed={feed} />

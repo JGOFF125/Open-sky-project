@@ -10,7 +10,7 @@ describe("Telescope source records", () => {
   it("contains unique free resources with verification and access requirements", () => {
     expect(new Set(sources.map(({ id }) => id)).size).toBe(sources.length);
     expect(sources.map(({ locationName }) => locationName.split(", ").at(-1)))
-      .toEqual(expect.arrayContaining(["Australia", "China", "Russia", "France", "Germany"]));
+      .toEqual(expect.arrayContaining(["Australia", "China", "Russia", "France", "Germany", "India"]));
     for (const source of sources) {
       expect(source.cost).toBe("free");
       expect(new URL(source.providerUrl).protocol).toBe("https:");

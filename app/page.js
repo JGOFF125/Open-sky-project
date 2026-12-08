@@ -120,9 +120,9 @@ export default async function Home() {
             />
             <div className="field-card-body">
               <h3 className="field-card-heading">
-                <Link href="/explore/deep-space">Deep space <ArrowUpRight size={20} aria-hidden="true" /></Link>
+                <Link href="/observatory">Observatory <ArrowUpRight size={20} aria-hidden="true" /></Link>
               </h3>
-              <p>Explore the Hubble and Webb image archive.</p>
+              <p>Explore the sky atlas, telescope images, and observing resources.</p>
             </div>
             <figcaption>
               Pillars of Creation · <a href={pillars.source}>{pillars.credit}</a>

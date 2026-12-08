@@ -27,7 +27,7 @@ export function AuthScreen({ mode }) {
             <li><Bookmark size={19} aria-hidden="true" /> Save launches and telescope resources</li>
             <li><NotebookPen size={19} aria-hidden="true" /> Keep a private observing journal</li>
           </ul>
-          <Link className="quiet-link" href="/explore/deep-space">
+          <Link className="quiet-link" href="/observatory#archive">
             Explore the image archive <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
           <a className="auth-art-credit" href={deepSpaceArtwork.source} target="_blank" rel="noreferrer">{deepSpaceArtwork.credit}</a>
