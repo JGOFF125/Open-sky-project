@@ -67,8 +67,8 @@ main {
 .brand-mark {
   flex: none;
   display: block;
-  width: 50px;
-  height: 50px;
+  width: 64px;
+  height: auto;
 }
 
 .footer-brand {
@@ -80,8 +80,7 @@ main {
 }
 
 .footer-brand .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 42px;
 }
 
 .hero h1, .interior-copy h1, .mission-overview h1,
@@ -224,7 +223,7 @@ main {
 
 @media (max-width: 700px) {
   .site-header .brand { gap: 7px; font-size: 17px; }
-  .site-header .brand-mark { width: 40px; height: 40px; }
+  .site-header .brand-mark { width: 49px; }
   body { --sky-position: 58% 180px; }
   body:has(.personal-page, .auth-layout) { --sky-position: 68% 150px; }
   .hero h1 { letter-spacing: -.065em; }
