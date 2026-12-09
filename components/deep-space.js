@@ -112,13 +112,12 @@ export function DeepSkyAtlas() {
   return (
     <section
       id="atlas"
-      className="deep-space-section"
+      className="deep-space-section atlas-section"
       aria-labelledby="atlas-title"
     >
-      <h2 id="atlas-title">Interactive sky atlas</h2>
+      <h1 id="atlas-title">Interactive sky atlas</h1>
       <p>
-        Pan and zoom through archived sky surveys. Choose a target and compare
-        how it appears in visible or near-infrared light.
+        Pan and zoom through archived sky surveys in visible or near-infrared light.
       </p>
       <div className="atlas-controls">
         <label className="deep-space-select">
@@ -148,15 +147,15 @@ export function DeepSkyAtlas() {
           </select>
         </label>
       </div>
-      <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
-      <EmbeddedView
+      <iframe
+        className="sky-atlas-frame"
         title="Aladin Lite sky atlas"
         src={atlasUrl}
-        openLabel="Load sky atlas"
-        closeLabel="Close sky atlas"
-        className="sky-atlas-frame"
-        requiresWebGL
+        loading="eager"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
       />
+      <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
       <a
         className="feature-link"
         href={atlasUrl}
@@ -166,6 +165,10 @@ export function DeepSkyAtlas() {
         Open in Aladin Lite <ArrowUpRight size={14} aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
+      <p className="sky-atlas-note">
+        If the atlas has trouble loading, try the{" "}
+        <a className="feature-link" href="#archive">telescope image archive</a>.
+      </p>
     </section>
   );
 }
@@ -175,22 +178,9 @@ export function EmbeddedView({
   src,
   openLabel,
   closeLabel,
-  className = "deep-space-player",
-  requiresWebGL = false,
 }) {
-  const [view, setView] = useState("closed");
-  const open = view !== "closed";
+  const [open, setOpen] = useState(false);
   const panelId = useId();
-
-  function toggle() {
-    if (open) {
-      setView("closed");
-      return;
-    }
-    const supported =
-      !requiresWebGL || document.createElement("canvas").getContext("webgl2");
-    setView(supported ? "ready" : "unsupported");
-  }
 
   return (
     <>
@@ -199,23 +189,14 @@ export function EmbeddedView({
         className="button primary"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={toggle}
+        onClick={() => setOpen(!open)}
       >
         {open ? closeLabel : openLabel}
       </button>
       <div id={panelId} hidden={!open}>
-        {view === "unsupported" && (
-          <p className="sky-atlas-note" role="status">
-            The atlas needs WebGL2.{" "}
-            <a className="feature-link" href="#archive">
-              View and zoom the telescope images
-            </a>{" "}
-            in the archive.
-          </p>
-        )}
-        {view === "ready" && (
+        {open && (
           <iframe
-            className={className}
+            className="deep-space-player"
             title={title}
             src={src}
             referrerPolicy="strict-origin-when-cross-origin"

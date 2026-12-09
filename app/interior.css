@@ -400,15 +400,18 @@
   font-size: 13px;
 }
 
+.observatory-page {
+  padding-top: clamp(18px, 2.6vw, 34px);
+}
+
 .atlas-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 16px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 230px));
+  gap: 8px 12px;
+  margin: 12px 0 10px;
 }
 
 .atlas-controls .deep-space-select {
-  flex: 0 1 230px;
   align-items: stretch;
   flex-direction: column;
   min-width: 0;
@@ -419,9 +422,11 @@
 
 .atlas-controls select { min-height: 42px; }
 .deep-space-section .atlas-target-note {
-  margin-bottom: 14px;
+  margin: 12px 0 8px;
   color: var(--muted);
 }
+
+.atlas-section .sky-atlas-note { font-size: 13px; }
 
 .telescope-page .telescope-grid, .saved-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -456,6 +461,24 @@
 }
 
 .deep-space-page .deep-space-section > h2 { margin-bottom: 16px; }
+
+.observatory-page .atlas-section {
+  margin-top: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.atlas-section h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display, var(--font-sans));
+  font-size: clamp(29px, 4vw, 48px);
+  font-weight: 530;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
 
 .deep-space-page .space-mission-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));

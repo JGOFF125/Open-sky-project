@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import { PageIntro } from "@/components/page-intro";
-import { deepSpaceArtwork } from "@/lib/interior-artwork";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import {
   DeepSkyAtlas,
   DeepSpaceArchive,
@@ -65,26 +63,17 @@ function ProviderLink({ href, children }) {
 
 export default function ObservatoryPage() {
   return (
-    <section className="shell page-section interior-page deep-space-page">
-      <PageIntro
-        title={<>OpenSky <em>Observatory</em></>}
-        description="Pan across the sky, explore telescope images, watch observations, and discover what observatories around the world are studying."
-        artwork={deepSpaceArtwork}
-      >
-        <a className="button primary" href="#atlas">
-          Open sky atlas <ArrowDown size={16} aria-hidden="true" />
-        </a>
-        <Link className="button secondary" href="/explore#observing-map">
-          View world map <MapPin size={16} aria-hidden="true" />
-        </Link>
-      </PageIntro>
+    <section className="shell page-section interior-page deep-space-page observatory-page">
+      <DeepSkyAtlas />
 
       <nav className="deep-space-nav interior-tabs" aria-label="Observatory sections">
         <a href="#space-missions">Around the world</a>
-        <a href="#atlas">Sky atlas</a>
         <a href="#archive">Image archive</a>
         <a href="#watch">Telescope broadcasts</a>
         <a href="#request">Request an image</a>
+        <Link href="/explore#observing-map">
+          <MapPin size={16} aria-hidden="true" /> World observatory map
+        </Link>
       </nav>
 
       <section
@@ -113,7 +102,6 @@ export default function ObservatoryPage() {
         </div>
       </section>
 
-      <DeepSkyAtlas />
       <DeepSpaceArchive />
 
       <section
