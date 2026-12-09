@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import sources from "../data/telescopes.json";
 import { groupGroundLocations } from "../lib/ground-locations";
-import { skyAtlasUrl, skySurveys, skyTargets } from "../lib/telescopes/deep-space";
+import {
+  allSkySurvey,
+  highDetailSurvey,
+  skyAtlasUrl,
+  skySurveyCoversTarget,
+  skySurveys,
+  skyTargets,
+} from "../lib/telescopes/deep-space";
 import {
   parseNetworkImage,
   parseSolarImage,
@@ -55,6 +62,15 @@ describe("Ground map", () => {
 });
 
 describe("Sky atlas", () => {
+  it("offers Pan-STARRS for the opening target and keeps southern targets available in DSS2", () => {
+    const south = skyTargets.findIndex(({ name }) => name === "Carina Nebula");
+    expect(skySurveyCoversTarget(highDetailSurvey, 0)).toBe(true);
+    expect(skySurveyCoversTarget(highDetailSurvey, south)).toBe(false);
+    expect(skySurveyCoversTarget(allSkySurvey, south)).toBe(true);
+    expect(new URL(skyAtlasUrl(0, highDetailSurvey)).searchParams.get("hips"))
+      .toBe("P/PanSTARRS/DR1/color-i-r-g");
+  });
+
   it("opens the selected target in the chosen survey", () => {
     const target = skyTargets.findIndex(({ name }) => name === "Omega Centauri");
     const link = new URL(skyAtlasUrl(target, 1));

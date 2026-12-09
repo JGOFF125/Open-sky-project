@@ -5,17 +5,56 @@ let pendingSettings;
 let previousSettings;
 let viewer;
 let catalog;
+let baseSurvey;
+let detailLayer;
+let detailReady = false;
 let receiveSettings;
 const firstSettings = new Promise((resolve) => { receiveSettings = resolve; });
+const detailLayerName = "opensky-detail";
 
 function report(status) {
   window.parent.postMessage({ type: "opensky-aladin-status", status }, parentOrigin);
 }
 
+function removeDetailLayer() {
+  viewer.removeImageLayer(detailLayerName);
+  detailLayer = undefined;
+  detailReady = false;
+}
+
+function applySurvey(settings) {
+  const { survey, overviewSurvey, detailSurvey } = settings;
+  const wantsDetail = survey === detailSurvey;
+  const nextBase = wantsDetail ? overviewSurvey : survey;
+  if (baseSurvey !== nextBase) {
+    viewer.setBaseImageLayer(nextBase);
+    baseSurvey = nextBase;
+  }
+  if (wantsDetail && !detailLayer) {
+    const image = viewer.createImageSurvey(
+      detailSurvey,
+      "Pan-STARRS DR1",
+      detailSurvey,
+      undefined,
+      undefined,
+      {
+        // A switch requested while this layer is loading takes effect once it is added.
+        successCallback: () => queueMicrotask(() => {
+          if (pendingSettings.survey === detailSurvey) detailReady = true;
+          else removeDetailLayer();
+        }),
+        errorCallback: () => { detailLayer = undefined; },
+      },
+    );
+    detailLayer = viewer.setOverlayImageLayer(image, detailLayerName);
+  } else if (!wantsDetail && detailReady) {
+    removeDetailLayer();
+  }
+}
+
 function applySettings(settings) {
   if (settings.survey !== previousSettings.survey) {
-    // Replace the imagery layer without touching the pointing or field of view.
-    viewer.setBaseImageLayer(settings.survey);
+    applySurvey(settings);
   }
   if (settings.target.name !== previousSettings.target.name) {
     viewer.gotoRaDec(Number(settings.target.ra), Number(settings.target.dec));
@@ -64,15 +103,18 @@ async function start() {
     await firstSettings;
     const settings = pendingSettings;
     const { ra, dec, fov } = settings.target;
+    baseSurvey = settings.survey === settings.detailSurvey ? settings.overviewSurvey : settings.survey;
     viewer = Aladin.aladin("#sky", {
       target: `${ra} ${Number(dec) < 0 ? dec : "+" + dec}`,
       fov: Number(fov),
-      survey: settings.survey,
+      survey: baseSurvey,
       cooFrame: "ICRSd",
       reticleColor: "#ffc16b",
+      reticleSize: 14,
       showShareControl: false,
       showSimbadPointerControl: false,
     });
+    applySurvey(settings);
     catalog = Aladin.catalog({
       name: "OpenSky targets",
       color: "#ffc16b",
