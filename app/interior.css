@@ -421,6 +421,87 @@
 }
 
 .atlas-controls select { min-height: 42px; }
+
+.atlas-label-toggle {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  width: fit-content;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.atlas-label-toggle input { accent-color: var(--amber); }
+
+.atlas-frame-wrap { position: relative; }
+
+.atlas-section .atlas-loading {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  pointer-events: none;
+}
+
+.atlas-observer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.atlas-observer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atlas-observer p { margin: 8px 0 0; font-size: 13px; }
+.atlas-location-status:empty { margin: 0; }
+.atlas-observer .atlas-location-status { color: var(--accent); }
+
+.atlas-earth-location {
+  width: min(100%, 220px);
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (min-width: 760px) {
+  .atlas-controls:has(.atlas-label-toggle) {
+    grid-template-columns: repeat(2, minmax(0, 230px)) auto;
+  }
+  .atlas-label-toggle { grid-column: auto; align-self: end; }
+}
+
+@media (max-width: 520px) {
+  .atlas-viewer-options button { padding-inline: 8px; font-size: 12px; }
+  .atlas-earth-location { width: min(100%, 166px); }
+}
+
+.atlas-earth-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.atlas-earth-map img { display: block; width: 100%; height: auto; }
+
+.atlas-earth-pin {
+  position: absolute;
+  transform: translate(-50%, -80%);
+  color: var(--amber);
+  filter: drop-shadow(0 0 3px #000);
+}
+
 .deep-space-section .atlas-target-note {
   margin: 12px 0 8px;
   color: var(--muted);

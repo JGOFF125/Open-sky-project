@@ -10,7 +10,7 @@ The November 28 globe review called for sharper imagery and smoother rotation. T
 
 ## Aladin Lite upgrade
 
-1. Prototype a version-pinned Aladin Lite v3 instance on a preview branch. Load it only when Aladin is selected and keep the hosted viewer link available during the trial. [Aladin Lite API docs](https://cds-astro.github.io/aladin-lite/)
-2. Connect OpenSky's existing target and survey controls to the viewer API. Check that switching surveys in place preserves the current sky position and zoom, and that selecting a target applies its saved coordinates and field of view.
-3. Try an optional object-label overlay using a catalog such as SIMBAD. Identify the source of each survey and catalog in the interface.
-4. Compare time to first image on desktop and mobile. Test slow connections, missing WebGL, repeated viewer switching, and fallback to the hosted viewer before promoting the upgrade to production.
+The Observatory uses a pinned Aladin Lite v3 viewer with in-place survey changes and a toggle for OpenSky target labels. The original hosted viewer remains available as a fallback. The Stellarium location control requests permission on demand and sends rounded coordinates to Stellarium for the current page session. [Aladin Lite API docs](https://cds-astro.github.io/aladin-lite/)
+
+- Evaluate a SIMBAD overlay for users who want more object labels. Attribute catalogs in the viewer and check how dense they become at wide zoom levels.
+- Profile time to first image on physical phones and slow connections. Check how the fallback behaves when WebGL2 or a survey host is unavailable.

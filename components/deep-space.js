@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
+import { AladinSurveyViewer } from "@/components/aladin-survey-viewer";
+import { ObserverLocation } from "@/components/observer-location";
 import {
   deepSpaceImages,
   skyAtlasUrl,
@@ -132,8 +134,44 @@ export function DeepSkyAtlas() {
   const [viewer, setViewer] = useState(skyViewers[0]);
   const [target, setTarget] = useState(0);
   const [survey, setSurvey] = useState(0);
+  const [showLabels, setShowLabels] = useState(true);
+  const [location, setLocation] = useState(null);
+  const [finding, setFinding] = useState(false);
+  const [locationError, setLocationError] = useState("");
   const isAladin = viewer.id === "aladin";
-  const viewerUrl = viewer.url ?? skyAtlasUrl(target, survey);
+  const isStellarium = viewer.id === "stellarium";
+  let viewerUrl = viewer.url ?? skyAtlasUrl(target, survey);
+  if (isStellarium && location) {
+    const url = new URL(viewerUrl);
+    url.searchParams.set("lat", location.latitude.toFixed(3));
+    url.searchParams.set("lng", location.longitude.toFixed(3));
+    viewerUrl = url.href;
+  }
+
+  function requestLocation() {
+    setLocationError("");
+    if (!navigator.geolocation) {
+      setLocationError("Location is unavailable. Choose your city in Stellarium.");
+      return;
+    }
+    setFinding(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setLocation({
+          latitude: Number(coords.latitude.toFixed(3)),
+          longitude: Number(coords.longitude.toFixed(3)),
+        });
+        setFinding(false);
+      },
+      (error) => {
+        setLocationError(error.code === 1
+          ? "Location access was denied. Choose your city in Stellarium."
+          : "Your location could not be found. Try again or choose your city in Stellarium.");
+        setFinding(false);
+      },
+      { timeout: 10000 },
+    );
+  }
   return (
     <section
       id="atlas"
@@ -194,18 +232,39 @@ export function DeepSkyAtlas() {
               ))}
             </select>
           </label>
+          <label className="atlas-label-toggle">
+            <input
+              type="checkbox"
+              checked={showLabels}
+              onChange={(event) => setShowLabels(event.target.checked)}
+            />
+            Label OpenSky targets
+          </label>
         </div>
       )}
-      <iframe
-        key={viewer.id}
-        id="sky-viewer-frame"
-        className="sky-atlas-frame"
-        title={viewer.title}
-        src={viewerUrl}
-        loading="eager"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-      />
+      {isStellarium && (
+        <ObserverLocation
+          location={location}
+          finding={finding}
+          error={locationError}
+          onRequest={requestLocation}
+          onClear={() => { setLocation(null); setLocationError(""); }}
+        />
+      )}
+      {isAladin ? (
+        <AladinSurveyViewer target={target} survey={survey} showLabels={showLabels} hostedUrl={viewerUrl} />
+      ) : (
+        <iframe
+          key={viewer.id}
+          id="sky-viewer-frame"
+          className="sky-atlas-frame"
+          title={viewer.title}
+          src={viewerUrl}
+          loading="eager"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      )}
       {isAladin && (
         <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
       )}

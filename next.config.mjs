@@ -5,11 +5,23 @@ const policy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com",
-  "frame-src https://*.firebaseapp.com https://www.youtube-nocookie.com https://aladin.cds.unistra.fr https://live.skieslive.com https://stellarium.com https://web.wwtassets.org",
+  "frame-src 'self' https://*.firebaseapp.com https://www.youtube-nocookie.com https://aladin.cds.unistra.fr https://live.skieslive.com https://stellarium.com https://web.wwtassets.org",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+].join("; ");
+
+const atlasPolicy = [
+  "default-src 'none'",
+  "script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/aladin-lite@3.9.5/dist/aladin.js",
+  "worker-src blob:",
+  "style-src 'unsafe-inline'",
+  "img-src https: data: blob:",
+  "connect-src data: https://aladin.cds.unistra.fr https://alasky.cds.unistra.fr https://alaskybis.cds.unistra.fr https://alasky.unistra.fr https://simbad.cds.unistra.fr",
+  "frame-ancestors 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
 ].join("; ");
 
 const nextConfig = {
@@ -33,9 +45,21 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value: "camera=(), microphone=(), geolocation=(self)",
           },
         ],
+      },
+      {
+        source: "/aladin-viewer.html",
+        headers: [
+          { key: "Content-Security-Policy", value: atlasPolicy },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        source: "/aladin-viewer.js",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       },
     ];
   },

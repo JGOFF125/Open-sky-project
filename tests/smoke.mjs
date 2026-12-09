@@ -113,8 +113,14 @@ async function check(mode, port) {
     assert.equal([...observatory.matchAll(/<iframe\b/g)].length, 1);
     assert.match(
       observatory,
-      /<section\b[^>]*id="atlas"[^>]*>[\s\S]*?<iframe\b[^>]*title="Aladin Lite sky atlas"[^>]*src="https:\/\/aladin\.cds\.unistra\.fr\/AladinLite\/\?[^"]+"[^>]*>/,
+      /<section\b[^>]*id="atlas"[^>]*>[\s\S]*?<iframe\b[^>]*title="Aladin Lite sky atlas"[^>]*src="\/aladin-viewer\.html"[^>]*sandbox="allow-scripts"/,
     );
+    assert.match(observatoryResponse.headers.get("permissions-policy"), /geolocation=\(self\)/);
+    const atlasFrame = await fetch(root + "/aladin-viewer.html");
+    assert.equal(atlasFrame.status, 200);
+    assert.equal(atlasFrame.headers.get("x-frame-options"), "SAMEORIGIN");
+    assert.match(atlasFrame.headers.get("content-security-policy"), /frame-ancestors 'self'/);
+    assert.match(atlasFrame.headers.get("permissions-policy"), /geolocation=\(\)/);
     assert.ok(observatory.indexOf('id="atlas"') < observatory.indexOf('id="space-missions"'));
     assert.ok(observatory.includes("Hubble eXtreme Deep Field"));
     assert.ok(observatory.includes("Galaxy night in Chile"));

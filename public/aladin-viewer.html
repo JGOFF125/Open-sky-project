@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenSky Aladin Lite</title>
+    <style>
+      html, body, #sky { width: 100%; height: 100%; margin: 0; }
+      body { background: #0a0a0a; color: #f3eadc; font: 14px system-ui, sans-serif; }
+    </style>
+    <link
+      rel="modulepreload"
+      href="https://cdn.jsdelivr.net/npm/aladin-lite@3.9.5/dist/aladin.js"
+      integrity="sha384-oOfwNVnc9Y/AGjO+Fsbvydb+3IEO/Gqa/k6m2XYIDNmvnr3LkW+o+9u41JEINuIW"
+      crossorigin="anonymous"
+    >
+    <script type="module" src="./aladin-viewer.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="sky" aria-label="Aladin Lite survey viewer"></div>
+  </body>
+</html>
