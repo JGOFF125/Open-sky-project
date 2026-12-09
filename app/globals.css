@@ -2075,7 +2075,7 @@ h1 em {
   aspect-ratio: 16 / 9;
 }
 .sky-atlas-frame {
-  height: clamp(345px, 56vw, 600px);
+  height: clamp(360px, 61svh, 650px);
 }
 .deep-space-section button + div + .feature-link {
   display: table;

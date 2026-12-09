@@ -99,6 +99,12 @@ async function check(mode, port) {
     assert.equal(previousObservatory.status, 308);
     assert.equal(previousObservatory.headers.get("location"), "/observatory");
     const observatory = await (await fetch(root + "/observatory")).text();
+    assert.match(
+      observatory,
+      /<section\b[^>]*id="atlas"[^>]*>[\s\S]*?<iframe\b[^>]*title="Aladin Lite sky atlas"[^>]*src="https:\/\/aladin\.cds\.unistra\.fr\/AladinLite\/\?[^"]+"[^>]*>/,
+    );
+    assert.ok(observatory.indexOf('id="atlas"') < observatory.indexOf('id="space-missions"'));
+    assert.doesNotMatch(observatory, /<iframe\b[^>]*title="(?:SkiesLIVE telescope broadcast|AstroUDP galaxy observation replay)"/);
     assert.ok(observatory.includes("Hubble eXtreme Deep Field"));
     assert.ok(observatory.includes("Galaxy night in Chile"));
     assert.ok(observatory.includes("Omega Centauri"));
