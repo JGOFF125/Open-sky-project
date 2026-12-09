@@ -4,9 +4,9 @@ export function BrandMark() {
   return (
     <Image
       className="brand-mark"
-      src="/opensky-mark.svg"
-      width={50}
-      height={50}
+      src="/opensky-os.svg"
+      width={64}
+      height={33}
       alt=""
       unoptimized
     />

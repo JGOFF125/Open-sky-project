@@ -17,7 +17,7 @@ const displayFont = localFont({
 });
 
 export const metadata = {
-  icons: { icon: { url: "/opensky-mark.svg", type: "image/svg+xml" } },
+  icons: { icon: { url: "/opensky-os.svg", type: "image/svg+xml" } },
   title: {
     default: "OpenSky — Launch Tracker & Telescope Explorer",
     template: "%s | OpenSky",
