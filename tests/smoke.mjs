@@ -98,13 +98,24 @@ async function check(mode, port) {
     const previousObservatory = await fetch(root + "/explore/deep-space", { redirect: "manual" });
     assert.equal(previousObservatory.status, 308);
     assert.equal(previousObservatory.headers.get("location"), "/observatory");
-    const observatory = await (await fetch(root + "/observatory")).text();
+    const observatoryResponse = await fetch(root + "/observatory");
+    const observatory = await observatoryResponse.text();
+    const frameSources = observatoryResponse.headers
+      .get("content-security-policy")
+      .split(";")
+      .map((directive) => directive.trim())
+      .find((directive) => directive.startsWith("frame-src "))
+      .split(" ");
+    assert.ok(frameSources.includes("https://stellarium.com"));
+    assert.ok(frameSources.includes("https://web.wwtassets.org"));
+    assert.match(observatory, /<button\b[^>]*>Stellarium Web<\/button>/);
+    assert.match(observatory, /<button\b[^>]*>WorldWide Telescope<\/button>/);
+    assert.equal([...observatory.matchAll(/<iframe\b/g)].length, 1);
     assert.match(
       observatory,
       /<section\b[^>]*id="atlas"[^>]*>[\s\S]*?<iframe\b[^>]*title="Aladin Lite sky atlas"[^>]*src="https:\/\/aladin\.cds\.unistra\.fr\/AladinLite\/\?[^"]+"[^>]*>/,
     );
     assert.ok(observatory.indexOf('id="atlas"') < observatory.indexOf('id="space-missions"'));
-    assert.doesNotMatch(observatory, /<iframe\b[^>]*title="(?:SkiesLIVE telescope broadcast|AstroUDP galaxy observation replay)"/);
     assert.ok(observatory.includes("Hubble eXtreme Deep Field"));
     assert.ok(observatory.includes("Galaxy night in Chile"));
     assert.ok(observatory.includes("Omega Centauri"));
