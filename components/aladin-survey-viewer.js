@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { skySurveys, skyTargets } from "@/lib/telescopes/deep-space";
+import { allSkySurvey, highDetailSurvey, skySurveys, skyTargets } from "@/lib/telescopes/deep-space";
 
 export function AladinSurveyViewer({ target, survey, showLabels, hostedUrl }) {
   const frame = useRef(null);
@@ -22,6 +22,8 @@ export function AladinSurveyViewer({ target, survey, showLabels, hostedUrl }) {
         settings: {
           target: skyTargets[target],
           survey: skySurveys[survey].source,
+          overviewSurvey: skySurveys[allSkySurvey].source,
+          detailSurvey: skySurveys[highDetailSurvey].source,
           showLabels,
           targets: skyTargets,
         },

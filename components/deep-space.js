@@ -7,7 +7,10 @@ import { AladinSurveyViewer } from "@/components/aladin-survey-viewer";
 import { ObserverLocation } from "@/components/observer-location";
 import {
   deepSpaceImages,
+  allSkySurvey,
+  highDetailSurvey,
   skyAtlasUrl,
+  skySurveyCoversTarget,
   skySurveys,
   skyTargets,
 } from "@/lib/telescopes/deep-space";
@@ -133,19 +136,26 @@ const skyViewers = [
 export function DeepSkyAtlas() {
   const [viewer, setViewer] = useState(skyViewers[0]);
   const [target, setTarget] = useState(0);
-  const [survey, setSurvey] = useState(0);
+  const [survey, setSurvey] = useState(highDetailSurvey);
   const [showLabels, setShowLabels] = useState(true);
   const [location, setLocation] = useState(null);
   const [finding, setFinding] = useState(false);
   const [locationError, setLocationError] = useState("");
   const isAladin = viewer.id === "aladin";
   const isStellarium = viewer.id === "stellarium";
+  const activeSurvey = skySurveys[survey];
+  const highDetailAvailable = skySurveyCoversTarget(highDetailSurvey, target);
   let viewerUrl = viewer.url ?? skyAtlasUrl(target, survey);
   if (isStellarium && location) {
     const url = new URL(viewerUrl);
     url.searchParams.set("lat", location.latitude.toFixed(3));
     url.searchParams.set("lng", location.longitude.toFixed(3));
     viewerUrl = url.href;
+  }
+
+  function chooseTarget(nextTarget) {
+    setTarget(nextTarget);
+    if (!skySurveyCoversTarget(survey, nextTarget)) setSurvey(allSkySurvey);
   }
 
   function requestLocation() {
@@ -210,7 +220,7 @@ export function DeepSkyAtlas() {
             Starting target
             <select
               value={target}
-              onChange={(event) => setTarget(Number(event.target.value))}
+              onChange={(event) => chooseTarget(Number(event.target.value))}
             >
               {skyTargets.map(({ name }, index) => (
                 <option key={name} value={index}>
@@ -226,7 +236,7 @@ export function DeepSkyAtlas() {
               onChange={(event) => setSurvey(Number(event.target.value))}
             >
               {skySurveys.map(({ id, name }, index) => (
-                <option key={id} value={index}>
+                <option key={id} value={index} disabled={!skySurveyCoversTarget(index, target)}>
                   {name}
                 </option>
               ))}
@@ -241,6 +251,9 @@ export function DeepSkyAtlas() {
             Label OpenSky targets
           </label>
         </div>
+      )}
+      {isAladin && !highDetailAvailable && (
+        <p className="atlas-survey-note">DSS2 and 2MASS cover this southern target.</p>
       )}
       {isStellarium && (
         <ObserverLocation
@@ -266,7 +279,17 @@ export function DeepSkyAtlas() {
         />
       )}
       {isAladin && (
-        <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
+        <>
+          <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
+          {activeSurvey.reference && (
+            <p className="atlas-survey-note">
+              Pan-STARRS covers skies north of about 30° south. DSS2 fills gaps in the optical view.{" "}
+              <a className="feature-link" href={activeSurvey.reference} target="_blank" rel="noopener noreferrer">
+                {activeSurvey.credit}
+              </a>
+            </p>
+          )}
+        </>
       )}
       <p className="sky-atlas-note">
         If the atlas has trouble loading, try the{" "}
