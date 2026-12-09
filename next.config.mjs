@@ -5,7 +5,7 @@ const policy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com",
-  "frame-src https://*.firebaseapp.com https://www.youtube-nocookie.com https://aladin.cds.unistra.fr https://live.skieslive.com",
+  "frame-src https://*.firebaseapp.com https://www.youtube-nocookie.com https://aladin.cds.unistra.fr https://live.skieslive.com https://stellarium.com https://web.wwtassets.org",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -8,7 +8,7 @@ import {
 
 export const metadata = {
   title: "Observatory",
-  description: "Explore the interactive sky atlas, telescope images, observing schedules and astronomy resources around the world.",
+  description: "Explore the sky with Aladin Lite, Stellarium Web and WorldWide Telescope, and discover observing resources around the world.",
 };
 
 const observingResources = [

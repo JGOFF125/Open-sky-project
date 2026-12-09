@@ -105,10 +105,35 @@ function ArchiveImage({ entry }) {
   );
 }
 
+const skyViewers = [
+  {
+    id: "aladin",
+    name: "Aladin Lite",
+    title: "Aladin Lite sky atlas",
+    description: "Pan and zoom through archived sky surveys in visible or near-infrared light.",
+  },
+  {
+    id: "stellarium",
+    name: "Stellarium Web",
+    title: "Stellarium Web planetarium",
+    url: "https://stellarium.com/sky/",
+    description: "Set a location and time to see which stars, constellations, and planets are above the horizon.",
+  },
+  {
+    id: "wwt",
+    name: "WorldWide Telescope",
+    title: "WorldWide Telescope research viewer",
+    url: "https://web.wwtassets.org/research/latest/",
+    description: "Explore the sky through astronomical imagery and compare different survey layers.",
+  },
+];
+
 export function DeepSkyAtlas() {
+  const [viewer, setViewer] = useState(skyViewers[0]);
   const [target, setTarget] = useState(0);
   const [survey, setSurvey] = useState(0);
-  const atlasUrl = skyAtlasUrl(target, survey);
+  const isAladin = viewer.id === "aladin";
+  const viewerUrl = viewer.url ?? skyAtlasUrl(target, survey);
   return (
     <section
       id="atlas"
@@ -116,55 +141,74 @@ export function DeepSkyAtlas() {
       aria-labelledby="atlas-title"
     >
       <h1 id="atlas-title">Interactive sky atlas</h1>
-      <p>
-        Pan and zoom through archived sky surveys in visible or near-infrared light.
-      </p>
-      <div className="atlas-controls">
-        <label className="deep-space-select">
-          Starting target
-          <select
-            value={target}
-            onChange={(event) => setTarget(Number(event.target.value))}
-          >
-            {skyTargets.map(({ name }, index) => (
-              <option key={name} value={index}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="deep-space-select">
-          Sky survey
-          <select
-            value={survey}
-            onChange={(event) => setSurvey(Number(event.target.value))}
-          >
-            {skySurveys.map(({ id, name }, index) => (
-              <option key={id} value={index}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="atlas-viewer-bar">
+        <div className="atlas-viewer-options" role="group" aria-label="Sky viewer">
+          {skyViewers.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={viewer === option}
+              aria-controls="sky-viewer-frame"
+              onClick={() => setViewer(option)}
+            >
+              {option.name}
+            </button>
+          ))}
+        </div>
+        <a
+          className="feature-link"
+          href={viewerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open {viewer.name} <ArrowUpRight size={14} aria-hidden="true" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
+      <p>{viewer.description}</p>
+      {isAladin && (
+        <div className="atlas-controls">
+          <label className="deep-space-select">
+            Starting target
+            <select
+              value={target}
+              onChange={(event) => setTarget(Number(event.target.value))}
+            >
+              {skyTargets.map(({ name }, index) => (
+                <option key={name} value={index}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="deep-space-select">
+            Sky survey
+            <select
+              value={survey}
+              onChange={(event) => setSurvey(Number(event.target.value))}
+            >
+              {skySurveys.map(({ id, name }, index) => (
+                <option key={id} value={index}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
       <iframe
+        key={viewer.id}
+        id="sky-viewer-frame"
         className="sky-atlas-frame"
-        title="Aladin Lite sky atlas"
-        src={atlasUrl}
+        title={viewer.title}
+        src={viewerUrl}
         loading="eager"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
       />
-      <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
-      <a
-        className="feature-link"
-        href={atlasUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open in Aladin Lite <ArrowUpRight size={14} aria-hidden="true" />
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
+      {isAladin && (
+        <p className="atlas-target-note" aria-live="polite">{skyTargets[target].detail}</p>
+      )}
       <p className="sky-atlas-note">
         If the atlas has trouble loading, try the{" "}
         <a className="feature-link" href="#archive">telescope image archive</a>.
